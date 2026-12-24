@@ -1,7 +1,7 @@
-const build='karachi-rush-1.5.2-1';
+const build='karachi-rush-1.5.3-1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);
- await cache.addAll(['./index.html','./rush.webmanifest']);
+ await cache.addAll(['./index.html','./rush.webmanifest','./classic-1.4.7.html']);
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url),root=self.registration.scope;
  if(e.request.method!=='GET'||!url.href.startsWith(root))return;
  const name=url.href.slice(root.length).split('?')[0]||'index.html';
- if(!['index.html','rush.webmanifest'].includes(name))return;
+ if(!['index.html','rush.webmanifest','classic-1.4.7.html'].includes(name))return;
  e.respondWith((async()=>{
  const c=await caches.open(build);
  try{
