@@ -1,11 +1,11 @@
-const build='karachi-rush-1.5.5-1';
+const build='karachi-rush-1.5.6-1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);
  await cache.addAll(['./index.html','./rush.webmanifest','./classic-1.4.7.html']);
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(let key of await caches.keys())if(key.startsWith('karachi-rush-')&&key!==build)await caches.delete(key);
+ for(let key of await caches.keys())if(key.startsWith('karachi-rush-1.5.6-')&&key!==build)await caches.delete(key);
  await self.clients.claim()
 })()));
 self.addEventListener('fetch',e=>{
