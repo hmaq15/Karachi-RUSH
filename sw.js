@@ -1,4 +1,4 @@
-const build='karachi-rush-1.5.4-1';
+const build='karachi-rush-1.5.5-1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);
  await cache.addAll(['./index.html','./rush.webmanifest','./classic-1.4.7.html']);
