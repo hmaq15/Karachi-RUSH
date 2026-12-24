@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="./rush.webmanifest"><title>Karachi RUSH · Build 1.5.2</title>
+<link rel="manifest" href="./rush.webmanifest"><title>Karachi RUSH · Build 1.5.3</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -47,9 +47,9 @@
 <div class="mapwrap panel"><button id="fullMap" class="pausebtn" aria-controls="overview">⛶ Full map</button><div class="overline">B · MAP <span id="mapTurn">HEADING UP</span></div><canvas width="368" height="368" id="map"></canvas><div class="maplegend"><span><i class="dot" style="background:#ffd34d"></i>You</span><span><i class="dot" style="background:#69ebc4"></i>Fare</span><span><i class="dot" style="background:#ff6840"></i>Moon</span><span><i class="dot" style="background:#aaf56c"></i>Pickup</span><span><i class="dot" style="background:#ffb760"></i>Ramp</span></div></div>
 <div class="panel dash"><div class="overline" id="driveState">AUTOMATIC • DRIVE</div><div class="speed"><b id="speed">0</b><span class="unit">MPH</span></div><div class="boostrow"><span>NOS</span><small id="nosText">100%</small></div><div class="bar"><div id="nosFill"></div></div><div class="boostrow"><span style="color:#ffcc70">CONDITION</span><small id="hpText">100%</small></div><div class="bar" id="hpBar"><div id="hpFill"></div></div><div class="boostrow"><span style="color:#b6ef7a">JOINTS</span><small id="jointCount">0</small></div><div class="boostrow"><span style="color:#f7f2d0">BAGS / BOTTLES</span><small id="otherCount">0 / 0</small></div><div class="boostrow"><span style="color:#aadcec">AIRTIME</span><small id="altitude">0 m</small></div><div class="boostrow"><span style="color:#e2e7d2">DRIFT SCORE</span><small id="driftScore">0</small></div></div>
 <div class="hint"><span class="key">↑ ↓ ← →</span> Drive &nbsp;·&nbsp; <span class="key">W</span> Drift &nbsp;·&nbsp; <span class="key">A</span> Jump &nbsp;·&nbsp; <span class="key">SPACE</span> NOS &nbsp;·&nbsp; <span class="key">C</span> Camera &nbsp;·&nbsp; <span class="key">R</span> Recover &nbsp;·&nbsp; <span class="key">E</span> Talk &nbsp;·&nbsp; <span class="key">V</span> Look back &nbsp;·&nbsp; <span class="key">M</span> Sound</div><div id="notice" class="notice"></div><div id="interact" style="position:absolute;left:50%;bottom:65px;transform:translateX(-50%);border-radius:7px;background:#142b33e8;padding:9px 14px;font-weight:800;display:none"></div><div class="flash" id="flash"></div><div class="boostfx" id="boostfx"></div><canvas id="speedfx" width="640" height="360"></canvas></div>
-<div class="menu" id="menu"><div class="card"><div class="eyebrow">OPEN CITY · KARACHI</div><h1>Karachi<br><span class="yellow">Rush</span></h1><p>Deliver five fares. Destroy eleven Moons. Follow green to each stop and brake inside the marker. Click or press △ to fire.</p><div class="quick"><button id="local">Local 1v1</button><button id="train">Practice</button><button id="setup">Setup / FPS</button><a href="index.html" download="Karachi-RUSH.html">Save offline</a></div><button id="free" class="mode primary"><span><span class="title">Free Drive</span><span class="desc">Explore the city and earn fares at your own pace</span></span><span class="arrow">›</span></button><button id="chase" class="mode"><span><span class="title">Moon Hunters</span><span class="desc">Timed fares · Armed pursuit · 5s head start</span></span><span class="arrow">›</span></button><div class="formrow"><div><b>Graphics</b><div class="small muted">Optimised for Intel HD 520</div></div><select id="quality"><option value="auto" selected>Automatic</option><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Cinematic</option></select></div><button class="mode" id="connectPad">Connect Controller <span id="padStatus"></span></button><div class="small muted">Air · I/K pitch · W + ←/→ roll · Q use · Tab cycle · F damping</div><div class="small muted">× jump / hold NOS · ○ use power · □ cycle · △ fire · R3 camera</div><div class="controlgrid"><span><b>↑ ↓ ← →</b> Drive</span><span><b>W</b> Drift</span><span><b>A</b> Jump ∞</span><span><b>SPACE</b> NOS</span><span><b>C</b> Change camera</span><span><b>E</b> Talk to NPC</span><span><b>B</b> Hold for city map</span><span><b>M</b> Toggle sound</span></div><div class="foot">Build 1.5.2 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a style="color:inherit" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></div></div></div>
+<div class="menu" id="menu"><div class="card"><div class="eyebrow">OPEN CITY · KARACHI</div><h1>Karachi<br><span class="yellow">Rush</span></h1><p>Deliver five fares. Destroy eleven Moons. Follow green to each stop and brake inside the marker. Click or press △ to fire.</p><div class="quick"><a href="./classic-1.4.7.html" style="color:#ffd34d;font-size:12px;align-self:center">Original 1.4.7</a><button id="local">Local 1v1</button><button id="train">Practice</button><button id="setup">Setup / FPS</button><a href="index.html" download="Karachi-RUSH.html">Save offline</a></div><button id="free" class="mode primary"><span><span class="title">Free Drive</span><span class="desc">Explore the city and earn fares at your own pace</span></span><span class="arrow">›</span></button><button id="chase" class="mode"><span><span class="title">Moon Hunters</span><span class="desc">Timed fares · Armed pursuit · 5s head start</span></span><span class="arrow">›</span></button><div class="formrow"><div><b>Graphics</b><div class="small muted">Optimised for Intel HD 520</div></div><select id="quality"><option value="auto" selected>Automatic</option><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Cinematic</option></select></div><button class="mode" id="connectPad">Connect Controller <span id="padStatus"></span></button><div class="small muted">Air · I/K pitch · W + ←/→ roll · Q use · Tab cycle · F damping</div><div class="small muted">× jump / hold NOS · ○ use power · □ cycle · △ fire · R3 camera</div><div class="controlgrid"><span><b>↑ ↓ ← →</b> Drive</span><span><b>W</b> Drift</span><span><b>A</b> Jump ∞</span><span><b>SPACE</b> NOS</span><span><b>C</b> Change camera</span><span><b>E</b> Talk to NPC</span><span><b>B</b> Hold for city map</span><span><b>M</b> Toggle sound</span></div><div class="foot">Build 1.5.3 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a style="color:inherit" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></div></div></div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
-<div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.5.2&amp;quality=low">Restart in Low graphics</a></div></div>
+<div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.5.3&amp;quality=low">Restart in Low graphics</a></div></div>
 <dialog id="padPanel" aria-label="Controller settings"><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
 <label>Face buttons <select id="layout151"><option value="standard">Standard (1.4.7)</option><option value="raw">Raw DS4</option></select></label>
 <label><input type="checkbox" id="instant151"> Dedicated jump · × jumps on press, Share holds NOS</label>
@@ -533,7 +533,7 @@ function init150(){
  return {x:o.x,z:o.z,y:0,yaw:o.yaw||0,home:o,k,id:i,name:breeds[k]+' '+(i+1),hp:health,max:health,speed:0,think:0,plan:0,route:[],active:false,next:0,stun:0,ice:0,evade:0,dodge:0,retreat:0,seen:-99,shot:0}
  });
  hunt={moons,live:[],marks:[],gun:0,end:0,fireAt:0,shots:0,hits:0,damage:0,kills:0,inv:0,lastKill:-10,heat:0,history:[],sample:0,adapt:0,skill:0,next:0,evades:0,loss:0,peak:0,lock:true,manual:0,aim:player.yaw,pitch:0,burst:0,flame:0,check:0,flash:0,events:[],pool:Array.from({length:110},()=>({life:0}))};
- hunt.live=moons.slice(0,10);hunt.near=moons[0];rider=moons[0];startTrack150()
+ HFX.style.display="block";hunt.live=moons.slice(0,10);hunt.near=moons[0];rider=moons[0];startTrack150()
 }
 function object150(type,o,life,extra={}){
  let q=hunt.pool.find(q=>q.life<=0);if(!q)return;
@@ -795,7 +795,7 @@ function overlay150(vp,zoom){
  if(m.active){let dir=bearing150(p,m)-p.yaw-(keys.KeyV||input.back?Math.PI:0)-orbit;
  g.fillStyle=m.shot>0?'#ff4739':c;g.fillText((m.shot>0?'! ':'')+breeds[m.k]+' '+Math.round(m.d)+'m',W/2+Math.sin(dir)*320,H*.5-Math.cos(dir)*180)}
  continue}
- if(vp&&!sight150(p,m))continue;
+ if(vp){if(m.hudSightAt==null||runTime>=m.hudSightAt){m.hudSight=sight150(p,m);m.hudSightAt=runTime+.10}if(!m.hudSight)continue}
  let [x,y]=a;let r=clamp(790/(dist(m,p)+7),14,72);
  if(m.shot>0){circ(a,r+12,'#ff4039',3);beam(a,project(m.aim),'#ff513877',2)}
  if(m===h.target)circ(a,r,'#77ffd4',2);
@@ -1085,7 +1085,7 @@ function chime(freq=440,sec=.17){if(!audio||muted)return;const a=audio,o=a.ctx.c
 let keys={};let particles=[],skids=[],path=[],pathTimer=0,trailCursor=0, smokeTimer=0;
 function setTarget(p,d){pickup=p;destination=d;fareState="pickup";fareTime=0;}
 function notify(t,d=1.8){if(duo){player.note=t;player.until=runTime+d;return}$("notice").textContent=t;$("notice").classList.add("on");messageTime=d}
-function reset(m=mode){hunt=null;hc?.clearRect(0,0,1280,720);if(window.speechSynthesis)window.speechSynthesis.cancel();mode=m;player={...equipment(),...spawn,y:0,vy:0,damage:0,susp:0,suspV:0,rampLock:0,steer:0,spin:0,roll:0,pitch:0,vx:0,vz:0,speed:0};rider={...hunter,y:0,vy:0,speed:0,active:false,boost:false,route:[],nextPlan:0,history:[],nextSample:0,target:null,closeTime:0};nos=100;hp=100;boost=false;nosLock=false;drift=0;crashFlash=0;impactClock=0;money=0;trips=0;runTime=0;countdown=5;elapsedMove=false;fareIndex=0;setTarget(destinations[0],destinations[1]);particles=[];skids=[];path=[{x:player.x,z:player.z}];pathTimer=0;trailCursor=0;smokeTimer=0;camReady=false;fireEnd=0;fireTick=0;drivingTime=0;spawnTraffic();resetExtras();$("end").classList.remove("show");$("notice").classList.remove("on");messageTime=0;for(const k in keys)keys[k]=false;}
+function reset(m=mode){hunt=null;HFX.style.display="none";hc?.clearRect(0,0,1280,720);if(window.speechSynthesis)window.speechSynthesis.cancel();mode=m;player={...equipment(),...spawn,y:0,vy:0,damage:0,susp:0,suspV:0,rampLock:0,steer:0,spin:0,roll:0,pitch:0,vx:0,vz:0,speed:0};rider={...hunter,y:0,vy:0,speed:0,active:false,boost:false,route:[],nextPlan:0,history:[],nextSample:0,target:null,closeTime:0};nos=100;hp=100;boost=false;nosLock=false;drift=0;crashFlash=0;impactClock=0;money=0;trips=0;runTime=0;countdown=5;elapsedMove=false;fareIndex=0;setTarget(destinations[0],destinations[1]);particles=[];skids=[];path=[{x:player.x,z:player.z}];pathTimer=0;trailCursor=0;smokeTimer=0;camReady=false;fireEnd=0;fireTick=0;drivingTime=0;spawnTraffic();resetExtras();$("end").classList.remove("show");$("notice").classList.remove("on");messageTime=0;for(const k in keys)keys[k]=false;}
 function start(m){exitLocal();clearCross();resetView();fpsCount=fpsAccum=0;last=performance.now();soundInit();reset(m);if(m==="chase"){dispatch148();init150()}phase="run";$("menu").classList.add("hide");$("hud").classList.add("show");$("chasePanel").style.display=m==="chase"?"block":"none";canvas.focus();updateHUD();drawMap();notify(m==="chase"?"5 SECOND HEAD START":"FIND YOUR FIRST PASSENGER")}
 function modal(ended,r=""){if(hunt){hunt.mouse=hunt.tap=hunt.share=false;hc?.clearRect(0,0,1280,720)}if(mix150)mix150.gain.value=0;if(duo)for(let s of slots){for(let k in s.keys)s.keys[k]=false;s.crossBlocked=true;s.crossAt=null;s.crossJump=false;s.player.tap151=null;s.player.edge151=false;s.player.jumpQueued=false;s.player.crossThrust=false;}clearCross();phase=ended?"over":"pause";if(showing||mapPinned)closeOverview();for(const k in keys)keys[k]=false;$("end").classList.add("show");$("modalLabel").textContent=ended?"RUN ENDED":"PAUSED";$("modalTitle").textContent=ended?(r==="late"?"Time ran out":r==="caught"?"The Moon Stalker caught you":"Vehicle disabled"):"Take a break";$("modalText").textContent=ended?"You earned Rs "+money.toLocaleString()+" over "+trips+" completed trip"+(trips===1?"":"s")+".":"Your progress is safe until you resume.";$("resume").style.display=ended?"none":"flex";$("retry").textContent=ended?"Try again":"Restart run";$("home").textContent="Main menu";if(ended&&hunting())result150(r==="win")}
 function resume(){if(duo&&missing>=0)return;last=performance.now();if(phase!=="pause")return;phase="run";$("end").classList.remove("show");canvas.focus()}
@@ -1228,42 +1228,15 @@ function mission(dt){if(mode==="chase")return chaseFare148(dt);const target=fare
 // Physics reference: https://github.com/ZealanL/RocketSim (MIT), RLConst.h.
  // Independent JS arcade implementation; scale reference accelerations for the larger coupe.
 const AIR={gravity:17.5,jump:11.6,hold:21,boost:29,dodge:15};
-const tapWindow=()=>clamp(+cfg.tap||110,110,320);
+const CROSS_HOLD_MS=110;
+const tapWindow=()=>clamp(+cfg.tap||CROSS_HOLD_MS,110,320);
 let crossAt=null,crossBlocked=true,crossJump=false;
-function clearCross(){if(player){player.jumpQueued=false;player.tap151=null;player.edge151=false;player.crossThrust=false;}crossAt=null;crossBlocked=true;crossJump=false}
-// Single owner for Cross: sample transitions independently of the fixed physics step.
-function crossHeld152(c,device){const b=device?.buttons[face151(device,c,c.bind[0])];return !!(b?.pressed||b?.value>.5)}
-function sample151(p,c,device,now){
- const down=crossHeld152(c,device);
- if(!p.tap151)p.tap151={down:false,at:null,last:-Infinity,thrust:false};
- let q=p.tap151;now=Math.max(now,q.last);q.last=now;
- if(down&&!q.down){q.at=now;q.thrust=false;if(c.instant)p.edge151=true}
- if(!down&&q.down&&q.at!=null&&!c.instant&&!q.thrust){
-  // Preserve 110ms classic threshold. At low frame rates tolerate one poll interval
-  // if the press never actually engaged boost (release observation is quantized).
-  if(now-q.at<=clamp(+c.tap||110,110,320)+10)p.edge151=true;
- }
- q.down=down;if(!down){q.at=null;q.thrust=false;p.crossThrust=false}
- return q
-}
-if(window.setInterval)window.setInterval(()=>{
- if(phase!=="run"||panel.open||document.hidden||mapPinned||showing||keys.KeyB||!pad&&!duo)return;
- let list=readPads(),now=performance.now();
- if(duo){for(let i=0;i<2;i++){let dev=assignedPad(list,i),s=slots[i];if(!dev||!s)continue;
-  if(s.crossBlocked&&!crossHeld152(s.cfg,dev)){s.crossBlocked=false;if(i===seat)crossBlocked=false}
-  if(!s.crossBlocked)sample151(s.player,s.cfg,dev,now)
- }}
- else {let dev=list.find(o=>o.index===pad.index&&o.id===pad.id);if(dev){if(crossBlocked&&!crossHeld152(cfg,dev))crossBlocked=false;if(!crossBlocked)sample151(player,cfg,dev,now)}}
-},10);
+function clearCross(){if(player)player.jumpQueued=false;crossAt=null;crossBlocked=true;crossJump=false}
 function crossInput(now,held){
  if(crossBlocked){if(!held)crossBlocked=false;return false}
- const q=sample151(player,cfg,pad,now);
- if(player.edge151){crossJump=true;player.edge151=false}
- if(cfg.instant)return false;
- crossAt=q.at;
- if(!held){player.crossThrust=false;return false}
- if(q.last-q.at>=tapWindow())q.thrust=true;
- return player.crossThrust=q.thrust
+ if(held){if(crossAt===null)crossAt=now;return now-crossAt>=tapWindow()}
+ if(crossAt!==null&&now-crossAt<tapWindow())crossJump=true;
+ crossAt=null;return false
 }
 // Original arcade tuning for the coupe. Orientation uses the same basis for thrust and rendering.
 function qmul(a,b){
@@ -1629,13 +1602,13 @@ let cfg=JSON.parse(JSON.stringify(defaults)),pad=null,prev=0,pulseAt=0,beatAt=0,
 let input={gas:0,reverse:0,brake:0,turn:0,x:0,y:0,hand:false,jump:false,nos:false,back:false};
 const savePad=()=>{try{localStorage.setItem(editing?"rush.second":"rush.ds4",JSON.stringify(cfg))}catch{}};
 try{let v=JSON.parse(localStorage.getItem("rush.ds4"));if(v&&v.bind?.length===17&&defaults.bind.every(i=>v.bind.includes(i))&&['steer','look','dead','power'].every(k=>Number.isFinite(v[k])))cfg=v}catch{}
-function classic152(c){
- if(c.classic152)return false;
+function classic153(c){
+ if(c.classic153)return false;
  // One-time migration to the authoritative 1.4.7 response and mapping.
- Object.assign(c,{steer:100,look:100,dead:13,bind:defaults.bind.slice(),tap:110,face:"standard",instant:false,left:14,right:15,classic152:true});
+ Object.assign(c,{steer:100,look:100,dead:13,bind:defaults.bind.slice(),tap:110,face:"standard",instant:false,left:14,right:15,classic153:true});
  return true
 }
-if(classic152(cfg)){try{localStorage.setItem("rush.ds4",JSON.stringify(cfg))}catch{}}
+if(classic153(cfg)){try{localStorage.setItem("rush.ds4",JSON.stringify(cfg))}catch{}}
 function raw151(p,c){return c.face==='raw'}
 function face151(p,c,i){return i<3&&raw151(p,c)?[1,2,0][i]:i}
 function syncPanel(){
@@ -1655,7 +1628,7 @@ function syncPanel(){
  })
 }
 syncPanel();
-$("padReset").onclick=()=>{cfg=JSON.parse(JSON.stringify(defaults));classic152(cfg);clearCross();savePad();syncPanel()};
+$("padReset").onclick=()=>{cfg=JSON.parse(JSON.stringify(defaults));classic153(cfg);clearCross();savePad();syncPanel()};
 $("connectPad").onclick=$("pausePad").onclick=()=>{panel.showModal();paintAt=0};
 $("padDone").onclick=()=>panel.close();
 function resetView(){orbit=tilt=freeUntil=0;camReady=false}
@@ -1692,13 +1665,13 @@ function padPoll(now){
  }
  if(panel.open&&now>=paintAt){
  paintAt=now+40;
- $("read151").textContent=(raw151(pad,cfg)?"Raw DS4":"Standard")+" · "+(value(cfg.bind[0])>.5?"× JUMP":value(cfg.bind[3])>.5?"△ FIRE":"Press × to check jump mapping");
+ $("read151").textContent=(raw151(pad,cfg)?"Raw DS4":"Standard")+" · "+(value(cfg.bind[0])>.5?"× PRESSED":value(cfg.bind[3])>.5?"△ FIRE":"Press × to check mapping");
  for(let b of defaults.bind){let el=$("btn"+b);el.classList.toggle("on",value(b)>.05);if(b===6||b===7)el.textContent=(b===6?"L2 ":"R2 ")+Math.round(value(b)*100)+"%"}
  for(let i=0;i<2;i++)$("btn"+(10+i)).style.transform="translate("+axis(i*2)*12+"px,"+axis(i*2+1)*12+"px)";
  $("axes").textContent=["Left","Right"].map((s,i)=>s+"  "+axis(2*i).toFixed(2)+" / "+axis(2*i+1).toFixed(2)).join("   ·   ");
  }
  for(let k in input)input[k]=0;
- if(changed||panel.open||document.hidden)clearCross();
+ if(changed||!pad||panel.open||document.hidden)clearCross();
  if(!pad||panel.open||document.hidden){impact=0;return}
  if(tap(9)&&(!duo||match.pausedAt!==now)){if(duo)match.pausedAt=now;if(phase==="pause")resume();else if(phase==="run")modal(false);return}
  if(phase!=="run"){clearCross();return}
@@ -1707,14 +1680,15 @@ function padPoll(now){
  input.gas=value(cfg.bind[7]);input.reverse=value(cfg.bind[6]);input.brake=value(cfg.bind[4]);
  input.side=stick(0);input.pitch=-stick(1);input.turn=clamp(stick(0)*cfg.steer/100,-1,1)*(1-.42*Math.min(1,Math.abs(player.speed)/MAXSPD));
  input.x=stick(2);input.y=stick(3);input.hand=held(5);input.jump=false;
- if((tap(0)||changed&&held(0)&&runTime<.2)&&crossBlocked)crossBlocked=false;
- input.nos=crossInput(now,held(0));if(cfg.instant)input.nos=held(8)&&!held(3)&&!held(11);input.back=held(13);
+ if(tap(0)&&crossBlocked)crossBlocked=false;
+ if(cfg.instant){input.jump=held(0);input.nos=held(8)&&!held(3)&&!held(11)}else input.nos=crossInput(now,held(0));input.back=held(13);
  input.asc=input.gas>.2;input.desc=input.reverse>.2;input.strafe=player.flight?+held(cfg.right??15)-held(cfg.left??14):0;
  if(tap(1))use147();if(tap(2))cycle147();
  if(hunting()){
-  if(tap(8))hunt.share=true;
-  if(held(8)&&(held(3)||held(11)))hunt.share=false;
-  if(!held(8)&&hunt.share){hunt.share=false;if(!cfg.instant)assistSwitch()}
+  // Share toggles damping on press, just like 1.4.7. A combat chord restores the prior mode.
+  if(tap(8)){hunt.shareBefore=player.manual;hunt.share=true;if(!cfg.instant&&!held(3)&&!held(11))assistSwitch()}
+  if(held(8)&&(held(3)||held(11))&&hunt.share){player.manual=hunt.shareBefore;hunt.share=false}
+  if(!held(8))hunt.share=false;
   if(tap(3)){hunt.recoverHeld=held(8);if(hunt.recoverHeld)player.flight?levelOut(player):recover();else hunt.tap=true}
   if(!held(3))hunt.recoverHeld=false;
   input.fire=held(3)&&!hunt.recoverHeld;
@@ -1738,7 +1712,7 @@ function loadSeat(i){seat=i;({player,rider,nos,boost,boostBuff,nosLock,hp,camMod
 function each(fn){for(let i=0;i<2;i++){loadSeat(i);fn(i);save(i)}loadSeat(0)}
 let assigned=[null,null],editing=false,profile=JSON.parse(JSON.stringify(defaults)),firstCfg,edge=[],missing=-1;
 try{let v=JSON.parse(localStorage.getItem("rush.second"));if(v?.bind?.length===17)profile=v}catch{}
-if(classic152(profile)){try{localStorage.setItem("rush.second",JSON.stringify(profile))}catch{}}
+if(classic153(profile)){try{localStorage.setItem("rush.second",JSON.stringify(profile))}catch{}}
 function assignedPad(list,i){let a=assigned[i];return a&&list.find(p=>p.index===a.index&&p.id===a.id)||null}
 function readPads(){try{return Array.from(window.navigator.getGamepads()).filter(p=>p&&p.connected!==false)}catch{return []}}
 function lobby(){
@@ -1899,7 +1873,7 @@ const workStart=performance.now();
 if((phase==="pause"||phase==="menu"&&lite||phase==="over")&&phase===lastPhase&&now-lastDrawAt<250){last=now;requestAnimationFrame(frame);return}
 lastDrawAt=now;lastPhase=phase;if((mapPinned||keys.KeyB)&&phase==="run"){if(!showing){showing=true;if(duo)loadSeat(match.mapSeat||0);overview();if(duo)loadSeat(0);$("mapShade").style.display=$("closeMap").style.display="block";$("overview").style.display="block"}last=now;requestAnimationFrame(frame);return}
 if(showing)closeOverview()
-let raw=Math.max(.001,(now-last)/1000);last=now;let dt=Math.min(.08,raw);fixed+=dt;while(fixed>=1/60){step(1/60);fixed-=1/60;}if(sizePending){sizePending=false;resize()}const time=performance.now();if(duo)split(dt);else{render(dt);if(opts.blur)motionBlur();speedLines()}let duration=performance.now()-time;
+let raw=Math.max(.001,(now-last)/1000);last=now;let dt=Math.min(.20,raw);fixed+=dt;while(fixed>=1/60){step(1/60);fixed-=1/60;}if(sizePending){sizePending=false;resize()}const time=performance.now();if(duo)split(dt);else{render(dt);if(opts.blur)motionBlur();speedLines()}let duration=performance.now()-time;
 fpsCount++;fpsAccum+=raw;if(fpsAccum>=.7){fps=fpsCount/fpsAccum;if(quality==="auto"&&phase==="run"&&drivingTime>2){if(fps<30&&autoScale>.48){autoScale=Math.max(.48,autoScale-.065);sizePending=true}else if(fps>51&&autoScale<.90){autoScale=Math.min(.90,autoScale+.025);sizePending=true}}fpsCount=0;fpsAccum=0;}
 if(phase==="run")drivingTime+=dt;
 if(phase==="run"||phase==="burn"){if(now-lastHUD>95){if(duo)dualHUD();else{updateHUD();tips()}if(lab)$(duo?"goal0":"airTip").textContent="BENCHMARK · "+Math.ceil(20-lab.time)+" s";soundTick();lastHUD=now}if(!duo&&now-lastMap>(Math.abs(player.speed)>40?49:Math.abs(player.speed)<1?130:75)){drawMap(Math.min(.1,(now-lastMap)/1000));lastMap=now}}
