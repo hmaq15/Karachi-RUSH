@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="./rush.webmanifest"><title>Karachi RUSH · Build 1.5.6</title>
+<link rel="manifest" href="./rush.webmanifest"><title>Karachi RUSH · Build 1.5.7</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -47,10 +47,10 @@
 <div class="mapwrap panel"><button id="fullMap" class="pausebtn" aria-controls="overview">⛶ Full map</button><div class="overline">B · MAP <span id="mapTurn">HEADING UP</span></div><canvas width="368" height="368" id="map"></canvas><div class="maplegend"><span><i class="dot" style="background:#ffd34d"></i>You</span><span><i class="dot" style="background:#69ebc4"></i>Fare</span><span><i class="dot" style="background:#ff6840"></i>Moon</span><span><i class="dot" style="background:#aaf56c"></i>Pickup</span><span><i class="dot" style="background:#ffb760"></i>Ramp</span></div></div>
 <div class="panel dash"><div class="overline" id="driveState">AUTOMATIC • DRIVE</div><div class="speed"><b id="speed">0</b><span class="unit">MPH</span></div><div class="boostrow"><span>NOS</span><small id="nosText">100%</small></div><div class="bar"><div id="nosFill"></div></div><div class="boostrow"><span style="color:#ffcc70">CONDITION</span><small id="hpText">100%</small></div><div class="bar" id="hpBar"><div id="hpFill"></div></div><div class="boostrow"><span style="color:#b6ef7a">JOINTS</span><small id="jointCount">0</small></div><div class="boostrow"><span style="color:#f7f2d0">BAGS / BOTTLES</span><small id="otherCount">0 / 0</small></div><div class="boostrow"><span style="color:#aadcec">AIRTIME</span><small id="altitude">0 m</small></div><div class="boostrow"><span style="color:#e2e7d2">DRIFT SCORE</span><small id="driftScore">0</small></div></div>
 <div class="hint"><span class="key">↑ ↓ ← →</span> Drive &nbsp;·&nbsp; <span class="key">W</span> Drift &nbsp;·&nbsp; <span class="key">A</span> Jump &nbsp;·&nbsp; <span class="key">SPACE</span> NOS &nbsp;·&nbsp; <span class="key">C</span> Camera &nbsp;·&nbsp; <span class="key">R</span> Recover &nbsp;·&nbsp; <span class="key">E</span> Talk &nbsp;·&nbsp; <span class="key">V</span> Look back &nbsp;·&nbsp; <span class="key">M</span> Sound</div><div id="notice" class="notice"></div><div id="interact" style="position:absolute;left:50%;bottom:65px;transform:translateX(-50%);border-radius:7px;background:#142b33e8;padding:9px 14px;font-weight:800;display:none"></div><div class="flash" id="flash"></div><div class="boostfx" id="boostfx"></div><canvas id="speedfx" width="640" height="360"></canvas></div>
-<style>.aim156{display:none;position:fixed;pointer-events:none;z-index:4;transform:translate(-50%,-50%);font:700 19px Arial;text-shadow:0 1px 3px #00242d}.aim156 span{position:absolute;top:27px;left:50%;transform:translateX(-50%);font:bold 11px system-ui;white-space:nowrap;letter-spacing:1px;background:#071c24c9;color:#b6fff0;border-radius:5px;padding:5px 9px}.aim156 span:empty{display:none}body:has(.menu:not(.hide)) .aim156{visibility:hidden}</style><div class="aim156" id="aim1560">＋<span id="tag1560"></span></div><div class="aim156" id="aim1561">＋<span id="tag1561"></span></div><div class="menu" id="menu"><div class="card"><div class="eyebrow">OPEN CITY · KARACHI</div><h1>Karachi<br><span class="yellow">Rush</span></h1><p>Deliver five fares. Hunt eleven Moons. Drive into the sea to skim. K dives, I rises, W rolls. Fire with Z, click or △.</p><div class="quick"><a href="./classic-1.4.7.html" style="color:#ffd34d;font-size:12px;align-self:center">Original 1.4.7</a><button id="local">Local 1v1</button><button id="train">Practice</button><button id="sea156">Sea trial</button><button id="setup">Setup / FPS</button><a href="index.html" download="Karachi-RUSH.html">Save offline</a></div><button id="free" class="mode primary"><span><span class="title">Free Drive</span><span class="desc">Explore the city and earn fares at your own pace</span></span><span class="arrow">›</span></button><button id="chase" class="mode"><span><span class="title">Moon Hunters</span><span class="desc">Timed fares · Armed pursuit · 5s head start</span></span><span class="arrow">›</span></button><div class="formrow"><div><b>Graphics</b><div class="small muted">HD 520 target · preview</div></div><select id="quality"><option value="auto" selected>Automatic</option><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Cinematic</option></select></div><button class="mode" id="connectPad">Connect Controller <span id="padStatus"></span></button><div class="small muted">Air · I/K pitch · W + ←/→ roll · Q use · Tab cycle · F damping</div><div class="small muted">× jump / hold NOS · ○ use power · □ cycle · △ fire · R3 camera</div><div class="controlgrid"><span><b>↑ ↓ ← →</b> Drive</span><span><b>W</b> Drift</span><span><b>A</b> Jump ∞</span><span><b>SPACE</b> NOS</span><span><b>C</b> Change camera</span><span><b>E</b> Talk to NPC</span><span><b>B</b> Hold for city map</span><span><b>M</b> Toggle sound</span></div><div class="foot">Build 1.5.6 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a style="color:inherit" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></div></div></div>
+<style>.aim156{display:none;position:fixed;pointer-events:none;z-index:4;transform:translate(-50%,-50%);font:700 19px Arial;text-shadow:0 1px 3px #00242d}.aim156 span{position:absolute;top:27px;left:50%;transform:translateX(-50%);font:bold 11px system-ui;white-space:nowrap;letter-spacing:1px;background:#071c24c9;color:#b6fff0;border-radius:5px;padding:5px 9px}.aim156 span:empty{display:none}body:has(.menu:not(.hide)) .aim156{visibility:hidden}</style><div class="aim156" id="aim1560">＋<span id="tag1560"></span></div><div class="aim156" id="aim1561">＋<span id="tag1561"></span></div><div class="menu" id="menu"><div class="card"><div class="eyebrow">OPEN CITY · KARACHI</div><h1>Karachi<br><span class="yellow">Rush</span></h1><p>Deliver five fares. Hunt eleven Moons. Drive into the sea to skim. K dives, I rises, W rolls. Fire with Z, click or △.</p><div class="quick"><a href="./classic-1.4.7.html" style="color:#ffd34d;font-size:12px;align-self:center">Original 1.4.7</a><button id="local">Local 1v1</button><button id="train">Practice</button><button id="sea156">Sea trial</button><button id="setup">Setup / FPS</button><a href="index.html" download="Karachi-RUSH.html">Save offline</a></div><button id="free" class="mode primary"><span><span class="title">Free Drive</span><span class="desc">Explore the city and earn fares at your own pace</span></span><span class="arrow">›</span></button><button id="chase" class="mode"><span><span class="title">Moon Hunters</span><span class="desc">Timed fares · Armed pursuit · 5s head start</span></span><span class="arrow">›</span></button><div class="formrow"><div><b>Graphics</b><div class="small muted">HD 520 target · preview</div></div><select id="quality"><option value="auto" selected>Automatic</option><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Cinematic</option></select></div><button class="mode" id="connectPad">Connect Controller <span id="padStatus"></span></button><div class="small muted">Air · I/K pitch · W + ←/→ roll · Q use · Tab cycle · F damping</div><div class="small muted">× jump / hold NOS · ○ use power · □ cycle · △ fire · R3 camera</div><div class="controlgrid"><span><b>↑ ↓ ← →</b> Drive</span><span><b>W</b> Drift</span><span><b>A</b> Jump ∞</span><span><b>SPACE</b> NOS</span><span><b>C</b> Change camera</span><span><b>E</b> Talk to NPC</span><span><b>B</b> Hold for city map</span><span><b>M</b> Toggle sound</span></div><div class="foot">Build 1.5.7 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a style="color:inherit" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></div></div></div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
-<div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.5.6&amp;quality=low">Restart in Low graphics</a></div></div>
-<dialog id="padPanel" aria-label="Controller settings"><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
+<div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.5.7&amp;quality=low">Restart in Low graphics</a></div></div>
+<dialog id="padPanel" aria-label="Controller settings"><div id="preview157"></div><label>Fire alongside △<select id="profile157"><option value="-1">None</option><option value="10">L3 · ↓ + L3 horn</option><option value="11">R3 · ↓ + L3 camera</option></select></label><label>Camera<select id="cam157"><option value="0">Chase</option><option value="1">Close</option><option value="2">High</option></select></label><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
 <label>Face buttons <select id="layout151"><option value="standard">Standard (1.4.7)</option><option value="raw">Raw DS4</option></select></label>
 <label><input type="checkbox" id="instant151"> Dedicated jump · × jumps on press, Share holds NOS</label>
 <small id="read151"></small>
@@ -70,7 +70,7 @@
 <dialog class="sheet" id="settings"><div class="ghead"><h2>Driving setup</h2><button id="doneSettings">Done</button></div><div class="pair" id="params"><input type="hidden" id="auto150"><label>Place labels<input id="labels156" type="checkbox" checked></label><label>Extra fire<select id="alt156"><option value="-1">Off</option><option value="10">L3</option><option value="11">R3</option></select></label>
 <label>Aim horizontal<input id="aimX156" type="range" min="30" max="200" value="100"></label>
 <label>Aim vertical<input id="aimY156" type="range" min="30" max="200" value="100"></label>
-<label>Aim deadzone<input id="aimD156" type="range" min="1" max="50" value="12"></label><label>Combat FX<input type="range" id="sfx150" value="65"></label><label>Chase music<input type="range" id="music150" value="32"></label><label>Engine &amp; city<input type="range" id="city150" value="80"></label><label>Resolution %<input type=range min=50 max=110 id="optres"></label><label>View distance %<input type=range min=60 max=125 id="optrange"></label><label>Crash details<input type=range min=0 max=1 id="optcar"></label><label>Environment detail<input type=range min=0 max=1 id="optdetail"></label><label>Shadows<input type=range min=0 max=1 id="optshadow"></label><label>Motion blur<input type=range min=0 max=1 id="optblur"></label><label>Smoke %<input type=range min=0 max=100 id="optdust"></label><label>Anti-alias · reload<input type=range min=0 max=1 id="optaa"></label><label>Camera shake %<input type=range min=0 max=100 id="optshake"></label><label>Haze %<input type=range min=50 max=130 id="opthaze"></label><label>Field of view %<input type=range min=80 max=115 id="optfov"></label><label>Chase distance %<input type=range min=75 max=140 id="optfollow"></label><label>Camera stiffness %<input type=range min=50 max=160 id="optstiff"></label><label>Horizon lock %<input type=range min=0 max=100 id="opthorizon"></label><label>Follow inversion<input type=range min=0 max=1 id="optinvert"></label><label>Practice inputs<input type=range min=0 max=1 id="optinputs"></label></div>
+<label>Aim deadzone<input id="aimD156" type="range" min="0" max="30" value="12"></label><label>Response ×100<input id="curve157" type="range" min="100" max="250"></label><label>Outer deadzone %<input id="outer157" type="range" min="0" max="25"></label><label>Vertical aim<select id="flip157"><option value="0">Normal</option><option value="1">Inverted</option></select></label><button type="button" id="reset157">Reset aim</button><p>Right stick holds aim. Hold D-pad ↓ then tap R3 to follow. With extra fire, ↓ + L3 restores the displaced camera or horn action.</p><label>Combat FX<input type="range" id="sfx150" value="65"></label><label>Chase music<input type="range" id="music150" value="32"></label><label>Engine &amp; city<input type="range" id="city150" value="80"></label><label>Resolution %<input type=range min=50 max=110 id="optres"></label><label>View distance %<input type=range min=60 max=125 id="optrange"></label><label>Crash details<input type=range min=0 max=1 id="optcar"></label><label>Environment detail<input type=range min=0 max=1 id="optdetail"></label><label>Shadows<input type=range min=0 max=1 id="optshadow"></label><label>Motion blur<input type=range min=0 max=1 id="optblur"></label><label>Smoke %<input type=range min=0 max=100 id="optdust"></label><label>Anti-alias · reload<input type=range min=0 max=1 id="optaa"></label><label>Camera shake %<input type=range min=0 max=100 id="optshake"></label><label>Haze %<input type=range min=50 max=130 id="opthaze"></label><label>Field of view %<input type=range min=80 max=115 id="optfov"></label><label>Chase distance %<input type=range min=75 max=140 id="optfollow"></label><label>Camera stiffness %<input type=range min=50 max=160 id="optstiff"></label><label>Horizon lock %<input type=range min=0 max=100 id="opthorizon"></label><label>Follow inversion<input type=range min=0 max=1 id="optinvert"></label><label>Practice inputs<input type=range min=0 max=1 id="optinputs"></label></div>
 <p>Aerials · Jump, pitch the nose upward, then hold boost. Release to coast under gravity. Collect ✦ then use ○ or Q for 30 seconds of flight. Hold boost for thrust, release to cut it. Lift, strafe and hover controls only operate during powered flight. Share / F changes rotation damping.</p>
 <p>Practice · W or R1 against a wall to ride it. Jump to launch. Try the covered section at the practice start. Tap jump with a direction just before landing to wave dash. Reverse pitch during a flip to cancel.</p>
 <details class="guide"><summary>Power-ups &amp; controls</summary><p>○ / Q uses the selected slot. □ / Tab cycles. Full inventory? Stored items stay on the street. A raised chevron marks a rooftop.</p><p>✚ Joint +20 HP · ◆ Bag +50 NOS · ▥ Bottle +30 repair</p><p>✦ Flight 30s · ♠ Shrooms 2× points 20s · ▤ Tyre grip 15s · ⬟ Shield 12s · ϟ Overdrive 10s · ⇈ Super jump 15s · ∩ Magnet 20s</p><p>While boosted in powered flight, use R2/L2 for altitude, L1 for hover and D-pad sides for strafe. L3 talks when stopped by a pedestrian.</p></details><label><input id="doubleTest" type="checkbox"> Benchmark split screen</label><button class="gold" id="runTest">Run 20-second benchmark</button><p id="report"></p>
@@ -376,7 +376,7 @@ const crush=new Mesh();
 crush.box(0,.86,0,1.86,.29,.24,"#bc4d23");crush.box(-.45,.96,-.03,.55,.09,.18,"#6b3e29");crush.box(.21,.76,-.02,.82,.07,.2,"#823c26");const crushGPU=crush.upload();
 const wheel=new Mesh();wheel.cylinder(0,0,0,.43,.31,"#202528",18,"x");wheel.cylinder(0,0,0,.30,.34,"#879199",12,"x");for(let j=0;j<6;j++){const a=j/6*TAU;for(let s of [-1,1])wheel.quad([s*.174,Math.cos(a-.09)*.10,Math.sin(a-.09)*.10],[s*.174,Math.cos(a+.09)*.10,Math.sin(a+.09)*.10],[s*.174,Math.cos(a+.12)*.28,Math.sin(a+.12)*.28],[s*.174,Math.cos(a-.12)*.28,Math.sin(a-.12)*.28],"#313d43")}wheel.cylinder(0,0,0,.10,.35,"#c1c7c4",10,"x");const wheelGPU=wheel.upload();
 function carAt(obj){const b=obj.flight?mult(model(obj.x,obj.y+1.06,obj.z),mult(basis(obj),model(0,-1,0))):model(obj.x,(obj.y||0)+.06-(obj.susp||0),obj.z,obj.yaw,1,1,1,obj.roll||0,obj.pitch||0);if(obj===player){
- let h={aim:obj.beam?.until>runTime?obj.fireYaw:obj.yaw+orbit,pitch:obj.beam?.until>runTime?obj.firePitch:0,gun:hunting()?hunt.gun:0},bx=mult(b,model(0,1.45,-.22)),gun=model(bx[12],bx[13],bx[14],h.aim,1,1,h.kick>runTime?.8:1,0,-h.pitch);
+ let h={aim:obj.fireYaw??obj.yaw,pitch:obj.firePitch||0,gun:hunting()?hunt.gun:0},bx=mult(b,model(0,1.45,-.22)),gun=model(obj.x,obj.y+1.7,obj.z,h.aim,1,1,h.kick>runTime?.8:1,0,-h.pitch);
  draw(gunModels[h.gun],gun)
  }const damage=obj.damage||0;
 if(obj.effects&&active147(obj,6))draw(ringGPU,model(obj.x,obj.y+.45,obj.z,0,2.4,1,2.4));if(obj.braking)for(let i of [-1,1])draw(stopLamp,mult(b,model(i*.54,.69,-2.16)));draw(obj.blue?blueCar:damage>.09?damagedCars[obj.damageSide||0][Math.min(2,Math.floor(damage*3))]:carGPU,b);
@@ -629,7 +629,7 @@ function objects150(dt){
  if(q.enemy){
  let d=Math.hypot(p.x-q.x,p.z-q.z,p.y+1-q.y);
  if(d<2.2){
- if(active147(p,13)){q.type='missile';q.enemy=false;q.dir156=[-q.vx/107,-q.vy/107,-q.vz/107];q.delay=0;q.damage=42;q.color='#78ffba'}
+ if(active147(p,13)){q.type='missile';q.enemy=false;q.dir156=[-q.vx,-q.vy,-q.vz].map(v=>v/(Math.hypot(q.vx,q.vy,q.vz)||1));q.delay=0;q.damage=42;q.color='#78ffba'}
  else{hurt150(q.source,q.damage);q.life=0}
  break
  }
@@ -734,7 +734,7 @@ function result150(win){
  let h=hunt,score=Math.floor(player.points+money+h.kills*500),best=score,long=runTime;
  try{best=Math.max(score,+localStorage.rushHigh||0);localStorage.rushHigh=best;long=Math.max(long,+localStorage.rushLong||0);localStorage.rushLong=long}catch{}
  if(win){$('modalLabel').textContent='CITY CLEAR';$('modalTitle').textContent='Karachi survives'}
- $('modalText').textContent='Rs '+money.toLocaleString()+'  ·  '+trips+' rides  ·  '+h.kills+'/11 moons\n'+Math.round(h.damage)+' damage  ·  '+Math.round(100*h.hits/Math.max(1,h.shots))+'% accuracy  ·  ×'+h.peak+' best chain\n'+clock148(runTime)+' survived  ·  '+clock148(long)+' record\nScore '+score.toLocaleString()+'  ·  Best '+best.toLocaleString()
+ $('modalText').textContent='Rs '+money.toLocaleString()+'  ·  '+trips+' rides  ·  '+h.kills+'/11 moons\n'+Math.round(h.damage)+' damage  ·  '+Math.round(100*(h.direct157||0)/Math.max(1,h.shots))+'% direct Moon hits  ·  ×'+h.peak+' best chain\n'+clock148(runTime)+' survived  ·  '+clock148(long)+' record\nScore '+score.toLocaleString()+'  ·  Best '+best.toLocaleString()
 }
 let sounds150,track150,mix150;
 function startTrack150(){
@@ -922,7 +922,7 @@ function drive147(p,dt,up,down,hand){
  let surface=p.patch.id,grip=[1,.85,.9,.65,.55,.4][surface],speed=Math.abs(p.speed),sign=p.speed<0?-1:1;
  const s=Math.sin(p.yaw),c=Math.cos(p.yaw);
  let u=p.speed,v=p.vx*c-p.vz*s;
- // 1.5.6: R1/W requests rear slip; faster progressive release and grip recovery.
+ // 1.5.7: R1/W requests rear slip; faster progressive release and grip recovery.
  hand=!!hand;
  p.slide=clamp((p.slide||0)+(hand?8:-7.5)*dt,0,1);
  // Use signed analogue demand. L1 decelerates without commanding reverse.
@@ -1101,8 +1101,8 @@ function resume(){if(duo&&missing>=0)return;last=performance.now();if(phase!=="p
 function home(){exitLocal();if(window.speechSynthesis)window.speechSynthesis.cancel();phase="menu";reset("free");soundTick();$("menu").classList.remove("hide");$("hud").classList.remove("show");}
 $("free").onclick=()=>start("free");$("chase").onclick=()=>start("chase");$("pause").onclick=()=>modal(false);$("resume").onclick=resume;$("retry").onclick=()=>duo?launch2():practice?train():start(mode);$("home").onclick=home;
 $("quality").onchange=e=>{quality=e.target.value;cacheRadius=0;autoScale=.82;sizePending=true};
-window.addEventListener("keydown",e=>{if($("garage").open||$("settings").open||panel.open||e.target.tagName==="SELECT")return;const k=e.code;if(duo&&localKey(e,true))return;if(hunting()&&phase==="run"&&!e.repeat&&k==="KeyZ")hunt.tap=true;if(k==="KeyA"&&!e.repeat&&phase==="run"&&!mapPinned&&!showing)player.jumpQueued=true;if(phase==="run"&&!mapPinned&&!showing&&(k==="KeyQ"||k==="Tab")){e.preventDefault();if(!e.repeat)k==="KeyQ"?use147():cycle147();return}if(!duo&&k==="KeyF"&&!e.repeat&&phase==="run")assistSwitch();if(mapPinned&&(k==="Escape"||k==="KeyB")){e.preventDefault();if(!e.repeat)closeOverview();return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyC","KeyR","KeyM","KeyE","KeyV","Escape","KeyP"].includes(k))e.preventDefault();if(!e.repeat){if((k==="Escape"||k==="KeyP")&&phase==="run"){modal(false);return}if((k==="Escape"||k==="KeyP")&&phase==="pause"){resume();return}if(k==="KeyC"&&phase==="run"){camMode=(camMode+1)%3;notify(["CHASE CAMERA","CLOSE CAMERA","HIGH CAMERA"][camMode],1)}if(k==="KeyR"&&phase==="run")recover();if(k==="KeyE"&&phase==="run")talk();if(k==="KeyM"){muted=!muted;if(muted&&window.speechSynthesis)window.speechSynthesis.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}}keys[k]=true;});window.addEventListener("keyup",e=>{if(!duo||!localKey(e,false))keys[e.code]=false});window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;if(phase==="run")modal(false)});canvas.addEventListener("pointerdown",()=>canvas.focus());
-function recover(){player.wet=false;player.pods=0;player.depthMode=false;if(practice){train();return}clearCross();flightReset(player);player.rampLock=0;player.yawRate=player.acc=player.lat=0;let s=nearestRoad(player.x,player.z);player.x=s.x;player.z=s.z;player.yaw=s.yaw+(Math.cos(s.yaw-player.yaw)<0?Math.PI:0);navTime=-99;player.vx=player.vz=player.speed=player.y=player.vy=0;player.oldX=player.x;player.oldZ=player.z;camReady=false;notify("RECOVERED TO ROAD");if(mode==="chase"&&!hunting()){rider.active=false;countdown=Math.max(countdown,3);path=[{x:player.x,z:player.z}];trailCursor=0;}}
+window.addEventListener("keydown",e=>{if($("garage").open||$("settings").open||panel.open||e.target.tagName==="SELECT")return;const k=e.code;if(duo&&localKey(e,true))return;if(hunting()&&phase==="run"&&!e.repeat&&k==="KeyZ")hunt.tap=true;if(k==="KeyA"&&!e.repeat&&phase==="run"&&!mapPinned&&!showing)player.jumpQueued=true;if(phase==="run"&&!mapPinned&&!showing&&(k==="KeyQ"||k==="Tab")){e.preventDefault();if(!e.repeat)k==="KeyQ"?(player.use157=true):cycle147();return}if(!duo&&k==="KeyF"&&!e.repeat&&phase==="run")assistSwitch();if(mapPinned&&(k==="Escape"||k==="KeyB")){e.preventDefault();if(!e.repeat)closeOverview();return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyC","KeyR","KeyM","KeyE","KeyV","Escape","KeyP"].includes(k))e.preventDefault();if(!e.repeat){if((k==="Escape"||k==="KeyP")&&phase==="run"){modal(false);return}if((k==="Escape"||k==="KeyP")&&phase==="pause"){resume();return}if(k==="KeyC"&&phase==="run"){camMode=(camMode+1)%3;notify(["CHASE CAMERA","CLOSE CAMERA","HIGH CAMERA"][camMode],1)}if(k==="KeyR"&&phase==="run")recover();if(k==="KeyE"&&phase==="run")talk();if(k==="KeyM"){muted=!muted;if(muted&&window.speechSynthesis)window.speechSynthesis.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}}keys[k]=true;});window.addEventListener("keyup",e=>{if(!duo||!localKey(e,false))keys[e.code]=false});window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;if(phase==="run")modal(false)});canvas.addEventListener("pointerdown",()=>canvas.focus());
+function recover(){resetView();player.wet=false;player.pods=0;player.depthMode=false;if(practice){train();return}clearCross();flightReset(player);player.rampLock=0;player.yawRate=player.acc=player.lat=0;let s=nearestRoad(player.x,player.z);player.x=s.x;player.z=s.z;player.yaw=s.yaw+(Math.cos(s.yaw-player.yaw)<0?Math.PI:0);navTime=-99;player.vx=player.vz=player.speed=player.y=player.vy=0;player.oldX=player.x;player.oldZ=player.z;camReady=false;notify("RECOVERED TO ROAD");if(mode==="chase"&&!hunting()){rider.active=false;countdown=Math.max(countdown,3);path=[{x:player.x,z:player.z}];trailCursor=0;}}
 
 function candidates(x,z){return grid.get(key(x,z,STEP))||emptyBlock}
 function segmentDist(o,x,z,X,Z){let dx=X-x,dz=Z-z,t=clamp(((o.x-x)*dx+(o.z-z)*dz)/Math.max(.00001,dx*dx+dz*dz),0,1);return Math.hypot(o.x-x-dx*t,o.z-z-dz*t)}
@@ -1240,7 +1240,7 @@ const AIR={gravity:17.5,jump:11.6,hold:21,boost:29,dodge:15};
 const CROSS_HOLD_MS=110;
 const tapWindow=()=>clamp(+cfg.tap||CROSS_HOLD_MS,110,320);
 let crossAt=null,crossBlocked=true,crossJump=false;
-function clearCross(){if(player)player.jumpQueued=false;crossAt=null;crossBlocked=true;crossJump=false}
+function clearCross(){if(player){player.use157=false;player.jumpQueued=false;}crossAt=null;crossBlocked=true;crossJump=false}
 function crossInput(now,held){
  if(crossBlocked){if(!held)crossBlocked=false;return false}
  if(held){if(crossAt===null)crossAt=now;return now-crossAt>=tapWindow()}
@@ -1412,26 +1412,77 @@ function oceanRender(p,cam,vp){
  }
  for(let a of duo?[p,other()]:[p])if(a.beam&&a.beam.until>runTime){let b=a.beam;draw(traceGPU,model(b.x,b.y,b.z,b.yaw,1,1,b.len,0,-b.pitch))}
 }
+function range157(){return [165,135,57,147,245,125,105][hunting()?hunt.gun:0]||165}
 function cursor156(p){
- if(p.aimUntil>runTime&&!duo&&!input.x&&!input.y)return [p.cx156,p.cy156];
+ if(p.free157)return [.5,.5];
+ if(p.aimUntil>runTime&&!duo)return [p.cx156,p.cy156];
  return [.5,p.wet?.48:.34]
 }
+function vector157(a,b){return [Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)]}
+function aimStep157(p,dt){
+ const stick=input.x||input.y;
+ if(stick||input.fire&&!(p.aimUntil>runTime)){
+ if(!p.free157){p.az157=p.fireYaw??p.yaw;p.el157=p.firePitch||0;p.arm157=0}
+ p.free157=true;p.aimUntil=0;
+ }
+ if(p.free157){
+ p.az157=angle(p.az157+input.x*dt*Math.PI*210/180);
+ p.el157=clamp(p.el157-input.y*dt*Math.PI*150/180,-80*Math.PI/180,85*Math.PI/180);
+ orbit=angle(p.az157-p.yaw);
+ let d=vector157(p.az157,p.el157),Y=p.y+1.7;
+ let len=[9.5,6.2,12.5][camMode]*opts.follow/100;
+ // Lift the boom along the local vertical. Retain the exact stick axis as sight.
+ let up=vector157(p.az157,p.el157+Math.PI/2),rise=lite?0:.22;
+ let back=d.map((v,i)=>rise*up[i]-v);
+ for(let r=.4;r<=len+.45;r+=.5){
+ let x=p.x+r*back[0],y=Y+r*back[1],z=p.z+r*back[2];
+ if(collides(x,z,.32,y)||y<.35&&land(x,z)||p.wet&&p.y<-2&&y>-.25){len=Math.max(0,r-.6);break}
+ }
+ p.arm157=Math.min(len,smooth(p.arm157,len,14,dt));
+ let eye=[p.x+back[0]*p.arm157,Y+back[1]*p.arm157,p.z+back[2]*p.arm157];
+ p.sight157={eye,at:eye.map((v,i)=>v+d[i]),fov:1.02*opts.fov/100};
+ if(!lite&&(!(p.preview157>runTime)||stick&&p.preview157>runTime+.045)){aim156(p);p.preview157=runTime+.065}
+ else if(lite){p.fireYaw=p.az157;p.firePitch=p.el157}
+ }else{
+ p.sight157=follow157(dt);
+ p.fireYaw=p.yaw;p.firePitch=0;
+ }
+ if(p.use157){p.use157=false;use147()}
+}
 function aim156(p){
- let [u,v]=cursor156(p),a=p.yaw+orbit+(input.back||keys.KeyV?Math.PI:0),b=0;
- if(p.view156){
- let {cam,vp}=p.view156,R=Math.tan(cam.fov/2),aspect=duo?viewW/viewH:canvas.width/canvas.height;
- let ray=i=>vp[i+3]+(2*u-1)*vp[i]*R*R*aspect*aspect+(1-2*v)*vp[i+1]*R*R;
- let x=ray(0),y=ray(4),z=ray(8),len=Math.hypot(x,y,z);x/=len;y/=len;z/=len;
- let [X,Y,Z]=cam.eye,d=85;
- for(let j=1;j<85;j+=1){let xx=X+x*j,yy=Y+y*j,zz=Z+z*j;if(collides(xx,zz,.06,yy)||yy<0&&land(xx,zz)){d=j;break}}
- let dx=X+x*d-p.x,dy=Y+y*d-p.y-1.7,dz=Z+z*d-p.z;
- a=Math.atan2(dx,dz);b=Math.atan2(dy,Math.hypot(dx,dz))
- }else if(p.aimUntil>runTime&&!duo)a=p.yaw+Math.atan2((u-.5)*canvas.width,(.61-v)*canvas.height);
- p.fireYaw=a;p.firePitch=b;return [Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)]
+ p.obscured157=false;let a=p.yaw,b=0;
+ if(p.free157&&!input.back&&!keys.KeyV){a=p.az157;b=p.el157;
+ if(!lite&&p.sight157){
+ let [x,y,z]=p.sight157.eye,d=vector157(a,b),[,L]=contact156({x,y,z},d,range157()+p.arm157);
+ if(L<=p.arm157+.02){p.obscured157=true}
+ else{
+ let X=x+L*d[0]-p.x,Y=y+L*d[1]-p.y-1.7,Z=z+L*d[2]-p.z;
+ a=Math.atan2(X,Z);b=Math.atan2(Y,Math.hypot(X,Z))
+ }
+ }
+ }
+ else {
+ let cam=(input.back||keys.KeyV)?follow157(0):p.sight157;
+ let [u,v]=cursor156(p);
+ if(cam&&!lite){
+ let {eye,at}=cam,V=view(eye,at,p.flight?p.roll*(opts.invert?1:1-opts.horizon/100):0),R=Math.tan(cam.fov/2),aspect=canvas.width/canvas.height*(duo?match.vertical?.5:2:1);
+ let vp=mult(projection(cam.fov,aspect),V);
+ let d=[0,4,8].map(i=>vp[i+3]+(2*u-1)*vp[i]*R*R*aspect*aspect+(1-2*v)*vp[i+1]*R*R);
+ let l=Math.hypot(...d)||1;d=d.map(x=>x/l);
+ let [X,Y,Z]=eye,origin={x:X,y:Y,z:Z},[,L]=contact156(origin,d,range157()+Math.hypot(X-p.x,Y-p.y-1.7,Z-p.z));
+ let x=X+d[0]*L-p.x,y=Y+d[1]*L-p.y-1.7,z=Z+d[2]*L-p.z;
+ if(x*d[0]+y*d[1]+z*d[2]<=0)[x,y,z]=d;
+ a=Math.atan2(x,z);b=Math.atan2(y,Math.hypot(x,z))
+ }else if(p.aimUntil>runTime&&!duo)a+=Math.atan2((u-.5)*canvas.width,(.61-v)*canvas.height);
+ else if(input.back||keys.KeyV)a+=Math.PI
+ }
+ p.fireYaw=a;p.firePitch=b;return vector157(a,b)
 }
 function contact156(o,d,range){
- let best=range,who=null;
- function check(t,h,r){let x=t.x-o.x,y=(t.y||0)+h-o.y,z=t.z-o.z,l=x*d[0]+y*d[1]+z*d[2],k=r*r-x*x-y*y-z*z+l*l;if(l<=0||k<0)return;let entry=Math.max(0,l-Math.sqrt(k));if(entry<best){best=entry;who=t}}
+ let mag=Math.hypot(...d);if(!Number.isFinite(mag)||mag<1e-8||!(range>0))return [null,0];
+ if(Math.abs(mag-1)>1e-6)d=d.map(v=>v/mag);
+ let best=range,who=null;if(collides(o.x,o.z,.09,o.y))return [null,0];
+ function check(t,h,r){let x=t.x-o.x,y=(t.y||0)+h-o.y,z=t.z-o.z,l=x*d[0]+y*d[1]+z*d[2],k=r*r-x*x-y*y-z*z+l*l;if(x*x+y*y+z*z<=r*r){if(best>0){best=0;who=t}return}if(l<=0||k<0)return;let entry=Math.max(0,l-Math.sqrt(k));if(entry<best||entry===best&&!who){best=entry;who=t}}
  for(let t of traffic)if(!(t.dead>runTime))check(t,1,t.kind===4?2.5:1.55);
  if(duo)check(other(),1,1.52);
  if(hunting())for(let m of hunt.live)if(m.hp)check(m,2.3,2.35);
@@ -1441,7 +1492,7 @@ function contact156(o,d,range){
 }
 function wound156(t,n){
  if(!t)return;
- if(hunting()){hunt.hits++;hunt.flash=runTime+.12}
+ player.hitUntil=runTime+.16;if(hunting()){hunt.hits++;hunt.flash=runTime+.12}
  if(duo&&t===other()){if(match.damage||match.type!=="roam")t.pending156=(t.pending156||0)+n;return}
  if(t===shark||traffic.includes(t)){
  t.armor=(t.armor??60)-n;player.hitUntil=runTime+.16;
@@ -1456,6 +1507,8 @@ function shoot156(dt){
  if(h){h.target=null;h.lock=false;h.heat=clamp(h.heat+dt*(down?1.8:-3),0,1)}
  if(!down||t<(h?h.fireAt:p.next156||0)||h&&countdown>0)return;
  let d=aim156(p),o={x:p.x,y:p.y+1.7,z:p.z},[target,L]=contact156(o,d,[165,135,57,147,245,125,105][g]);
+ if(p.obscured157){target=null;L=0}p.block157=!target&&L<range157()-.01?t+.24:0;
+ if(h&&target&&h.moons.includes(target))h.direct157=(h.direct157||0)+1;
  p.next156=t+[.24,.095,.72,.065,1.15,.17-.115*(h?.heat||0),.42][g]*(active147(p,20)?.62:1);
  p.beam={x:o.x+d[0]*L/2,y:o.y+d[1]*L/2,z:o.z+d[2]*L/2,yaw:p.fireYaw,pitch:p.firePitch,len:L,until:t+.085};
  if(h){h.tap=false;h.shots++;h.aim=p.fireYaw;h.pitch=p.firePitch;h.kick=t+.09;h.fireAt=p.next156;fx150(g);line150(o,{x:o.x+d[0]*L,y:o.y+d[1]*L,z:o.z+d[2]*L})}
@@ -1471,18 +1524,32 @@ function hud156(p){
  let msg='';
  if(p.wet){let [x,z,y]=course156[p.gate156||0];msg=(p.depthMode?'SUB  '+Math.round(-p.y)+' m':'SKIM')+'   /   '+(shark.alert?'SHARK  '+Math.round(dist(p,shark))+' m':'REEF  '+Math.round(Math.hypot(x-p.x,z-p.z))+' m  ↓'+(-y)+' m')}
  else if(labels156){let r=370;for(let [x,z,n] of landmarks){let d=Math.hypot(x-p.x,z-p.z);if(d<r&&(d<110||Math.cos(Math.atan2(x-p.x,z-p.z)-p.yaw-orbit)>.42)){r=d;msg=n+'  ·  '+Math.round(d)+' m'}}}
- tag.textContent=msg
+ if(p.free157&&lite){
+ let a=angle(p.az157-p.yaw);
+ node.style.left=(X+W*(.5+Math.sin(a)*.19*(duo?viewH/viewW:canvas.height/canvas.width)))*100+'%';
+ node.style.top=(Y+H*(.61-Math.cos(a)*.19))*100+'%';
+ msg=(p.el157<0?'DOWN ':'UP ')+Math.round(Math.abs(p.el157)*57.2958)+'°'+(p.wet?'  /  '+Math.round(-p.y)+' m':'')
+ }
+ if(p.block157>runTime)msg='BLOCKED';
+ else if(hunting()&&hunt.near?.shot>0&&hunt.near.d<165&&!lite)msg='INCOMING';
+ else if(!lite&&p.hitUntil>runTime)msg='HIT';
+ if(tag.textContent!==msg)tag.textContent=msg
 }
-canvas.addEventListener('pointermove',e=>{if(!duo&&phase==='run'&&e.pointerType==='mouse'){player.cx156=e.clientX/innerWidth;player.cy156=e.clientY/innerHeight;player.aimUntil=runTime+3}});
+canvas.addEventListener('pointermove',e=>{if(!duo&&phase==='run'&&e.pointerType==='mouse'){player.free157=false;player.sight157=null;player.cx156=e.clientX/innerWidth;player.cy156=e.clientY/innerHeight;player.aimUntil=runTime+3}});
 canvas.addEventListener('pointerdown',e=>{if(e.button===0&&phase==='run'&&!duo)mouse156=true});
 window.addEventListener('pointerup',()=>mouse156=false);
 window.addEventListener('blur',()=>mouse156=false);
 $('labels156').onchange=e=>labels156=e.target.checked;
-$('alt156').onchange=e=>alt156=Number(e.target.value);
-$('aimX156').oninput=e=>sx156=Number(e.target.value)/100;
-$('aimY156').oninput=e=>sy156=Number(e.target.value)/100;
-$('aimD156').oninput=e=>dz156=Number(e.target.value)/100;
+function opt157(k,d,l,h){return Number.isFinite(cfg[k])?clamp(cfg[k],l,h):d}
+function bindAim157(){
+ $("cam157").value=camMode;$("cam157").onchange=e=>{camMode=+e.target.value;camReady=false};
+ $("profile157").value=cfg.extraAim??-1;$("profile157").onchange=e=>{cfg.extraAim=+e.target.value;savePad();bindAim157()};
 
+ for(let [id,key,d] of [['alt156','extraAim',-1],['aimX156','aimX',100],['aimY156','aimY',100],['aimD156','deadAim',12],['curve157','curveAim',155],['outer157','outerAim',2],['flip157','flipAim',0]]){
+ let el=$(id);el.value=cfg[key]??d;el.onchange=el.oninput=e=>{cfg[key]=+e.target.value;if(key==="extraAim")$("profile157").value=cfg[key];savePad()}
+ }
+ $('reset157').onclick=()=>{for(let key of ['extraAim','aimX','aimY','deadAim','curveAim','outerAim','flipAim'])delete cfg[key];bindAim157();savePad()}
+}
 function update(dt){
 if(phase==="burn"){fireEnd-=dt;fireTick+=dt;crashFlash=.25;updateParticles(dt);if(fireEnd<=0)modal(true,"caught");return}
 if(phase!=="run")return;if(!seat)runTime+=dt;impactClock=Math.max(0,impactClock-dt);nearMissClock=Math.max(0,nearMissClock-dt);crashFlash=Math.max(0,crashFlash-dt*3);screenShake*=Math.exp(-6*dt);boostBuff=Math.max(0,boostBuff-dt);messageTime-=dt;if(messageTime<0)$("notice").classList.remove("on");
@@ -1531,7 +1598,7 @@ p.y=support;p.vy=0;}
 p.suspV+=(-58*p.susp-11*p.suspV)*dt;p.susp=clamp(p.susp+p.suspV*dt,-.08,.32);
 bank147(p,dt,slipping);
 p.spin+=p.speed*dt/.37;if(!p.flight&&!p.surface){p.roll=smooth(p.roll,clamp(-(p.lat||0)*.008,-.14,.14),6,dt);p.pitch=smooth(p.pitch,p.y>support+.3?clamp(-p.vy*.006,-.22,.22):-clamp((p.acc||0)*.005,-.1,.1),5,dt);}
-seaLife(p,dt);if(!hunting())shoot156(dt);for(const t of traffic){if(t.dead>runTime)continue;if(t.dead){t.dead=0;t.armor=60;placeTraffic(t,traffic.indexOf(t))}if(!seat)advance(t,dt);if(!seat&&traffic.indexOf(t)>18&&dist(t,p)>720&&(!duo||dist(t,other())>720)){placeTraffic(t,traffic.indexOf(t));continue}
+seaLife(p,dt);aimStep157(p,dt);if(!hunting())shoot156(dt);for(const t of traffic){if(t.dead>runTime)continue;if(t.dead){t.dead=0;t.armor=60;placeTraffic(t,traffic.indexOf(t))}if(!seat)advance(t,dt);if(!seat&&traffic.indexOf(t)>18&&dist(t,p)>720&&(!duo||dist(t,other())>720)){placeTraffic(t,traffic.indexOf(t));continue}
 let d=segmentDist(t,p.oldX,p.oldZ,p.x,p.z),r=t.kind===4?3.25:t.kind===3?1.60:2.0;if(p.y<2&&d<r+1.0&&speedAbs>2&&impactClock<=0){hit(speedAbs*.65,p.x,p.z);p.speed*=.48;p.vx*=.48;p.vz*=.48;const dx=p.x-t.x,dz=p.z-t.z,len=Math.max(.1,Math.hypot(dx,dz));let X=p.x+dx/len*1.2,Z=p.z+dz/len*1.2;if(!collides(X,Z,1,p.y)){p.x=X;p.z=Z;}}else if(p.y<2&&d<r+2.9&&speedAbs>20&&nearMissClock<=0){if(hunting())score147(player,60,"NEAR MISS");money+=25;nearMissClock=1.5;notify("NEAR MISS  + Rs 25",1.0)}}
 smokeTimer+=dt;if(!air&&speedAbs>5&&(drift>2.2||p.rough>.22)&&opts.dust&&smokeTimer>clamp(22/(drift+1),5,18)/opts.dust){addSmoke();smokeTimer=0;}
 crackTimer-=dt;if(boost&&speedAbs>55&&crackTimer<=0){crackTimer=.13;if(p.y<.4){cracks.push({x:p.x-fx*2,z:p.z-fz*2,life:4,yaw:p.yaw});shockwaves.push({x:p.x,z:p.z,life:.43,y:0});}for(let i=0;i<3;i++)particles.push({type:"spark",x:p.x-fx*1.9,z:p.z-fz*1.9,y:p.y+.65,vx:-fx*14+rr(-3,3),vz:-fz*14+rr(-3,3),vy:rr(-1,2),life:.4});}
@@ -1556,7 +1623,11 @@ function speedLines(){let fast=phase==="run"?clamp((Math.abs(player.speed)-60)/M
 let visibleRange=310,sizePending=false;
 function resize(){let s=quality==="low"?.66:quality==="medium"?.87:quality==="high"?1:autoScale;s*=opts.res/100*(duo?.85:1);const cap=quality==="high"?1600:quality==="medium"?1280:quality==="low"?(lite?640:900):lite?800:1100;const w=Math.max(320,Math.min(cap,Math.round(innerWidth*s))),h=Math.max(200,Math.round(w*innerHeight/innerWidth));if(canvas.width!==w||canvas.height!==h){if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;if(gl)gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight)}visibleRange=quality==="high"?540:quality==="medium"?410:quality==="low"?245:clamp(275+(autoScale-.6)*225,245,370);visibleRange*=opts.range/100*(duo?.76:1);}
 addEventListener("resize",()=>{sizePending=true});
-function camera(dt){let p=player,Y=p.y||0,speed=Math.abs(p.speed),fast=clamp(speed/MAXSPD,0,1);
+function camera(dt){
+ if(phase==="run"&&player.sight157&&!input.back&&!keys.KeyV)return player.sight157;
+ return follow157(dt)
+}
+function follow157(dt){let p=player,Y=p.y||0,speed=Math.abs(p.speed),fast=clamp(speed/MAXSPD,0,1);
 if(p.wet&&Y<-1.5){orbit=angle(orbit+input.x*dt*3.4);tilt=clamp(tilt+input.y*dt*7,-6,6);let a=p.yaw+orbit;return {eye:[p.x-8*Math.sin(a),Math.min(-.8,Y+3+tilt),p.z-8*Math.cos(a)],at:[p.x+6*Math.sin(a),Y+1.4-4*Math.sin(p.pitch),p.z+6*Math.cos(a)],fov:1.03}}if(phase==="menu"){const a=.13*Math.sin(performance.now()*.00015);return {eye:[p.x+8+a*5,4.3,p.z-7],at:[p.x-3,1.5,p.z],fov:.98}}
 if(phase==="burn"||phase==="over"&&fireTick>0){let a=p.yaw-1.25+Math.min(fireTick,4.5)*.30;return {eye:[p.x+Math.sin(a)*9,Y+4.2,p.z+Math.cos(a)*9],at:[p.x,Y+1.7,p.z],fov:.92}}
 if((keys.KeyV||input.back)){const fx=Math.sin(p.yaw),fz=Math.cos(p.yaw);return {eye:[p.x+fx*8,Y+3.8,p.z+fz*8],at:[p.x-fx*7,Y+1.6,p.z-fz*7],fov:1.1};}
@@ -1629,6 +1700,11 @@ function overhead(){
  if(dist(goal,p)<range){dot(goal.x,goal.z,5,"#33ffd044");stroke("#5bffd6",.48)}
  for(let t of traffic)if(!(t.dead>runTime)&&dist(t,p)<range)pose(t,()=>{rect(.35,-.4,2.3,4.7,"#15232888");rect(0,0,2.2,t.kind===4?8:4.5,["#e7e3ce","#b74937","#448796","#3eb689","#d74832","#d4cec1"][t.kind]);rect(0,.85,1.9,.85,"#1d3037")});
  for(let n of npcs)if(!n.fallen&&dist(n,p)<range){dot(n.x,n.z,.54,"#139e89");dot(n.x,n.z,.29,"#efbc91")}
+ if(p.free157&&!input.back&&!keys.KeyV){
+ let r=H*.19/zoom;
+ g.beginPath();g.moveTo(p.x,p.z);g.lineTo(p.x+Math.sin(p.az157)*r,p.z+Math.cos(p.az157)*r);
+ stroke("#092532",4/zoom);stroke("#ffcf50",2/zoom)
+ }
  pose(p,()=>{dot(.45+p.y*.1,-.55,2.2,"#10181f66");let k=1.28+Math.min(.65,p.y*.02);g.scale(k,k);
  if(boost){rect(0,-3,.85,3,"#62dfff");rect(0,-2.7,.43,2,"#ebffff")}
  for(let s of [-1,1]){rect(s*.94,0,.26,3.7,"#172128");rect(s*.66,3,.48,2,"#ffec9b33")}
@@ -1644,7 +1720,7 @@ function overhead(){
 
 function render(dt){
  const p0=player,x0=p0.x,z0=p0.z,y0=p0.y;
- if(phase==="run"&&p0.prevY!=null&&Math.hypot(x0-p0.oldX,z0-p0.oldZ)<4&&Math.abs(p0.prevY-y0)<3){
+ if(!p0.free157&&phase==="run"&&p0.prevY!=null&&Math.hypot(x0-p0.oldX,z0-p0.oldZ)<4&&Math.abs(p0.prevY-y0)<3){
  let t=clamp(fixed*60,0,1);p0.x=lerp(p0.oldX,x0,t);p0.z=lerp(p0.oldZ,z0,t);p0.y=lerp(p0.prevY,y0,t)}
  try{paintScene(dt);hud156(p0)}finally{p0.x=x0;p0.z=z0;p0.y=y0}
 }
@@ -1667,8 +1743,8 @@ const tar=duo?target():fareState==="pickup"?pickup:destination;if(tar&&dist(p,ta
 for(const r of ramps)if(dist(r,p)<visibleRange)draw(rampGPU,model(r.x,.035,r.z,r.yaw));
 for(const c of cracks)if(dist(c,p)<160)draw(crackGPU,model(c.x,0,c.z,c.yaw));
 for(const c of shockwaves){let r=.8+(1-c.life/.55)*10;draw(ringGPU,model(c.x,c.y,c.z,0,r,1,r));}
-if(opts.shadow&&!p.wet)draw(shadowGPU,model(p.x,.028,p.z,p.yaw,1.05+Math.min(.5,p.y*.018),1,2.0));carAt(p);
-carJets(p);if(duo&&dist(other(),p)<visibleRange)carJets(other());
+if(opts.shadow&&!p.wet)draw(shadowGPU,model(p.x,.028,p.z,p.yaw,1.05+Math.min(.5,p.y*.018),1,2.0));if(!p.free157||p.arm157>3.2){carAt(p);carJets(p);}
+if(duo&&dist(other(),p)<visibleRange)carJets(other());
 if(phase==="burn"||phase==="over"&&fireTick>0)moonCutscene(p);
 else if(hunting())world150(vp);else if(rider.active&&dist(rider,p)<visibleRange){if(opts.shadow)draw(shadowGPU,model(rider.x,.024,rider.z,0,1.8,1,1.8));let t=performance.now()*.003;draw(moonGPU,model(rider.x,rider.y+2.45+Math.sin(t)*.25,rider.z,rider.yaw,1.15,1.15+Math.sin(t*3)*.04,1.15,Math.sin(t*2)*.08));if(rider.boost)draw(jetGPU,model(rider.x,rider.y+1.65,rider.z,rider.yaw,2,2,2.6));}
 for(const q of nearby147(p,duo?90:135)){
@@ -1781,7 +1857,7 @@ function classic153(c){
 if(classic153(cfg)){try{localStorage.setItem("rush.ds4",JSON.stringify(cfg))}catch{}}
 function raw151(p,c){return c.face==='raw'}
 function face151(p,c,i){return i<3&&raw151(p,c)?[1,2,0][i]:i}
-function syncPanel(){
+function syncPanel(){bindAim157();
  $("layout151").value=cfg.face||'standard';$("layout151").onchange=()=>{cfg.face=$("layout151").value;clearCross();savePad()};
  $("instant151").checked=!!cfg.instant;$("instant151").onchange=()=>{cfg.instant=$("instant151").checked;clearCross();savePad()};
  $("tap150").value=tapWindow();$("tapDisplay").textContent=tapWindow()+" ms";
@@ -1801,7 +1877,7 @@ syncPanel();
 $("padReset").onclick=()=>{cfg=JSON.parse(JSON.stringify(defaults));classic153(cfg);clearCross();savePad();syncPanel()};
 $("connectPad").onclick=$("pausePad").onclick=()=>{panel.showModal();paintAt=0};
 $("padDone").onclick=()=>panel.close();
-function resetView(){orbit=tilt=freeUntil=0;camReady=false}
+function resetView(){if(player){player.sight157=null;player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;}orbit=tilt=freeUntil=0;camReady=false}
 function vibrate(now){
  const a=pad?.vibrationActuator;
  if(!cfg.power||!a?.playEffect||now<pulseAt&&!impact)return;
@@ -1834,6 +1910,10 @@ function padPoll(now){
  $("padInfo").textContent=pad?"Connected · "+pad.id+(pad.mapping==="standard"?"":" · Check button mapping")+(pad.vibrationActuator?.playEffect?"":" · No rumble detected"):blocked?"Gamepad access unavailable. Try a secure browser window.":"Pair via Bluetooth or USB, then press any controller button.";
  }
  if(panel.open&&now>=paintAt){
+ let u=axis(2),v=axis(3),r=Math.hypot(u,v),dz=opt157("deadAim",12,0,30)/100;
+ let f=Math.pow(clamp((r-dz)/(1-opt157("outerAim",2,0,25)/100-dz),0,1),opt157("curveAim",155,100,250)/100)/(r||1);
+ $("preview157").textContent="Stick "+u.toFixed(2)+" / "+v.toFixed(2)+" → "+Math.round(210*u*f*opt157("aimX",100,30,200)/100)+"°/s yaw, "+Math.round((cfg.flipAim?150:-150)*v*f*opt157("aimY",100,30,200)/100)+"°/s pitch";
+
  paintAt=now+40;
  $("read151").textContent=(raw151(pad,cfg)?"Raw DS4":"Standard")+" · "+(value(cfg.bind[0])>.5?"× PRESSED":value(cfg.bind[3])>.5?"△ FIRE":"Press × to check mapping");
  for(let b of defaults.bind){let el=$("btn"+b);el.classList.toggle("on",value(b)>.05);if(b===6||b===7)el.textContent=(b===6?"L2 ":"R2 ")+Math.round(value(b)*100)+"%"}
@@ -1849,11 +1929,14 @@ function padPoll(now){
  if(mapPinned||keys.KeyB){clearCross();return}
  input.gas=value(cfg.bind[7]);input.reverse=value(cfg.bind[6]);input.brake=value(cfg.bind[4]);
  input.side=stick(0);input.pitch=-stick(1);input.turn=clamp(stick(0)*cfg.steer/100,-1,1)*(1-.42*Math.min(1,Math.abs(player.speed)/MAXSPD));
- let a156=axis(2),b156=axis(3),r156=Math.hypot(a156,b156),dead156=dz156,f156=Math.pow(clamp((r156-dead156)/(.98-dead156),0,1),1.55)/(r156||1);input.x=a156*f156*sx156;input.y=b156*f156*sy156;input.hand=held(5);input.jump=false;
+ let a156=axis(2),b156=axis(3),r156=Math.hypot(a156,b156),dead156=opt157("deadAim",12,0,45)/100,f156=Math.pow(clamp((r156-dead156)/(1-opt157("outerAim",2,0,25)/100-dead156),0,1),opt157("curveAim",155,100,250)/100)/(r156||1);input.x=a156*f156*opt157("aimX",100,30,200)/100;input.y=b156*f156*opt157("aimY",100,30,200)/100*(cfg.flipAim?-1:1);
+ const alt156=cfg.extraAim??-1;
+ if(held(13)&&tap(11)){resetView();player.center157=true;}if(player.center157){input.x=input.y=0;}
+ if(!held(13)&&!held(11))player.center157=false;input.hand=held(5);input.jump=false;
  if(tap(0)&&crossBlocked)crossBlocked=false;
- if(cfg.instant){input.jump=held(0);input.nos=held(8)&&!held(3)&&!held(11)}else input.nos=crossInput(now,held(0));input.back=held(13);
+ if(cfg.instant){input.jump=held(0);input.nos=held(8)&&!held(3)&&!held(11)}else input.nos=crossInput(now,held(0));input.back=held(13)&&!player.center157;
  input.asc=input.gas>.2;input.desc=input.reverse>.2;input.strafe=player.flight?+held(cfg.right??15)-held(cfg.left??14):0;
- if(tap(1))use147();if(tap(2))cycle147();
+ if(tap(1))player.use157=true;if(tap(2))cycle147();
  if(hunting()){
   // Share toggles damping on press, just like 1.4.7. A combat chord restores the prior mode.
   if(tap(8)){hunt.shareBefore=player.manual;hunt.share=true;if(!cfg.instant&&!held(3)&&!held(11))assistSwitch()}
@@ -1867,8 +1950,10 @@ function padPoll(now){
   if(tap(8)&&!cfg.instant)assistSwitch();
   if(tap(3)&&held(8))player.flight?levelOut(player):recover();input.fire=held(3)&&!held(8)
  }
- if(alt156>=0&&held(alt156))input.fire=true;else if(tap(10)&&nearNPC&&Math.abs(player.speed)<4)talk();else if(tap(10)){chime(370,.32);chime(466,.32)}
- if(alt156!==11&&tap(11)&&!(hunting()&&held(8))){camMode=(camMode+1)%3;resetView()}
+ if((alt156===10||alt156===11)&&held(alt156)&&!player.center157&&!held(13))input.fire=true;
+ if(alt156===11&&held(13)&&tap(10)){camMode=(camMode+1)%3;input.back=0;camReady=false;return}
+ if(alt156===10&&!held(13)){}else if(tap(10)&&nearNPC&&Math.abs(player.speed)<4)talk();else if(tap(10)){chime(370,.32);chime(466,.32)}
+ if(!player.center157&&alt156!==11&&tap(11)&&!(hunting()&&held(8))){camMode=(camMode+1)%3;camReady=false}
  if((!player.flight||![cfg.left??14,cfg.right??15].includes(14))&&tap(14)){muted=!muted;if(muted)window.speechSynthesis?.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}
  if((!player.flight||![cfg.left??14,cfg.right??15].includes(15))&&tap(15))resetView();
  vibrate(now)
@@ -1996,7 +2081,7 @@ function localKey(e,down){
  let both=!assigned[0]&&!assigned[1],i=both?+!!p2[k]:assigned[0]?1:0;if(assigned[i])return true;
  k=both?p2[k]||({Enter:"KeyH",Digit6:"KeyF"})[k]||k:k;
  loadSeat(i);keys[k]=down;if(k==="KeyA"&&down&&!e.repeat&&!showing&&!mapPinned)player.jumpQueued=true;
- if(down&&!e.repeat&&!showing&&!mapPinned){if(k==="KeyQ")use147();if(k==="Tab")cycle147();if(k==="KeyE")talk();if(k==="KeyR")recover();if(k==="KeyC")camMode=(camMode+1)%3;if(k==="KeyF")assistSwitch()}
+ if(down&&!e.repeat&&!showing&&!mapPinned){if(k==="KeyQ")player.use157=true;if(k==="Tab")cycle147();if(k==="KeyE")talk();if(k==="KeyR")recover();if(k==="KeyC")camMode=(camMode+1)%3;if(k==="KeyF")assistSwitch()}
  save(i);loadSeat(0);return true
 }
 $("profile").onchange=()=>{
