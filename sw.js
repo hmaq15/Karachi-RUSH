@@ -1,4 +1,4 @@
-const prefix='karachi-rush-1.5.7:'+self.registration.scope+':',build=prefix+'1';
+const prefix='karachi-rush-1.5.8:'+self.registration.scope+':',build=prefix+'1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);
  await cache.addAll(['./index.html','./rush.webmanifest','./classic-1.4.7.html']);
