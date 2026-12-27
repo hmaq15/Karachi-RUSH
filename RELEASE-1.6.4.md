@@ -36,3 +36,6 @@ Original code only, no new dependencies or copied external code: benmcinnes/Arca
 | ordinary steering drift activation | 0 | 0 |
 
 Normal-map Moon Hunter route reached 300 km/h after combined NOS/drift exit without damage; normal drift / exit and braking worked. All seven non-Legacy cars' matched controlled drift/NOS trajectories identical. Syntax check passed. R7 post shader source unchanged. Physical DS4 actual feel and real hardware FPS require Hasan's playtest; no 9.5 subjective grade claimed.
+
+### Lens-default hotfix
+User requested normal live URL to have the existing R7 optics enabled without query parameters. One-time versioned setting migration restores Follow system for legacy Off selections, including the user recording where lensSetting=0; respects OS reduced motion and all subsequent deliberate Off selections. No shader, physics, camera, control, score, or UI geometry changes.

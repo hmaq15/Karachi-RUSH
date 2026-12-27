@@ -1641,6 +1641,20 @@ const traffic=[];
 
 const opts={car:1,res:100,range:100,detail:1,shadow:1,dust:100,blur:2,aa:0,shake:65,haze:100,fov:100,follow:100,stiff:100,horizon:100,invert:0,inputs:1};
 try{for(let k in opts){let n=JSON.parse(localStorage.krOpts||'{}')[k];if(Number.isFinite(n))opts[k]=n}}catch{}
+// 1.6.4 lens-default migration: restore the game default once for old Off settings.
+// Follow system keeps reduced-motion preferences respected. Later deliberate
+// Off selections persist normally; there is no per-load forced enable.
+try{
+ if(localStorage.getItem('krLensDefault164')!=='1'){
+  if(opts.blur===0){
+   opts.blur=2;
+   let saved=JSON.parse(localStorage.krOpts||'{}');saved.blur=2;
+   localStorage.krOpts=JSON.stringify(saved);
+  }
+  localStorage.setItem('krLensDefault164','1');
+ }
+}catch{}
+
 // Explicit per-game opt-in, without changing the OS accessibility setting.
 if(new URLSearchParams(location.search).get('lens')==='on')opts.blur=1;
 let duo=false,seat=0,slots=[],match=null,practice=false,lab=null,viewW=0,viewH=0,benchTime=0,viewX=0,viewY=0,aid=false;
