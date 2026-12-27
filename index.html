@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.7 · Drift Recovery</title>
+<title>Karachi RUSH · Build 1.6.8 · Road & Glide</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,11 +221,11 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.7 · DRIFT RECOVERY</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.8 · ROAD & GLIDE</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
-<div id="wheel162" hidden style="pointer-events:none;position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:#04161ddd;border:2px solid #ffd34d"></div><div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.6.7&amp;quality=low">Restart in Low graphics</a></div></div>
+<div id="wheel162" hidden style="pointer-events:none;position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:#04161ddd;border:2px solid #ffd34d"></div><div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.6.8&amp;quality=low">Restart in Low graphics</a></div></div>
 <dialog id="padPanel" aria-label="Controller settings"><div id="preview157"></div><label>Extra fire button (R3 fires)<select id="profile157"><option value="-1">None</option><option value="10">L3 · ↓ + L3 camera</option><option value="11">R3 · ↓ + L3 camera</option></select></label><label>Camera<select id="cam157"><option value="0">Wide</option><option value="1">High</option><option value="2">Chase</option><option value="3">Close</option></select></label><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
 <label>Face buttons <select id="layout151"><option value="standard">Standard (1.4.7)</option><option value="raw">Raw DS4</option></select></label>
 <label><input type="checkbox" id="instant151"> Dedicated jump · × jumps on press, Share holds NOS</label>
@@ -912,11 +912,44 @@ function body162(p,b){
 }
 const rows162={},rev162=new Mesh();rev162.box(0,0,0,.46,.09,.05,[3,3,3]);const white162=rev162.upload();
 
+// Legacy Coupe folding side gliders. Static original low-poly geometry, two
+// draw calls only while extending/retracting. No collision or physics geometry.
+// The body-local transform follows the same quaternion as the actual chassis.
+function wingMesh168(side){
+ const m=new Mesh(),rows=[[0, .70,-.72,0],[.76,.40,-.76,.045],[1.89,-.17,-.65,.11]];
+ for(let j=0;j<rows.length-1;j++){
+  const [x,lead,tail,y]=rows[j],[X,L,T,Y]=rows[j+1];
+  const p=(a,b,c)=>[a*side,b,c],mid=(lead+tail)*.55,mid2=(L+T)*.55;
+  const A=p(x,y,lead),B=p(X,Y,L),C=p(X,Y+.055,mid2),D=p(x,y+.065,mid),E=p(x,y,tail),F=p(X,Y,T);
+  m.quad(A,B,C,D,'#73838b');m.quad(D,C,F,E,'#35464f');
+  m.quad(p(x,y-.055,lead),p(x,y-.055,tail),p(X,Y-.045,T),p(X,Y-.045,L),'#26333a');
+  m.quad(A,p(x,y-.055,lead),p(X,Y-.045,L),B,'#c06424');
+  m.quad(E,F,p(X,Y-.045,T),p(x,y-.055,tail),'#17242b');
+  // Narrow warm-liveried leading edge. It catches light, not an emissive effect.
+  m.quad(p(x,y+.009,lead-.035),p(X,Y+.009,L-.035),p(X,Y+.013,L-.105),p(x,y+.013,lead-.105),'#d88645');
+ }
+ const [x,lead,tail,y]=rows[2];
+ m.quad([side*x,y,lead],[side*x,y,tail],[side*x,y-.045,tail],[side*x,y-.045,lead],'#25343a');
+ m.box(side*.12,.01,-.02,.24,.10,.40,'#27353b');
+ return m.upload()
+}
+const gliderWings168=[wingMesh168(-1),wingMesh168(1)];
+function wingAmount168(o){
+ const a=clamp(lerp(o.wingPrev168??o.wing168??0,o.wing168||0,clamp(fixed*60,0,1)),0,1);
+ return a*a*(3-2*a)
+}
+function wingPose168(a,side,airborne){
+ return model(side*(.36+.51*a),.13+.16*a,0,0,.08+.92*a,1,1,airborne?-side*(1-a)*.30:side*(1-a)*.10,0)
+}
+function drawGlider168(o,b){
+ if(o.carId!==0)return;const a=wingAmount168(o);if(a<.008)return;
+ for(let j=0;j<2;j++){const side=j?1:-1;draw(gliderWings168[j],mult(b,wingPose168(a,side,!!o.flight)))}
+}
 function carAt(obj){const b=obj.flight?mult(model(obj.x,obj.y+1.06,obj.z),mult(basis(obj),model(0,-1,0))):model(obj.x,(obj.y||0)+.06-(obj.susp||0),obj.z,obj.yaw,1,1,1,obj.roll||0,obj.carId===0&&!obj.wet&&!obj.surface?(obj.bodyPitch166??obj.pitch??0):obj.pitch||0);if(obj===player){
  let h={aim:obj.fireYaw??obj.yaw,pitch:obj.firePitch||0,gun:hunting()?hunt.gun:0},bx=mult(b,model(0,1.45,-.22)),gun=model(obj.x,obj.y+muzzle162(obj),obj.z,h.aim,1,1,h.kick>runTime?.8:1,0,-h.pitch);
  draw(gunModels[h.gun],gun)
  }const damage=obj.damage||0;
-if(obj.effects&&active147(obj,6))draw(ringGPU,model(obj.x,obj.y+.45,obj.z,0,2.4,1,2.4));if(obj.carId!==undefined&&body162(obj,b))return;if(obj.braking&&obj.speed>=-.3)for(let i of [-1,1])draw(stopLamp,mult(b,model(i*.54,.69,-2.16)));draw(duo&&(obj===player||obj===other())?(paints158[$(obj.blue?"paint159":"paint158").selectedIndex]||carGPU):obj.color!==undefined?(paints158[obj.color]||carGPU):obj===player&&!duo&&paints158[$("paint158").selectedIndex]?paints158[$("paint158").selectedIndex]:obj.blue?blueCar:damage>.09?damagedCars[obj.damageSide||0][Math.min(2,Math.floor(damage*3))]:carGPU,b);
+if(obj.effects&&active147(obj,6))draw(ringGPU,model(obj.x,obj.y+.45,obj.z,0,2.4,1,2.4));drawGlider168(obj,b);if(obj.carId!==undefined&&body162(obj,b))return;if(obj.braking&&obj.speed>=-.3)for(let i of [-1,1])draw(stopLamp,mult(b,model(i*.54,.69,-2.16)));draw(duo&&(obj===player||obj===other())?(paints158[$(obj.blue?"paint159":"paint158").selectedIndex]||carGPU):obj.color!==undefined?(paints158[obj.color]||carGPU):obj===player&&!duo&&paints158[$("paint158").selectedIndex]?paints158[$("paint158").selectedIndex]:obj.blue?blueCar:damage>.09?damagedCars[obj.damageSide||0][Math.min(2,Math.floor(damage*3))]:carGPU,b);
 if(opts.car&&damage>.14&&obj.damageSide===1)draw(crushGPU,mult(b,model(0,0,-1.91+damage*.17,0,1,1,1,damage*.07,0)));
 for(let s of [-1,1])for(let z of [-1.27,1.25]){let w=model(s*.86,.43+(obj.susp||0)+(obj.flight?0:clamp(-s*.8*(obj.roll||0)+z*(obj.pitch||0),-.12,.12)),z,z>0?obj.steer*.30:0,1,.87,.87,0,z<0?(obj.rearSpin??obj.spin??0):(obj.spin||0));if(obj.pods>.01){let a=obj.pods;w=model(s*(.86+.36*a),.43,z,a*Math.PI/2,1,.87,.87);draw(rotorGPU,mult(b,model(s*(.86+.36*a),.43,z+.25,a*Math.PI/2,1,1,1,0,runTime*30)))}draw(wheelGPU,mult(b,w))}}
 
@@ -1598,7 +1631,12 @@ function drive147(p,dt,up,down,hand){
  const gripTurn=calibratedSteer*f.turn*(frontDrive?1-.12*up:1)*sign*Math.min(2.9,speed*.40,2.35/(1+speed*.017));
  // Combined-grip budget: brake/drive demand reduces lateral authority smoothly.
  const longitudinal=legacy?clamp(Math.abs(drive)/Math.max(1,traction*13),0,1):0;
- const combined=legacy?Math.sqrt(Math.max(.50,1-.50*longitudinal*longitudinal)):1;
+ // A little more lateral reserve is consumed by mid-corner braking. This is
+ // confined to dry ordinary driving; the actual longitudinal brake force stays unchanged.
+ const roadWeight168=ordinary166&&u>5&&surface===0?1-clamp((speed-limit-.5)/4,0,1):0;
+ const normalRoad168=roadWeight168>0;
+ const brakeCorner168=normalRoad168&&braking?roadWeight168*clamp((speed*3.6-60)/70,0,1):0;
+ const combined=legacy?Math.sqrt(Math.max(.50,1-.50*longitudinal*longitudinal*(1+.85*brakeCorner168*(1-longitudinal)))):1;
  // Front-axle load influences normal steering authority modestly under brakes/power.
  const loadBalance=legacy?ordinary166?clamp(1+(front-.49)*.78,.89,1.10):clamp(1+(front-.49)*.64,.90,1.09):1;
  const turnLimit=lerp(47,31,highSteer)*traction*combined*loadBalance/a;
@@ -1613,7 +1651,10 @@ function drive147(p,dt,up,down,hand){
    const knee=.48;
    if(fullRatio>1.025&&rawRatio>knee){
     const x=clamp((rawRatio-knee)/(fullRatio-knee),0,1),m=Math.min(2.8,(fullRatio-knee)/(1-knee));
-    const limited=knee+(1-knee)*(x*x*(3-2*x)+m*x*(1-x)*(1-x));
+    // Retain the same full-lock cap and the same micro-steer tangent, but
+    // leave a positive slope at the upper end on ordinary grip. NOS is untouched.
+    const upperSlope=normalRoad168?.70*roadWeight168*clamp((speed*3.6-140)/65,0,1):0;
+    const limited=knee+(1-knee)*(x*x*(3-2*x)+m*x*(1-x)*(1-x)-upperSlope*x*x*(1-x));
     const weight=clamp((speed*3.6-125)/55,0,1),ease=weight*weight*(3-2*weight);
     normalDesired=lerp(normalDesired,Math.sign(normalDesired)*turnLimit*limited,ease);
    }
@@ -1625,6 +1666,13 @@ function drive147(p,dt,up,down,hand){
  const loose=clamp((1-grip)*.8,0,.55);
  const driftMix=slide*(t?.driftMix??1)+(1-slide)*loose;
  p.yawRate=lerp(gripRate,legacyRate,driftMix);
+ // Limit only the chassis angular acceleration of large, fast corrections;
+ // no added controller latency, no small-stick filtering, no effect during R1/NOS.
+ if(normalRoad168&&speed>125/3.6){
+   const v=clamp((speed*3.6-125)/80,0,1),weight=v*v*(3-2*v);
+   const yawLimit=lerp(100,lerp(16,5.8,weight),roadWeight168);
+   p.yawRate=yaw+clamp(p.yawRate-yaw,-dt*yawLimit,dt*yawLimit);
+ }
  // Bound changes in yaw during a high-slip catch without restricting normal steering or the R1 entry.
  if(recovery167&&Math.abs(priorV)>1.1){
    const yawCatch=lerp(6.5,11.5,clamp(Math.abs(priorV)/22,0,1))*(counter?1.12:1);
@@ -1655,14 +1703,17 @@ function drive147(p,dt,up,down,hand){
  // rolling direction. Never discard lateral velocity purely due to a body-frame
  // projection or create energy when the tyres regain their grip.
  const recoveryForward=recovery167&&u>2&&next>0&&!braking;
- let cap=boost?MAXSPD:Math.min(MAXSPD,Math.max(limit,(recoveryForward?Math.hypot(u,priorV):speed)-dt*4));
- if(recovery167&&Math.abs(priorV-slipTarget)>.15){
+ const landingForward=legacy&&!hand&&!boost&&p.jumpLanding168>0&&u>2&&next>0&&!braking;
+ const retainForward=recoveryForward||landingForward;
+ if(legacy)p.jumpLanding168=hand||boost?0:Math.max(0,(p.jumpLanding168||0)-dt);
+ let cap=boost?MAXSPD:Math.min(MAXSPD,Math.max(limit,(retainForward?Math.hypot(u,priorV):speed)-dt*4));
+ if((recovery167||landingForward)&&Math.abs(priorV-slipTarget)>.15){
    const slipError=priorV-slipTarget;
    // A smaller remaining slip gets a smaller correction: no hard zero-crossing snap.
    const correction=Math.min(lerp(35,46,clamp(speed/limit,0,1)),5+2.3*Math.abs(slipError))*traction*(counter?1.10:1);
    v=priorV+clamp(v-priorV,-dt*correction,dt*correction);
  }
- if(recoveryForward){
+ if(retainForward){
    const available=Math.hypot(next,lateral);
    const projected=Math.hypot(w,v);
    // Dissipate a small, bounded portion as tyres scrub, but preserve the
@@ -2033,16 +2084,19 @@ const AIR={gravity:17.5,jump:11.6,hold:21,boost:29,dodge:15};
 const CROSS_HOLD_MS=110;
 const tapWindow=()=>clamp(+cfg.tap||CROSS_HOLD_MS,110,320);
 let crossAt=null,crossBlocked=true,crossJump=false;
-function clearCross(){if(player){player.use157=false;player.jumpQueued=false;player.crossInstant163=false;}crossAt=null;crossBlocked=true;crossJump=false}
+function clearCross(){if(player){player.use157=false;player.jumpQueued=false;player.crossInstant163=false;player.jumpTapDir168=null;player.jumpBufferDir168=null;}crossAt=null;crossBlocked=true;crossJump=false}
 function crossInput(now,held){
  if(crossBlocked){if(!held)crossBlocked=false;return false}
  // Classify once using observed held samples. A release before boost is a tap.
  if(held){
   if(crossAt===null)crossAt={deadline:now+tapWindow(),boosted:false};
+  // Sample direction during a tap, not only on the release frame. A simultaneous
+  // stick/X release should retain the player's deliberate air-dodge direction.
+  if(player.carId===0&&!crossAt.boosted&&Math.hypot(input.side||0,input.pitch||0)>=.38)crossAt.dir168=[input.side||0,input.pitch||0];
   if(now>=crossAt.deadline)crossAt.boosted=true;
   return crossAt.boosted
  }
- if(crossAt!==null&&!crossAt.boosted)crossJump=true;
+ if(crossAt!==null&&!crossAt.boosted){crossJump=true;if(player.carId===0)player.jumpTapDir168=crossAt.dir168||null;}
  crossAt=null;return false
 }
 // Original arcade tuning for the coupe. Orientation uses the same basis for thrust and rendering.
@@ -2056,7 +2110,7 @@ function rotateQ(q,x,y,z){
  return r.map(n=>n/len)
 }
 function poseQ(p){return rotateQ(rotateQ(rotateQ([0,0,0,1],0,p.yaw,0),p.pitch,0,0),0,0,p.roll)}
-function flightReset(p){p.r1Drift167=false;p.flight=null;p.slide=0;p.driftRecover164=null;p.roadBoost165=false;p.exitBoost165=false;p.exitHigh166=0;p.loadAccel165=0;p.pitchVel166=0;p.bodyPitch166=0;p.driftTail164=false;p.driftFeedback164=0;p.roll=p.pitch=0;p.surface=null;p.lift=0;p.thrust=0;p.strafe=0;p.buffer=0}
+function flightReset(p){p.jumpLanding168=0;p.jumpTapDir168=null;p.jumpBufferDir168=null;p.r1Drift167=false;p.flight=null;p.slide=0;p.driftRecover164=null;p.roadBoost165=false;p.exitBoost165=false;p.exitHigh166=0;p.loadAccel165=0;p.pitchVel166=0;p.bodyPitch166=0;p.driftTail164=false;p.driftFeedback164=0;p.roll=p.pitch=0;p.surface=null;p.lift=0;p.thrust=0;p.strafe=0;p.buffer=0}
 function takeoff(p,held){
  p.tricks=0;p.yawRate=0;p.rough=0;p.flight={age:0,hold:held,spin:null,pitchRate:0,rollRate:0,yawRate:0,q:poseQ(p),delay:0,drive:false};
 }
@@ -2074,21 +2128,24 @@ function fly(p,dt,pressed,jump,turn,hand,up,down){
  let forward=pitch||((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0));
  if(!jump)f.hold=false;
  if(f.hold&&f.age<.18)p.vy+=AIR.hold*(t?.jump??1)*dt;
- if(pressed)p.buffer=.18;
+ if(pressed){p.buffer=.18;if(p.carId===0){p.jumpBufferDir168=p.jumpTapDir168||[side,forward];p.jumpTapDir168=null}}
  if(p.buffer>0&&f.delay<=0){
   p.buffer=0;f.delay=.14;f.hold=false;
-  let len=Math.hypot(side,forward),s=Math.sin(p.yaw),c=Math.cos(p.yaw);
+  const dir168=p.carId===0?p.jumpBufferDir168:null;
+  p.jumpBufferDir168=null;
+  const jumpSide=dir168?dir168[0]:side,jumpForward=dir168?dir168[1]:forward;
+  let len=Math.hypot(jumpSide,jumpForward),s=Math.sin(p.yaw),c=Math.cos(p.yaw);
   if(len<.38){
    let m=basis(p),j=AIR.jump*(t?.jump??1)*(active147(p,8)?1.5:1);p.vx+=m[4]*j;p.vy+=m[5]*j;p.vz+=m[6]*j;p.jump12=2;notify("AIR JUMP",.55)
   }else{
-   let X=side/len,Z=forward/len,low=p.y-roofAt(p.x,p.z,p.y)<1.05&&p.vy<0;
+   let X=jumpSide/len,Z=jumpForward/len,low=p.y-roofAt(p.x,p.z,p.y)<1.05&&p.vy<0;
    p.vx+=(c*X+s*Z)*AIR.dodge*(t?.dodge??1);p.vz+=(c*Z-s*X)*AIR.dodge*(t?.dodge??1);
    if(low){levelOut(p);p.vy=-Math.max(4,Math.abs(p.vy));score147(p,120,"WAVE DASH")}
    else{f.spin={time:0,X,Z};f.delay=.33;notify(Z<-.8?"BACK FLIP":Math.abs(X)>.75?"SIDE FLIP":"DODGE",.5)}
   }
   impact=.25;chime(245,.1)
  }
- p.buffer=Math.max(0,(p.buffer||0)-dt);
+ p.buffer=Math.max(0,(p.buffer||0)-dt);if(!p.buffer)p.jumpBufferDir168=null;
  if(f.spin){
   let r=f.spin,a=r.time/.62;r.time+=dt;let b=Math.min(1,r.time/.62),ease=t=>t*t*(3-2*t);
   if(a>.17&&a<.85&&(pitch*r.Z+side*r.X)<-.7){
@@ -2119,9 +2176,13 @@ function fly(p,dt,pressed,jump,turn,hand,up,down){
  // Low aerodynamic drag. Retain momentum on release; no auto-hover or hidden thrust.
  // Unpowered banked glide trades forward energy for lift.
  f.glide16=0;
+ // Legacy Coupe: R1 is drift on the ground, intentional glide in the air.
+ // Retain the existing R1+stick roll, and the exact previous lift formula at full glide.
+ // Ease the lift in/out to avoid a step in vertical acceleration. NOS takes priority.
+ if(p.carId===0)f.glideMix168=smooth(f.glideMix168||0,hand&&!boost&&!f.spin?1:0,hand&&!boost?10:14,dt);
  if(!boost&&!f.spin&&m[5]>.3){
  const speed=Math.hypot(p.vx,p.vz),alignment=clamp((m[8]*p.vx+m[10]*p.vz)/Math.max(1,speed),0,1);
- const lift=t?Math.min(t.glideMax,speed*speed*t.glideK)*alignment*clamp(.84+m[9]*1.05,0,1):Math.min(14,speed*speed*.004)*alignment*clamp(.58+m[9]*1.8,0,1);
+ const lift=(t?Math.min(t.glideMax,speed*speed*t.glideK)*alignment*clamp(.84+m[9]*1.05,0,1):Math.min(14,speed*speed*.004)*alignment*clamp(.58+m[9]*1.8,0,1))*(p.carId===0?f.glideMix168:1);
  f.glide16=lift;
  const drag=1-dt*(lift*.002+(input.brake||keys.KeyH?.95:0));
  p.vy+=lift*m[5]*dt;p.vx=p.vx*drag+m[4]*lift*dt;p.vz=p.vz*drag+m[6]*lift*dt;
@@ -2456,7 +2517,7 @@ air=!!p.flight||air;
 if(groundOnly())pressed=jump=false;
 let wet=waterStep(p,dt,up,down,hand,turn,pressed);if(wet){air=true;pressed=false}else if(surfaces(p,hand,pressed,dt)){pressed=false;air=true}
 if(p.surface)air=false;if(wet||air||p.surface)p.burnout=false;
-if(pressed&&!air){p.jump12=1;launch(p,AIR.jump*(tune162(p)?.jump??1)*(active147(p,8)?1.5:1),true);air=true;pressed=false;notify("JUMP",.55)}
+if(pressed&&!air){p.jump12=1;launch(p,AIR.jump*(tune162(p)?.jump??1)*(active147(p,8)?1.5:1),true);if(p.carId===0){p.flight.fromJump168=true;p.jumpTapDir168=null;}air=true;pressed=false;notify("JUMP",.55)}
 if(air&&!wet&&!p.flight)takeoff(p,false);
 if(up||down||jump||air||input.nos||keys.Space||Math.abs(p.speed)>1)elapsedMove=true;
 boost=!!((keys.Space||input.nos)&&((p.flightPower>0&&!groundOnly())||(!nosLock&&nos>0))&&(air||(!down&&!input.brake)));
@@ -2497,9 +2558,20 @@ if(p.flight){
  if(p.vy<-6&&!p.surface){p.vy=-p.vy*.24;p.y=support+.08;p.vx*=.65;p.vz*=.65;p.flight.spin=null;p.flight.rollRate=1.8;p.suspV+=2;return}
  }
  if(basis(p)[5]>.95&&p.vy>-18&&p.flight.age>.3){score147(p,60+(p.tricks||0)*100,p.tricks?"TRICK LANDING":"CLEAN LANDING");nos=Math.min(100,nos+5)}
- p.speed=clamp(forward+(Math.hypot(p.vx,p.vz)-forward)*(forward>0?hand?.85:.35:0),-14,MAXSPD);if(p.buffer>.07)p.jumpQueued=true;flightReset(p);p.slide=hand?1:.15
+ // On an intentional jump landing, retain the actual body-forward projection.
+ // Do not add a fraction of sideways magnitude to it while leaving vx/vz intact.
+ const landedJump168=p.carId===0&&p.flight.fromJump168;
+ p.speed=clamp(landedJump168?forward:forward+(Math.hypot(p.vx,p.vz)-forward)*(forward>0?hand?.85:.35:0),-14,MAXSPD);if(p.buffer>.07)p.jumpQueued=true;flightReset(p);if(landedJump168&&!hand)p.jumpLanding168=.45;p.slide=hand?1:.15
 }
 p.y=support;p.vy=0;}
+// Visual retraction follows actual glide envelope; touchdown always wins
+// over held R1, so wings cannot linger when the same button becomes drift.
+if(p.carId===0){
+ p.wingPrev168=p.wing168||0;
+ const targetWing=p.flight&&!p.wet&&!p.surface?p.flight.glideMix168||0:0;
+ p.wing168=smooth(p.wingPrev168,targetWing,p.flight?(targetWing>p.wingPrev168?18:22):32,dt);
+ if(p.wing168<.002&&targetWing===0)p.wing168=0;
+}
 p.suspV+=(-58*(tune162(p)?.rollK??1)/spec(p).roll*p.susp-11*p.suspV)*dt;p.susp=clamp(p.susp+p.suspV*dt,-.08,.32);
 bank147(p,dt,slipping);
 const wheelDelta=p.speed*dt/(tune162(p)?.wheel??.37);p.rearSpin=(p.rearSpin??p.spin??0)+wheelDelta+(p.burnout?Math.max(0,p.rpm-1200)*.0105*dt:0);p.spin+=wheelDelta;if(!wet&&!p.flight&&!p.surface){
@@ -2845,6 +2917,11 @@ function overhead(){
  }
  pose(p,()=>{dot(.45+p.y*.1,-.55,2.2,"#10181f66");let k=1.28+Math.min(.65,p.y*.02);g.scale(k,k);
  if(boost){rect(0,-3,.85,3,"#62dfff");rect(0,-2.7,.43,2,"#ebffff")}
+ if(p.carId===0){const a=wingAmount168(p);if(a>=.008)for(const side of [-1,1]){
+  const root=.36+.51*a,span=.08+.92*a,X=side*root,tip=side*(root+1.89*span);
+  g.beginPath();g.moveTo(X,.70);g.lineTo(tip,-.17);g.lineTo(tip,-.65);g.lineTo(X,-.72);g.closePath();g.fillStyle="#657780";g.fill();stroke("#25343a",.045);
+  g.beginPath();g.moveTo(X,.66);g.lineTo(tip,-.21);stroke("#d88645",.07);
+ }}
  for(let s of [-1,1]){rect(s*.94,0,.26,3.7,"#172128");rect(s*.66,3,.48,2,"#ffec9b33")}
  rect(0,0,1.9,4.15,"#ae451d");rect(0,.12,1.82,3.9,paintColor159(p)[0]);rect(0,1.22,1.68,.73,"#1c343e");rect(0,-.31,1.65,2.04,paintColor159(p)[1]);rect(0,-1.57,1.62,.43,"#193441");
  for(let s of [-1,1]){rect(s*.66,1.94,.45,.18,"#fffee4");rect(s*.71,-1.95,.32,.18,"#ff4335");rect(s,1,.26,.25,"#111c21")}
@@ -3757,12 +3834,12 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.6.7 Drift Recovery';
+ const MAX_MS=45*60*1000,VERSION='1.6.8 Road & Glide';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
  const buttons=['gas','reverse','brake','turn','side','pitch','x','y','hand','jump','nos','fire','back','asc','desc','strafe','rawR','rawL'];
- const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount','lensAccelerationMps2','cameraFovRad','blurExposureMs','blurCapPx','lensHistoryValid','driftFeedbackMps','driftRecoveryRemainingS','nosFeedback166','nosKick166','nosRoadForce166','longitudinalLoadAccel166','driftRecoveryActive167','nosExitRampAge167','driftSlipAngle167'];
+ const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount','lensAccelerationMps2','cameraFovRad','blurExposureMs','blurCapPx','lensHistoryValid','driftFeedbackMps','driftRecoveryRemainingS','nosFeedback166','nosKick166','nosRoadForce166','longitudinalLoadAccel166','driftRecoveryActive167','nosExitRampAge167','driftSlipAngle167','glideMix168','wingDeployment168','jumpLandingRecovery168','airDirectionalFlip168'];
  const bar=document.createElement('div');bar.id='krRecorder163';bar.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
  bar.innerHTML='<button id="krRecToggle163" data-home-nav>Start recording</button><button id="krRecSave163" data-home-nav disabled>Save recording</button><span id="krRecStatus163" role="status" style="font-size:11px;color:#ffdd85;max-width:230px"></span>';
  const toggle=bar.querySelector('#krRecToggle163'),save=bar.querySelector('#krRecSave163'),status=bar.querySelector('#krRecStatus163'),menuToolbar=document.querySelector('#menu .home-utilities');
@@ -3866,7 +3943,7 @@ const krRecord163=(()=>{
  function tick(){
   if(!session?.active)return;
   const p=player,h=hunting()?hunt:null,q=fareState==='deliver'?destination:pickup,eye=p.sight157?.eye||[],at=p.sight157?.at||[];
-  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov,blurAmount*1000,lensCapPx,+lensHistory,driftFeedback164(p),p.driftRecover164?Math.max(0,p.driftRecover164.duration-p.driftRecover164.time):0,p.nosMix166||0,p.nosKick166||0,p.nosForce166||0,p.loadAccel165||0,+!!p.driftRecover164?.intentional167,p.driftRecover164?.boostAge??null,Math.atan2(Math.abs(p.lateralSlip||0),Math.max(2,Math.abs(p.speed||0)))];
+  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov,blurAmount*1000,lensCapPx,+lensHistory,driftFeedback164(p),p.driftRecover164?Math.max(0,p.driftRecover164.duration-p.driftRecover164.time):0,p.nosMix166||0,p.nosKick166||0,p.nosForce166||0,p.loadAccel165||0,+!!p.driftRecover164?.intentional167,p.driftRecover164?.boostAge??null,Math.atan2(Math.abs(p.lateralSlip||0),Math.max(2,Math.abs(p.speed||0))),p.flight?.glideMix168||0,p.wing168||0,p.jumpLanding168||0,+!!p.flight?.spin];
   session.ticks.push(values.map(v=>typeof v==='string'?v:finite(v)));phaseEvent();
   if(phase==='over'&&!session.video)stop('session ended')
  }
