@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.4 · Grip & Drift</title>
+<title>Karachi RUSH · Build 1.6.5 · Handling Polish</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -1466,6 +1466,9 @@ function drive147(p,dt,up,down,hand){
  let surface=p.patch.id,grip=Math.min(1.08,[1,.85,.9,.65,.55,.4][surface]*(all?1.08:1)+(all&&surface?.12:0)),speed=Math.abs(p.speed),sign=p.speed<0?-1:1;
  const s=Math.sin(p.yaw),c=Math.cos(p.yaw);
  let u=p.speed,v=p.vx*c-p.vz*s;
+ const priorV=v,priorRoadBoost=!!p.roadBoost165;
+ let exitThrust=1,exitBoost=legacy&&boost&&!hand&&!!p.exitBoost165&&!!p.driftTail164;
+ if(legacy&&(!boost||hand||!p.driftTail164))p.exitBoost165=false;
  // Intentional drift and tyre recovery are separate states. No input delay:
  // R1 releases immediately; the rear tyres regain grip over a slip-dependent curve.
  hand=!!hand;
@@ -1475,10 +1478,19 @@ function drive147(p,dt,up,down,hand){
   else if(starting>.001){
    if(!p.driftRecover164){
     const duration=.50+.22*clamp(angleSlip/.6,0,1)+.10*clamp(speed/MAXSPD,0,1)+(boost?.07:0);
-    p.driftRecover164={start:starting,time:0,duration};p.driftTail164=true;
+    p.driftRecover164={start:starting,time:0,duration,boostAge:null,boostJoined:false};p.driftTail164=true;
    }
    const q=p.driftRecover164,catching=Math.sign(v)===Math.sign(p.steer)&&Math.abs(v)>1&&Math.abs(p.steer)>.12;
-   q.time+=dt*(catching?1.18:1);
+   // NOS can arrive after R1 release: don't recompute the elapsed curve or jump its phase.
+   // Start applying thrust immediately and build to full thrust over 0.20 s only on that transition.
+   if(boost&&!priorRoadBoost&&angleSlip>.075&&q.time<q.duration*.88){q.boostAge=0;q.boostJoined=true}
+   if(!boost)q.boostAge=null;
+   if(boost&&q.boostAge!==null){q.boostAge=Math.min(.20,q.boostAge+dt);const x=q.boostAge/.20;exitThrust=.32+.68*x*x*(3-2*x)}
+   exitBoost=boost&&q.boostJoined;
+   if(exitBoost)p.exitBoost165=true;
+   // Live slip and combined power demand relax the rear tyre recovery, allowing the driver to catch it.
+   const loaded=exitBoost?clamp(angleSlip/.42,0,1):0;
+   q.time+=dt*(catching?1.18:1)*(1-.15*loaded);
    const u0=clamp(q.time/q.duration,0,1),ease=u0*u0*(3-2*u0);
    p.slide=q.start*(1-ease);
    if(p.slide<.001||u0>=1){p.slide=0;p.driftRecover164=null}
@@ -1527,7 +1539,7 @@ function drive147(p,dt,up,down,hand){
  }
  let torque=engine*mass*.34;
  // Legacy: longitudinal load transfer from filtered acceleration; preserve other cars.
- const loadTransfer=legacy?clamp((p.acc||0)*.48/(L*9.81),-.18,.18):(p.acc||0)*.48/(L*12);
+ const loadTransfer=legacy?clamp(lerp(p.loadAccel165??p.acc??0,p.acc||0,slide)*.48/(L*9.81),-.18,.18):(p.acc||0)*.48/(L*12);
  const front=clamp((t?.front??(frontDrive?.61:.52))-loadTransfer,.33,.72);
  let rearLimit=(down&&!braking?Math.max(1-front,lerp(.51,.28,slide)):1-front)*mass*lerp(53,27,boost?1:slide)*traction;
  if(frontDrive||all)rearLimit=(all?1:front)*mass*15*traction;
@@ -1543,7 +1555,7 @@ function drive147(p,dt,up,down,hand){
  let steer=p.steer*f.turn*(.61/(1+speed*.033)),a=Math.max(speed,4);
  let frontSlip=steer*sign-Math.atan2(v+L*.48*yaw,a),rearSlip=-Math.atan2(v-L*.52*yaw,a);
  let mu=16.8*traction,frontCap=mu*front*Math.sqrt(Math.max(.25,1-.58*braking**2-(t?.driveFront||0)*.23*Math.min(1,Math.abs(drive)/13)**2));
- let rearCap=mu*(1-front)*(1-(.54+(frontDrive?-.08:all?.04:.15)*up)*slide)*Math.sqrt(1-.36*Math.min(1,Math.abs(drive)*mass/rearLimit)**2);
+ let rearCap=mu*(1-front)*(1-(.54+(frontDrive?-.08:all?.04:.15)*up+(legacy&&hand?.045*(up*up-.36):0))*slide)*Math.sqrt(1-.36*Math.min(1,Math.abs(drive)*mass/rearLimit)**2);
  const tyre=(slip,cap)=>cap*Math.sin(1.34*Math.atan(7.6*slip));
  let F=tyre(frontSlip,frontCap),R=tyre(rearSlip,rearCap);
  let sideForce=F+R,spin=t?(L*.48*F-L*.52*R)/(L*L*.226): (1.21*F-1.31*R)/1.44;
@@ -1556,13 +1568,13 @@ function drive147(p,dt,up,down,hand){
  // assist the normal steering response with a speed-sensitive cornering limit.
  const legacyRate=lerp(desired,rate,blend);
  const highSteer=legacy?clamp((speed-25)/(MAXSPD-25),0,1):0;
- const calibratedSteer=legacy?Math.sign(p.steer)*Math.pow(Math.abs(p.steer),1+.28*highSteer):p.steer;
+ const calibratedSteer=legacy?Math.sign(p.steer)*Math.pow(Math.abs(p.steer),1+.34*highSteer):p.steer;
  const gripTurn=calibratedSteer*f.turn*(frontDrive?1-.12*up:1)*sign*Math.min(2.9,speed*.40,2.35/(1+speed*.017));
  // Combined-grip budget: brake/drive demand reduces lateral authority smoothly.
  const longitudinal=legacy?clamp(Math.abs(drive)/Math.max(1,traction*13),0,1):0;
- const combined=legacy?Math.sqrt(Math.max(.52,1-.48*longitudinal*longitudinal)):1;
+ const combined=legacy?Math.sqrt(Math.max(.50,1-.50*longitudinal*longitudinal)):1;
  // Front-axle load influences normal steering authority modestly under brakes/power.
- const loadBalance=legacy?clamp(1+(front-.49)*.52,.91,1.08):1;
+ const loadBalance=legacy?clamp(1+(front-.49)*.64,.90,1.09):1;
  const turnLimit=lerp(47,31,highSteer)*traction*combined*loadBalance/a;
  const normalDesired=clamp(gripTurn*combined*loadBalance,-turnLimit,turnLimit);
  const baseYawRate=(Math.sign(yaw)!==Math.sign(normalDesired)?22:(t?.gripRate??17));
@@ -1571,9 +1583,12 @@ function drive147(p,dt,up,down,hand){
  const loose=clamp((1-grip)*.8,0,.55);
  const driftMix=slide*(t?.driftMix??1)+(1-slide)*loose;
  p.yawRate=lerp(gripRate,legacyRate,driftMix);
+ // Bound changes in yaw during a high-slip catch without restricting normal steering or the R1 entry.
+ if(legacy&&!hand&&p.driftTail164&&Math.abs(priorV)>2)
+   p.yawRate=yaw+clamp(p.yawRate-yaw,-dt*(exitBoost?11:15),dt*(exitBoost?11:15));
  let dy=p.yawRate*dt;p.yaw=angle(p.yaw+dy);
  let loss=resistance+(braking&&throttle?(f.id===6?1.9:f.id===5?1.25:.95)*(1-braking):0)+slide*(3.2-up*1.55)*(legacy?lerp(1,.76,up):1)+Math.abs(v)*(legacy&&slide>.02?lerp(.10,.073,slide):.10);
- const thrust=boost?(t?.boostRoad??32)*clamp((MAXSPD-u)/2,.25,1):0;
+ const thrust=boost?(t?.boostRoad??32)*clamp((MAXSPD-u)/2,.25,1)*(legacy?exitThrust:1):0;
  let next=u+(drive+thrust)*dt;
  if(braking&&(next*u<=0||Math.abs(u)<.12))next=0;
  next=Math.sign(next)*Math.max(0,Math.abs(next)-loss*dt);
@@ -1586,9 +1601,19 @@ function drive147(p,dt,up,down,hand){
  // projection-induced loss of forward speed in ordinary dry-road driving.
  // Small elastic tyre compliance under combined demand; never initiate drift without R1.
  const slipTarget=-next*p.steer*(legacy?.022+.009*longitudinal:.022);
- const gripV=smooth(v,slipTarget,(t?.slipRate??28)*traction*(recovering?lerp(1,.52,slide):1),dt)*blend;
+ const gripV=smooth(v,slipTarget,(t?.slipRate??28)*traction*(recovering?lerp(1,.52,slide)*(exitBoost?lerp(.98,.70,clamp(Math.abs(v)/18,0,1)):1):1),dt)*blend;
  v=lerp(gripV,legacyV,driftMix);
  w=lerp(next,w,driftMix);
+ // Cap the sideways correction impulse during the catch. The cap fades naturally as slip falls,
+ // so the car doesn't continue sliding artificially when already aligned.
+ if(legacy&&!hand&&p.driftTail164&&Math.abs(priorV)>2){
+   const correction=(exitBoost?lerp(38,56,clamp(speed/limit,0,1)):lerp(50,75,clamp(speed/limit,0,1)))*traction*(counter?1.18:1);
+   const minSlip=Math.max(0,Math.abs(priorV)-correction*dt);
+   if(minSlip>0&&v*Math.sign(priorV)<minSlip)v=Math.sign(priorV)*minSlip;
+   // Do not create kinetic energy by retaining more lateral momentum.
+   const available=Math.hypot(next,lateral),proposed=Math.hypot(w,v);
+   if(proposed>available&&proposed>0){const sc=available/proposed;w*=sc;v*=sc}
+ }
  let cap=boost?MAXSPD:Math.min(MAXSPD,Math.max(limit,speed-dt*4));
  w=clamp(w,-(f.id===0?65:55)/3.6,cap);v=clamp(v,-Math.abs(w)*(t?.slip??1.05),Math.abs(w)*(t?.slip??1.05));
  // Recover forward traction progressively as the rear tyres hook up.
@@ -1600,6 +1625,11 @@ function drive147(p,dt,up,down,hand){
  w*=keep/projected;v*=keep/projected
  }
  let factor=Math.min(1,cap/Math.max(1,Math.hypot(w,v)));v*=factor;w*=factor;
+ if(legacy){
+  // Use longitudinal force response rather than lateral-to-forward projection to estimate weight transfer.
+  p.loadAccel165=smooth(p.loadAccel165??0,clamp((next-u)/dt,-20,20),6.5,dt);
+  p.roadBoost165=!!boost;
+ }
  p.acc=smooth(p.acc||0,clamp((w-u)/dt,-20,20),9,dt);p.lat=smooth(p.lat||0,sideForce,8,dt);
  p.speed=w;p.vx=Math.sin(p.yaw)*w+Math.cos(p.yaw)*v;p.vz=Math.cos(p.yaw)*w-Math.sin(p.yaw)*v;
  p.lateralSlip=Math.abs(v);p.rough=(1-grip)*Math.min(1,speed/16);
@@ -1938,7 +1968,7 @@ function rotateQ(q,x,y,z){
  return r.map(n=>n/len)
 }
 function poseQ(p){return rotateQ(rotateQ(rotateQ([0,0,0,1],0,p.yaw,0),p.pitch,0,0),0,0,p.roll)}
-function flightReset(p){p.flight=null;p.slide=0;p.driftRecover164=null;p.driftTail164=false;p.driftFeedback164=0;p.roll=p.pitch=0;p.surface=null;p.lift=0;p.thrust=0;p.strafe=0;p.buffer=0}
+function flightReset(p){p.flight=null;p.slide=0;p.driftRecover164=null;p.roadBoost165=false;p.exitBoost165=false;p.loadAccel165=0;p.driftTail164=false;p.driftFeedback164=0;p.roll=p.pitch=0;p.surface=null;p.lift=0;p.thrust=0;p.strafe=0;p.buffer=0}
 function takeoff(p,held){
  p.tricks=0;p.yawRate=0;p.rough=0;p.flight={age:0,hold:held,spin:null,pitchRate:0,rollRate:0,yawRate:0,q:poseQ(p),delay:0,drive:false};
 }
@@ -3622,7 +3652,7 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.6.4 Grip & Drift';
+ const MAX_MS=45*60*1000,VERSION='1.6.5 Handling Polish';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
