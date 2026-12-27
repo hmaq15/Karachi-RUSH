@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.3 · NOS Lens R3</title>
+<title>Karachi RUSH · Build 1.6.3 · NOS Lens R4</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,7 +221,7 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · NOS LENS R3</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · NOS LENS R4</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
@@ -273,7 +273,7 @@ uniform float paint162;uniform vec3 sunDir3D;uniform vec3 lunar159;uniform vec3 
 ${slopesLit?"if(paint162>0.){vec3 V=normalize(uEye-vWorld);vec3 H=normalize(V+sunDir3D);float nh=max(dot(N,H),0.);float nv=abs(dot(N,V));float nl=max(0.,dot(N,sunDir3D));float a=.075;float D=a/(3.14159*pow(nh*nh*(a-1.)+1.,2.));vec3 F=mix(vec3(.04),vec3(1.),pow(max(0.,1.-dot(V,H)),5.));float G=nl*nv/((nl*.8+.2)*(nv*.8+.2));c+=day159*(D*F*G/(4.*nv+.01)+vec3(.09,.14,.18)*pow(1.-min(1.,nv),3.));}":""}
 gl_FragColor=vec4(mix(c,uFog,f),1.);}`;
 function shader(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
-let prog,A,U,tex,skyprog,skyBuf,skyPos,blurProg,blurTex,blurA,blurAmt,blurLens,blurScene;let skyUniform159={},sceneUniform159={};if(gl){prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+let prog,A,U,tex,skyprog,skyBuf,skyPos,blurProg,blurTex,blurA,blurAmt,blurLens,blurBudget,blurScene;let skyUniform159={},sceneUniform159={};if(gl){prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
 A={p:gl.getAttribLocation(prog,"aPos"),c:gl.getAttribLocation(prog,"aColor"),uv:gl.getAttribLocation(prog,"aUV")};
 U={vp:gl.getUniformLocation(prog,"uVP"),model:gl.getUniformLocation(prog,"uModel"),eye:gl.getUniformLocation(prog,"uEye"),fog:gl.getUniformLocation(prog,"uFog"),fs:gl.getUniformLocation(prog,"uFogStart"),fe:gl.getUniformLocation(prog,"uFogEnd")};
 gl.enableVertexAttribArray(A.p);gl.enableVertexAttribArray(A.c);gl.enableVertexAttribArray(A.uv);
@@ -2366,6 +2366,7 @@ varying vec2 v;
 uniform sampler2D scene;
 uniform float amount;
 uniform float lensWarp;
+uniform float budget;
 void main(){
  // View-space radial exposure: sample real scenery, never draw synthetic streaks.
  // Leave the centered car and reticle sharp; fade in toward the road periphery.
@@ -2373,43 +2374,68 @@ void main(){
  vec2 d=v-lensCenter;
  float r2=clamp(dot(d,d)*2.0,0.0,1.0);
  // Mild barrel/fisheye geometry; normalize at the corners to avoid black borders.
- vec2 uv=lensCenter+d*((1.0+lensWarp*r2)/(1.0+lensWarp));
+ float keepCar=smoothstep(.10,.32,length((v-vec2(.5,.34))*vec2(1.45,1.0)));
+ vec2 uv=lensCenter+d*mix(1.0,(1.0+lensWarp*r2)/(1.0+lensWarp),keepCar);
  vec2 ray=uv-vec2(.5,.55);
- float rim=smoothstep(.14,.70,length(ray*vec2(1.10,1.0)));
- float protect=smoothstep(.10,.38,length((v-vec2(.5,.34))*vec2(1.35,1.0)));
+ float rim=smoothstep(.13,.50,length(ray*vec2(1.15,1.0)));
+ float protect=smoothstep(.10,.31,length((v-vec2(.5,.34))*vec2(1.45,1.0)));
  vec2 o=ray*amount*rim*protect;
- vec3 c=texture2D(scene,uv).rgb*.38;
- c+=texture2D(scene,clamp(uv-o*.33,0.,1.)).rgb*.29;
- c+=texture2D(scene,clamp(uv-o*.67,0.,1.)).rgb*.21;
- c+=texture2D(scene,clamp(uv-o,0.,1.)).rgb*.12;
+ vec3 c;
+ // Five-tap exposure at normal quality; three taps in economy mode.
+ // Sample along the same real scene trajectory, not drawn speed lines.
+ if(budget<.5){
+  c=texture2D(scene,uv).rgb*.40;
+  c+=texture2D(scene,clamp(uv-o*.5,0.,1.)).rgb*.36;
+  c+=texture2D(scene,clamp(uv-o,0.,1.)).rgb*.24;
+ }else{
+  c=texture2D(scene,uv).rgb*.28;
+  c+=texture2D(scene,clamp(uv-o*.25,0.,1.)).rgb*.25;
+  c+=texture2D(scene,clamp(uv-o*.50,0.,1.)).rgb*.20;
+  c+=texture2D(scene,clamp(uv-o*.75,0.,1.)).rgb*.16;
+  c+=texture2D(scene,clamp(uv-o,0.,1.)).rgb*.11;
+ }
  gl_FragColor=vec4(c,1.);
 }`));gl.linkProgram(blurProg);if(!gl.getProgramParameter(blurProg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(blurProg));
-blurTex=gl.createTexture(),blurA=gl.getAttribLocation(blurProg,"a"),blurAmt=gl.getUniformLocation(blurProg,"amount"),blurLens=gl.getUniformLocation(blurProg,"lensWarp"),blurScene=gl.getUniformLocation(blurProg,"scene");gl.bindTexture(gl.TEXTURE_2D,blurTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- }let blurWidth=0,blurHeight=0,blurDisabled=false,blurAmount=0,lensAmount=0;
+blurTex=gl.createTexture(),blurA=gl.getAttribLocation(blurProg,"a"),blurAmt=gl.getUniformLocation(blurProg,"amount"),blurLens=gl.getUniformLocation(blurProg,"lensWarp"),blurBudget=gl.getUniformLocation(blurProg,"budget"),blurScene=gl.getUniformLocation(blurProg,"scene");gl.bindTexture(gl.TEXTURE_2D,blurTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ }let blurWidth=0,blurHeight=0,blurDisabled=false,blurAmount=0,lensAmount=0,blurBudgetMode=false,blurStatus="Idle";
 // Use the existing single framebuffer copy and four-tap post pass. Maintain
 // accessibility controls and avoid the extra cost when performance is constrained.
 function motionBlur(dt){
- if(!opts.blur||reduce162.matches||lite||blurDisabled||phase!=="run"||duo||quality==="auto"&&autoScale<.62||fps<32){blurAmount=lensAmount=0;return}
+ if(!opts.blur||reduce162.matches||lite||blurDisabled||phase!=="run"||duo){
+  blurStatus=!opts.blur?"Off (setting)":reduce162.matches?"Off (reduced motion)":lite?"Unavailable (2D)":blurDisabled?"Unavailable (WebGL copy)":duo?"Off (split screen)":"Idle";
+  blurAmount=lensAmount=0;return
+ }
+ // Avoid silently removing the effect on slower GPUs. Adaptive resolution
+ // already controls fill cost; lower sample count instead, with hysteresis.
+ if(fps<32||quality==="low"||quality==="auto"&&autoScale<.62)blurBudgetMode=true;
+ else if(fps>40&&!(quality==="auto"&&autoScale<.68))blurBudgetMode=false;
  const speed=Math.hypot(player.vx||0,player.vz||0);
  const naturalCap=Math.max(19,spec(player).top);
- const f=clamp((speed-18)/Math.max(1,naturalCap-18),0,1);
+ const f=clamp((speed/naturalCap-.50)/.50,0,1);
  const n=clamp((speed-10)/(MAXSPD-10),0,1);
  // Near a car's natural cap, a restrained exposure blur is visible.
  // NOS progressively adds exposure and mild barrel distortion; no synthetic lines.
- const targetBlur=(f*.028+(boost?.008+.020*n:0))*(quality==="low"?.70:1);
- const targetLens=boost?(.010+.032*n)*(quality==="low"?.8:1):0;
+ const targetBlur=f*.065+(boost?.020+.075*n:0);
+ const targetLens=boost?(.055+.095*n):0;
  const stepDt=Math.min(.065,Math.max(0,dt));
  blurAmount=smooth(blurAmount,targetBlur,7,stepDt);
  lensAmount=smooth(lensAmount,targetLens,5.5,stepDt);
- if(blurAmount<.002&&lensAmount<.001)return;
+ if(blurAmount<.002&&lensAmount<.001){blurStatus="Ready";return}
  const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;if(!w||!h)return;
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);
  if(blurWidth!==w||blurHeight!==h){
+  // A prior unrelated GL error must not permanently disable the lens.
+  for(let i=0;i<8&&gl.getError()!==gl.NO_ERROR;i++){}
   gl.copyTexImage2D(gl.TEXTURE_2D,0,gl.RGB,0,0,w,h,0);
-  if(gl.getError()!==gl.NO_ERROR){blurDisabled=true;gl.bindTexture(gl.TEXTURE_2D,tex);return}
+  if(gl.getError()!==gl.NO_ERROR){blurStatus="Unavailable (WebGL copy)";blurDisabled=true;gl.bindTexture(gl.TEXTURE_2D,tex);return}
   blurWidth=w;blurHeight=h;
  }else gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,w,h);
- gl.disable(gl.DEPTH_TEST);gl.useProgram(blurProg);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(blurA);gl.vertexAttribPointer(blurA,2,gl.FLOAT,false,0,0);gl.uniform1i(blurScene,0);gl.uniform1f(blurAmt,blurAmount);gl.uniform1f(blurLens,lensAmount);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.DEPTH_TEST);gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.disable(gl.DEPTH_TEST);
+ // Isolate the fullscreen quad from the last mesh's enabled attributes.
+ gl.disableVertexAttribArray(A.p);gl.disableVertexAttribArray(A.c);gl.disableVertexAttribArray(A.uv);gl.disableVertexAttribArray(skyPos);
+ gl.useProgram(blurProg);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(blurA);gl.vertexAttribPointer(blurA,2,gl.FLOAT,false,0,0);gl.uniform1i(blurScene,0);gl.uniform1f(blurAmt,blurAmount);gl.uniform1f(blurLens,lensAmount);gl.uniform1f(blurBudget,blurBudgetMode?0:1);gl.drawArrays(gl.TRIANGLES,0,6);
+ gl.disableVertexAttribArray(blurA);gl.enable(gl.DEPTH_TEST);gl.bindTexture(gl.TEXTURE_2D,tex);
+ blurStatus=(blurBudgetMode?"Eco":"Active")+" · "+Math.round(blurAmount*100)+"% blur / "+Math.round(lensAmount*100)+"% lens";
 }
 let visibleRange=310,sizePending=false;
 function resize(){let s=quality==="low"?.66:quality==="medium"?.87:quality==="high"?1:autoScale;s*=opts.res/100*(duo?.85:1);const cap=quality==="high"?1600:quality==="medium"?1280:quality==="low"?(lite?640:900):lite?800:1100;const w=Math.max(320,Math.min(cap,Math.round(innerWidth*s))),h=Math.max(200,Math.round(w*innerHeight/innerWidth));if(canvas.width!==w||canvas.height!==h){if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;if(gl)gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight)}visibleRange=quality==="high"?540:quality==="medium"?410:quality==="low"?245:clamp(275+(autoScale-.6)*225,245,370);visibleRange*=opts.range/100*(duo?.76:1);}
@@ -2594,7 +2620,7 @@ function updateHUD(){rack147("rack",player);let p=player,t=duo?target():fareStat
 $("district").textContent=district();$("speed").textContent=kmh161(p);$("altitude").textContent=Math.round(p.y)+" m";$("otherCount").textContent=bagCount+" / "+bottleCount;$("driveState").textContent=p.flight?boost?"AIRBORNE · NOS":"AIRBORNE":boost?"NOS · BOOST ACTIVE":(keys.KeyW||input.hand)?"HANDBRAKE · DRIFT":drift>3.5?"SLIDING":label162(p)+" · "+(pad&&!duo?"R2 "+Math.round((input.rawR||0)*100)+"%  L2 "+Math.round((input.rawL||0)*100)+"%":spec(p).name);
 $("nosFill").style.width=nos.toFixed(1)+"%";$("nosText").textContent=Math.round(nos)+"%"+(boost?" · BOOST":"");$("hpFill").style.width=hp+"%";$("hpText").textContent=hp+"%";$("hpBar").classList.toggle("low",hp<35);$("money").textContent="Rs "+money.toLocaleString();$("trips").textContent=trips;$("jointCount").textContent=jointCount;$("driftScore").textContent=Math.floor(driftScore);$("interact").style.display=phase==="run"&&nearNPC&&Math.hypot(p.vx,p.vz)<4?"block":"none";if(nearNPC)$("interact").textContent="E · Talk to "+npcNames[nearNPC.id];
 $("mtitle").textContent=fareState==="pickup"?"NEXT FARE":"PASSENGER ON BOARD";$("missionName").textContent=t.name;$("missionInfo").textContent=d<7?"Brake to a stop in the green marker.":(fareState==="pickup"?"Drive to the pickup point. ":"Deliver your passenger. ")+Math.round(navDistance||d)+" m";$("targetText").textContent=(fareState==="pickup"?"PICKUP":"DROP-OFF")+" · "+Math.round(navDistance||d)+" M";fareHUD148(d);let guide=navRoute.find(n=>dist(n,p)>20)||t;a=angle(Math.atan2(guide.x-p.x,guide.z-p.z)-p.yaw);$("direction").style.transform="rotate("+a+"rad)";
-$("perf").textContent=Math.round(fps)+" FPS · "+canvas.height+"p"+(showStats?" · "+(lite?"2D":"3D")+" · JS "+workTime.toFixed(1)+" ms":"");
+$("perf").textContent=Math.round(fps)+" FPS · "+canvas.height+"p"+(showStats?" · "+(lite?"2D":"3D")+" · JS "+workTime.toFixed(1)+" ms · Lens "+blurStatus:"");
 $("flash").style.opacity=crashFlash;$("boostfx").style.opacity=0;
 if(hunting()){panel150();return}if(mode==="chase"){const d=dist(p,rider);$("threat").textContent=!elapsedMove?"READY":countdown>0?Math.ceil(countdown)+" s":rider.active?Math.round(d)+" m":"WAIT";$("threatTitle").textContent=countdown>0?"HEAD START":"MOON STALKER";$("threatInfo").textContent=!elapsedMove?"Accelerate to start the countdown":countdown>0?"Get moving before the hunt begins":d<20?"DANGER · MOON CLOSE":d<60?"Closing in":"Stay on the move";$("threatFill").style.width=(countdown>0?(1-countdown/5)*100:clamp((1-d/180)*100,0,100))+"%"}}
 let navDistance=0;const mapCanvas=$("map"),mc=mapCanvas.getContext("2d");
@@ -3440,7 +3466,7 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.6.3 Recorder & Pedals R2';
+ const MAX_MS=45*60*1000,VERSION='1.6.3 NOS Lens R4';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
