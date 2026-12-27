@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.3 · Drive & Drift</title>
+<title>Karachi RUSH · Build 1.6.3 · Recorder R1</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,7 +221,7 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · DRIVE & DRIFT</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · RECORDER R1</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
@@ -1694,7 +1694,7 @@ function resume(){if(duo&&missing>=0)return;if(duo)each(()=>{for(let k in input)
 function home(){stopRoom159();exitLocal();if(window.speechSynthesis)window.speechSynthesis.cancel();phase="menu";reset("free");soundTick();$("menu").classList.remove("hide");$("hud").classList.remove("show");}
 $("free").onclick=()=>start("free");$("chase").onclick=()=>start("chase");$("pause").onclick=()=>modal(false);$("resume").onclick=resume;$("retry").onclick=()=>duo?launch2():practice?train():start(mode);$("home").onclick=home;
 $("quality").onchange=e=>{quality=e.target.value;cacheRadius=0;autoScale=.82;sizePending=true};
-window.addEventListener("keydown",e=>{if($("garage").open||$("settings").open||panel.open||e.target.tagName==="SELECT")return;const k=e.code;if(duo&&localKey(e,true))return;if(hunting()&&phase==="run"&&!e.repeat&&k==="KeyZ")hunt.tap=true;if(k==="KeyA"&&!e.repeat&&phase==="run"&&!mapPinned&&!showing)player.jumpQueued=true;if(phase==="run"&&!mapPinned&&!showing&&(k==="KeyQ"||k==="Tab")){e.preventDefault();if(!e.repeat)k==="KeyQ"?(player.use157=true):cycle147();return}if(!duo&&k==="KeyF"&&!e.repeat&&phase==="run")assistSwitch();if(mapPinned&&(k==="Escape"||k==="KeyB")){e.preventDefault();if(!e.repeat)closeOverview();return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyC","KeyR","KeyM","KeyE","KeyV","Escape","KeyP"].includes(k))e.preventDefault();if(!e.repeat){if((k==="Escape"||k==="KeyP")&&phase==="run"){modal(false);return}if((k==="Escape"||k==="KeyP")&&phase==="pause"){resume();return}if(k==="KeyC"&&phase==="run"){camMode=(camMode+1)%4;notify(["WIDE CAMERA","HIGH CAMERA","CHASE CAMERA","CLOSE CAMERA"][camMode],1)}if(k==="KeyR"&&phase==="run")recover();if(k==="KeyE"&&phase==="run")talk();if(k==="KeyM"){muted=!muted;if(muted&&window.speechSynthesis)window.speechSynthesis.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}}keys[k]=true;});window.addEventListener("keyup",e=>{if(!duo||!localKey(e,false))keys[e.code]=false});window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;if(phase==="run")modal(false)});canvas.addEventListener("pointerdown",()=>canvas.focus());
+window.addEventListener("keydown",e=>{if($("garage").open||$("settings").open||panel.open||document.getElementById("krRecorder163")?.open||e.target.tagName==="SELECT")return;const k=e.code;if(duo&&localKey(e,true))return;if(hunting()&&phase==="run"&&!e.repeat&&k==="KeyZ")hunt.tap=true;if(k==="KeyA"&&!e.repeat&&phase==="run"&&!mapPinned&&!showing)player.jumpQueued=true;if(phase==="run"&&!mapPinned&&!showing&&(k==="KeyQ"||k==="Tab")){e.preventDefault();if(!e.repeat)k==="KeyQ"?(player.use157=true):cycle147();return}if(!duo&&k==="KeyF"&&!e.repeat&&phase==="run")assistSwitch();if(mapPinned&&(k==="Escape"||k==="KeyB")){e.preventDefault();if(!e.repeat)closeOverview();return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyC","KeyR","KeyM","KeyE","KeyV","Escape","KeyP"].includes(k))e.preventDefault();if(!e.repeat){if((k==="Escape"||k==="KeyP")&&phase==="run"){modal(false);return}if((k==="Escape"||k==="KeyP")&&phase==="pause"){resume();return}if(k==="KeyC"&&phase==="run"){camMode=(camMode+1)%4;notify(["WIDE CAMERA","HIGH CAMERA","CHASE CAMERA","CLOSE CAMERA"][camMode],1)}if(k==="KeyR"&&phase==="run")recover();if(k==="KeyE"&&phase==="run")talk();if(k==="KeyM"){muted=!muted;if(muted&&window.speechSynthesis)window.speechSynthesis.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}}keys[k]=true;});window.addEventListener("keyup",e=>{if(!duo||!localKey(e,false))keys[e.code]=false});window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;if(phase==="run")modal(false)});canvas.addEventListener("pointerdown",()=>canvas.focus());
 function recover(){resetView(true);player.wet=false;player.pods=0;player.depthMode=false;if(practice){train();return}clearCross();flightReset(player);player.rampLock=0;player.yawRate=player.acc=player.lat=0;let s=nearestRoad(player.x,player.z);player.x=s.x;player.z=s.z;player.yaw=s.yaw+(Math.cos(s.yaw-player.yaw)<0?Math.PI:0);navTime=-99;player.vx=player.vz=player.speed=player.vy=0;player.y=s.y;player.oldX=player.x;player.oldZ=player.z;camReady=false;notify("RECOVERED TO ROAD");if(mode==="chase"&&!hunting()){rider.active=false;countdown=Math.max(countdown,3);path=[{x:player.x,z:player.z}];trailCursor=0;}}
 
 function candidates(x,z){return grid.get(key(x,z,STEP))||emptyBlock}
@@ -2794,7 +2794,7 @@ function vibrate(now){
  const accent=x>0||y>0;
  h.lastSend=now;h.next=now+(accent?30:boost||sliding?68:95);
  h.roadUntil=accent?0:now+44;
- try{a.playEffect("dual-rumble",{duration:44,startDelay:0,strongMagnitude:strong,weakMagnitude:weak})?.catch(()=>{})}catch{}
+ try{krRecord163.rumble(now,pad?.index??0,44,strong,weak);a.playEffect("dual-rumble",{duration:44,startDelay:0,strongMagnitude:strong,weakMagnitude:weak})?.catch(()=>{})}catch{}
 }
 function padPoll(now){
  let pads=[],blocked=false;
@@ -2828,7 +2828,7 @@ function padPoll(now){
  }
  for(let k in input)input[k]=0;
  if(changed||!pad||panel.open||document.hidden)clearCross();
- if(!pad||panel.open||document.hidden){impact=0;return}
+ if(!pad||panel.open||document.hidden||document.getElementById("krRecorder163")?.open){impact=0;return}
  if(tap(9)&&!menu160.block&&(!duo||match.pausedAt!==now)){if(duo)match.pausedAt=now;if(phase==="pause")resume();else if(phase==="run")modal(false);return}
  if(phase!=="run"){clearCross();return}
  if(v158.offer&&!duo&&!showing&&(tap(12)||tap(13))){reply158(tap(12));return}if(!held(3)&&(tap(12)||tap(16))){if(duo&&!showing){match.mapSeat=seat;v158.mark=player.nav162?.mark||null;v158.route=player.nav162?.route||[];}clearCross();if(mapPinned||showing)closeOverview();else mapPinned=true;return}
@@ -3233,7 +3233,7 @@ function mapPad159(now){
 function frame(now){if(duo&&showing)loadSeat(match.mapSeat||0);mapPad159(now);if(duo)loadSeat(0);let touch=phase==='run'&&!showing&&!duo&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&!readPads().length;
  if(!touch&&fingers159.size)fingers159.forEach((k,id)=>release159(id));
  if(touch159.style.display!==(touch?'grid':'none'))touch159.style.display=touch?'grid':'none';if(now>(v158.hud||0)){v158.hud=now+100;hud158()}
-try{controls(now);homePad(now);
+try{controls(now);homePad(now);krRecord163.rawFrame(now);
 if(phase==="menu"){last=now;fixed=0;lastPhase=phase;requestAnimationFrame(frame);return}
 if(phase==="pause"){
  if(showStats){$("perf").style.setProperty("display","block","important");
@@ -3249,7 +3249,7 @@ const workStart=performance.now();
 if((phase==="pause"||phase==="menu"&&lite||phase==="over")&&phase===lastPhase&&now-lastDrawAt<250){last=now;requestAnimationFrame(frame);return}
 lastDrawAt=now;lastPhase=phase;if((mapPinned||keys.KeyB)&&phase==="run"){if(!showing){showing=true;if(duo)loadSeat(match.mapSeat||0);overview();if(duo)loadSeat(0);$("mapShade").style.display=$("closeMap").style.display="block";$("overview").style.display="block"}last=now;requestAnimationFrame(frame);return}
 if(showing)closeOverview()
-let raw=Math.max(.001,(now-last)/1000);last=now;let dt=Math.min(.20,raw);fixed+=dt;while(fixed>=1/60){step(1/60);fixed-=1/60;}if(sizePending){sizePending=false;resize()}const time=performance.now();if(duo)split(dt);else{render(dt);if(opts.blur)motionBlur();speedLines()}let duration=performance.now()-time;
+let raw=Math.max(.001,(now-last)/1000);last=now;let dt=Math.min(.20,raw);fixed+=dt;while(fixed>=1/60){step(1/60);krRecord163.tick();fixed-=1/60;}if(sizePending){sizePending=false;resize()}const time=performance.now();if(duo)split(dt);else{render(dt);if(opts.blur)motionBlur();speedLines()}let duration=performance.now()-time;
 fpsCount++;fpsAccum+=raw;if(fpsAccum>=.7){fps=fpsCount/fpsAccum;if(quality==="auto"&&phase==="run"&&drivingTime>2){if(fps<30&&autoScale>.48){autoScale=Math.max(.48,autoScale-.065);sizePending=true}else if(fps>51&&autoScale<.90){autoScale=Math.min(.90,autoScale+.025);sizePending=true}}fpsCount=0;fpsAccum=0;}
 if(phase==="run")drivingTime+=dt;
 if(phase==="run"||phase==="burn"){if(now-lastHUD>95){if(duo)dualHUD();else{updateHUD();tips()}if(lab)$(duo?"goal0":"airTip").textContent="BENCHMARK · "+Math.ceil(20-lab.time)+" s";soundTick();lastHUD=now}if(!duo&&now-lastMap>(Math.abs(player.speed)>40?49:Math.abs(player.speed)<1?130:75)){drawMap(Math.min(.1,(now-lastMap)/1000));lastMap=now}}
@@ -3294,7 +3294,7 @@ function homeSelect(modeId){
  homeSyncPaint();
 }
 function homeControlsVisible(){
- return phase==='menu'&&!homeRoot.classList.contains('hide')&&!$('garage').open&&!$('settings').open&&!panel.open;
+ return phase==='menu'&&!homeRoot.classList.contains('hide')&&!$('garage').open&&!$('settings').open&&!panel.open&&!document.getElementById('krRecorder163')?.open;
 }
 function homeNavList(){return [...homeRoot.querySelectorAll('[data-home-nav]')].filter(el=>!el.disabled&&el.getClientRects().length>0)}
 function homeFocus(el){
@@ -3343,7 +3343,7 @@ function homeKeyboard(e){
  }
 }
 function homePad(now){
- if(phase!=='menu'||menu160.root){homePadReady=false;homePadActive=false;return}
+ if(phase!=='menu'||menu160.root||document.getElementById('krRecorder163')?.open){homePadReady=false;homePadActive=false;return}
  const g=readPads()[0];
  if(!g){homePadReady=false;homePadId=null;homePadActive=false;return}
  const id=g.index+':'+g.id;
@@ -3395,6 +3395,114 @@ function homeInit(){garage162();
 }
 
 homeInit();
+// 1.6.3 local playtest recorder. Opt-in; no network transfer or persistent input capture.
+const krRecord163=(()=>{
+ const MAX_MS=45*60*1000,VERSION='1.6.3 Recorder R1';
+ let session=null,media=null,stream=null,chunks=[],videoBlob=null,pending=false,notice='',lastUi=0;
+ const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null;
+ const finite=n=>Number.isFinite(n)?round(n):null;
+ const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
+ const buttons=['gas','reverse','brake','turn','side','pitch','x','y','hand','jump','nos','fire','back','asc','desc','strafe','rawR','rawL'];
+ const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality'];
+ const panel=document.createElement('dialog');panel.id='krRecorder163';panel.style.cssText='max-width:min(480px,92vw);background:#101d26;color:#edf6fa;border:1px solid #6d848c;border-radius:12px;padding:20px;z-index:9999';
+ panel.innerHTML='<h2 style="margin-top:0;color:#ffd34d">Gameplay recorder</h2><p>Opt in to save your own playtest on this device. Logs raw controller axes and all buttons at each input poll, mapped game controls, physics at 60 Hz and actual haptic motor commands. Optional silent tab video includes the HUD. Nothing is uploaded automatically.</p><p id="krRecStatus163" role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="krRecLog163">Start input log</button><button id="krRecVideo163">Start log + tab video</button><button id="krRecStop163">Stop recording</button><button id="krRecSave163">Download input log</button><button id="krRecSaveVideo163">Download video</button><button id="krRecClose163">Close</button></div><p style="font-size:12px;color:#b4c7ce">For video, choose this Karachi RUSH browser tab. Silent video, max 30 fps; recording stops on results or at 45 minutes. Download before refreshing or closing the tab. Share the files with Dot yourself.</p>';
+ document.body.append(panel);
+ for(const b of panel.querySelectorAll('button'))b.style.cssText='border:1px solid #758892;background:#1e3440;color:#fff;border-radius:5px;padding:9px 12px';
+ const open=document.createElement('button');open.id='krRecOpen163';open.dataset.homeNav='';open.textContent='Record playthrough';
+ document.querySelector('#menu .home-utilities').append(open);
+ const indicator=document.createElement('button');indicator.id='krRecIndicator163';indicator.hidden=true;indicator.style.cssText='position:fixed;z-index:98;top:54px;right:16px;background:#581e2cdd;border:1px solid #eb9da9;color:#fff;padding:7px 9px;border-radius:6px;font-size:11px';document.body.append(indicator);
+ function sync(force=false){
+  const t=performance.now();if(!force&&t-lastUi<250)return;lastUi=t;
+  const running=!!session?.active,ready=!!session&&!running;
+  $('krRecStatus163').textContent=pending?'Waiting for tab capture permission…':running?'● Recording locally · '+Math.floor(ms()/60000)+':'+String(Math.floor(ms()/1000)%60).padStart(2,'0')+' · '+(session.video?'log + video':'input log'):(notice||'Ready to record.');
+  $('krRecLog163').disabled=running||pending||!!media;
+  $('krRecVideo163').disabled=running||pending||!!media||!navigator.mediaDevices?.getDisplayMedia||typeof MediaRecorder==='undefined';
+  $('krRecStop163').disabled=!running;
+  $('krRecSave163').disabled=!ready;
+  $('krRecSaveVideo163').disabled=!videoBlob;
+  indicator.hidden=!running&&!ready;
+  indicator.textContent=running?'● REC '+Math.floor(ms()/60000)+':'+String(Math.floor(ms()/1000)%60).padStart(2,'0')+' · Stop / save':'Recording ready · Save';
+  open.textContent=running?'● Recording':ready?'Save recording':'Record playthrough';
+ }
+ function openPanel(){sync(true);if(!panel.open)panel.showModal()}
+ function stop(reason){
+  if(!session?.active)return;
+  session.active=false;session.endedAt=new Date().toISOString();session.durationMs=ms();session.stopReason=reason;session.final={phase,mode,runTime:round(runTime),trips,money,points:player.points,moons:hunting()?hunt.kills:null,shots:hunting()?hunt.shots:null,directHits:hunting()?(hunt.direct157||0):null,hp,condition:round(100-player.damage*100),result:phase==='over'?$('modalTitle').textContent:null,summary:phase==='over'?$('modalText').textContent:null};
+  notice='Recording stopped ('+reason+'). Download the input log'+(session.video?' and video when ready.':'.');
+  if(media&&media.state!=='inactive')try{media.stop()}catch{finishVideo()}
+  else if(stream)finishVideo();
+  sync(true);
+ }
+ function finishVideo(){
+  if(chunks.length)videoBlob=new Blob(chunks,{type:media?.mimeType||'video/webm'});
+  for(const track of stream?.getTracks()||[])track.stop();
+  stream=null;media=null;chunks=[];sync(true)
+ }
+ function fresh(){
+  session={schema:'karachi-rush-playtest-v1',version:VERSION,startedAt:performance.now(),startedISO:new Date().toISOString(),active:true,video:false,initial:{gameMode:mode,carId:player.carId,carName:spec(player).name,renderer:lite?'2D fallback':'WebGL',quality,viewport:[innerWidth,innerHeight],canvas:[canvas.width,canvas.height],controllerBinding:Array.from(cfg.bind),triggerSettings:{dead:cfg.dead,steer:cfg.steer,tap:cfg.tap,instant:cfg.instant},aimAssist:$('assist158').value},inputFrameColumns:["ms","gameSeconds","phase","mode","controllers","mapped"],controllerButtonColumns:["value","pressed","touched"],hapticColumns:["ms","gameSeconds","gamepadIndex","durationMs","strongMagnitude","weakMagnitude"],mappedColumns:buttons,tickColumns:physics,inputFrames:[],ticks:[],haptics:[],transitions:[]};
+  videoBlob=null;chunks=[];notice='';lastUi=0;lastPhaseSeen='';
+ }
+ async function begin(withVideo){
+  if(session?.active||pending||media)return;
+  if(session&&!session.active&&!confirm('Start another recording? Download the previous recording first if you want to keep it.'))return;
+  pending=true;sync(true);
+  if(withVideo){
+   try{
+    stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30},width:{ideal:1280},height:{ideal:720}},audio:false,preferCurrentTab:true, selfBrowserSurface:'include'});
+    if(!stream.getVideoTracks().length)throw Error('No video track');
+    if(stream.getVideoTracks()[0].getSettings?.().displaySurface&&stream.getVideoTracks()[0].getSettings().displaySurface!=='browser')throw Error('Choose the Karachi RUSH browser tab, not a window or screen.');
+    const mime=['video/webm;codecs=vp8','video/webm','video/mp4'].find(x=>MediaRecorder.isTypeSupported(x));
+    media=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:1200000});
+    media.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    media.onstop=finishVideo;
+    media.onerror=()=>{notice='Video recorder stopped; input log remains available.';if(media?.state!=='inactive')media.stop();else finishVideo()};
+    stream.getVideoTracks()[0].addEventListener('ended',()=>{if(session?.active)stop('tab capture ended')});
+   }catch(e){for(const track of stream?.getTracks()||[])track.stop();stream=null;media=null;pending=false;notice='Video was not started. '+(e?.message||'Permission unavailable')+' You can still start the input log.';sync(true);return}
+  }
+  fresh();
+  if(withVideo){try{media.start(1000);session.video=true}catch(e){finishVideo();notice='Video unavailable; input log recording continues.'}}
+  pending=false;if(panel.open)panel.close();sync(true)
+ }
+ function download(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+ function stamp(){return session?.startedISO.replace(/[:.]/g,'-')||'playtest'}
+ function saveLog(){
+  if(!session||session.active)return;
+  const copy={...session};delete copy.startedAt;delete copy.active;
+  download(new Blob([JSON.stringify(copy)],{type:'application/json'}),'Karachi-RUSH-input-'+stamp()+'.json')
+ }
+ let lastPhaseSeen='';
+ function phaseEvent(){
+  if(!session?.active)return;
+  const state=phase+':'+mode+':'+runTime.toFixed(0);
+  if(lastPhaseSeen.split(':').slice(0,2).join(':')!==state.split(':').slice(0,2).join(':')){
+   session.transitions.push({ms:ms(),gameSeconds:round(runTime),phase,mode,carId:player.carId});lastPhaseSeen=state
+  }
+ }
+ function rawFrame(now){
+  if(!session?.active)return;
+  if(ms()>=MAX_MS){stop('45-minute recording limit');return}
+  const pads=readPads().map(g=>({index:g.index,id:g.id,mapping:g.mapping,axes:Array.from(g.axes,round),buttons:Array.from(g.buttons,b=>[round(b.value),+!!b.pressed,+!!b.touched])}));
+  session.inputFrames.push([ms(),round(runTime),phase,mode,pads,buttons.map(k=>typeof input[k]==='boolean'?+input[k]:finite(input[k]))]);
+  phaseEvent();sync();
+  if(phase==='over')stop('session ended')
+ }
+ function tick(){
+  if(!session?.active)return;
+  const p=player,h=hunting()?hunt:null,q=fareState==='deliver'?destination:pickup,eye=p.sight157?.eye||[],at=p.sight157?.at||[];
+  // Exact fixed simulation-step timestamp, semantic inputs and output, no state writes.
+  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality];
+  session.ticks.push(values.map(v=>typeof v==='string'?v:finite(v)));
+  phaseEvent();if(phase==='over')stop('session ended')
+ }
+ function rumble(now,index,duration,strong,weak){if(session?.active)session.haptics.push([ms(),round(runTime),index,duration,round(strong),round(weak)])}
+ open.onclick=openPanel;indicator.onclick=()=>{if(session?.active)stop('user stopped');openPanel()};
+ $('krRecLog163').onclick=()=>begin(false);$('krRecVideo163').onclick=()=>begin(true);
+ $('krRecStop163').onclick=()=>stop('user stopped');$('krRecSave163').onclick=saveLog;
+ $('krRecSaveVideo163').onclick=()=>{if(videoBlob)download(videoBlob,'Karachi-RUSH-video-'+stamp()+(videoBlob.type.includes('mp4')?'.mp4':'.webm'))};
+ $('krRecClose163').onclick=()=>panel.close();window.addEventListener('beforeunload',e=>{if(session?.active){e.preventDefault();e.returnValue=''}});
+ sync(true);return {rawFrame,tick,rumble}
+})();
+
 if(location.protocol==='https:'&&location.hostname==='hmaq15.github.io'&&window.navigator.serviceWorker)window.navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.warn);
 requestAnimationFrame(frame);
 }

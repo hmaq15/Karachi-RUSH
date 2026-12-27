@@ -28,3 +28,8 @@ Normal-map drift test: X+R1 boost was enabled for all 69 combined-input ticks (p
 Reviewed public documentation for benmcinnes/ArcadeVehiclePhysics (progressive drift transition), adrenak/Tork (separate longitudinal/lateral traction), Yurikada/forza-horizon-telemetry-monitor and richstokes/Forza-data-tools (input, speed, tire slip, suspension and longitudinal/lateral acceleration telemetry). These are conceptual references, not access to proprietary Forza physics and not copied code/assets. No third-party dependencies or assets were added.
 
 Rollback: revert the scoped release commit to restore R17 and its service-worker version; verify deployed bytes.
+
+## Recorder R1 (opt-in playtest capture)
+Adds a menu **Record playthrough** control, local JSON input/physics logging, optional silent current-tab video (browser asks the user to select a tab), a visible recording indicator, explicit stop/download, automatic end-of-run stop, and a 45-minute recording cap. Input samples contain each reported button value/pressed/touched state, axes, mapped controls and monotonic timestamps; ticks include vehicle pose/motion, drift, NOS, health, mission and camera telemetry. Haptic events contain commanded motor strengths, not physically measured vibration. No upload, background collection or protected media is added. User must deliberately start and share exported files; download before a refresh. Recorder is off by default. No game physics or scoring changed.
+
+QA: 240 virtual controller poll/physics samples; 5% R2, steering, X hold and R1 captured; start, stop, downloadable log control and video lifecycle (mock MediaRecorder) passed. Actual video permission and hardware encoder require the user's browser and consent.
