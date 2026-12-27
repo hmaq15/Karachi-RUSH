@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.2 · Haptics R12</title>
+<title>Karachi RUSH · Build 1.6.2 · Haptics R13</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,12 +221,12 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.2 · HAPTICS R12</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.2 · HAPTICS R13</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
 <div id="wheel162" hidden style="pointer-events:none;position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:#04161ddd;border:2px solid #ffd34d"></div><div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.6.2&amp;quality=low">Restart in Low graphics</a></div></div>
-<dialog id="padPanel" aria-label="Controller settings"><div id="preview157"></div><label>Extra fire button (R3 fires)<select id="profile157"><option value="-1">None</option><option value="10">L3 · ↓ + L3 camera</option><option value="11">R3 · ↓ + L3 camera</option></select></label><label>Camera<select id="cam157"><option value="0">High</option><option value="1">Wide</option><option value="2">Chase</option><option value="3">Close</option></select></label><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
+<dialog id="padPanel" aria-label="Controller settings"><div id="preview157"></div><label>Extra fire button (R3 fires)<select id="profile157"><option value="-1">None</option><option value="10">L3 · ↓ + L3 camera</option><option value="11">R3 · ↓ + L3 camera</option></select></label><label>Camera<select id="cam157"><option value="0">Wide</option><option value="1">High</option><option value="2">Chase</option><option value="3">Close</option></select></label><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
 <label>Face buttons <select id="layout151"><option value="standard">Standard (1.4.7)</option><option value="raw">Raw DS4</option></select></label>
 <label><input type="checkbox" id="instant151"> Dedicated jump · × jumps on press, Share holds NOS</label>
 <small id="read151"></small>
@@ -1686,7 +1686,7 @@ function resume(){if(duo&&missing>=0)return;if(duo)each(()=>{for(let k in input)
 function home(){stopRoom159();exitLocal();if(window.speechSynthesis)window.speechSynthesis.cancel();phase="menu";reset("free");soundTick();$("menu").classList.remove("hide");$("hud").classList.remove("show");}
 $("free").onclick=()=>start("free");$("chase").onclick=()=>start("chase");$("pause").onclick=()=>modal(false);$("resume").onclick=resume;$("retry").onclick=()=>duo?launch2():practice?train():start(mode);$("home").onclick=home;
 $("quality").onchange=e=>{quality=e.target.value;cacheRadius=0;autoScale=.82;sizePending=true};
-window.addEventListener("keydown",e=>{if($("garage").open||$("settings").open||panel.open||e.target.tagName==="SELECT")return;const k=e.code;if(duo&&localKey(e,true))return;if(hunting()&&phase==="run"&&!e.repeat&&k==="KeyZ")hunt.tap=true;if(k==="KeyA"&&!e.repeat&&phase==="run"&&!mapPinned&&!showing)player.jumpQueued=true;if(phase==="run"&&!mapPinned&&!showing&&(k==="KeyQ"||k==="Tab")){e.preventDefault();if(!e.repeat)k==="KeyQ"?(player.use157=true):cycle147();return}if(!duo&&k==="KeyF"&&!e.repeat&&phase==="run")assistSwitch();if(mapPinned&&(k==="Escape"||k==="KeyB")){e.preventDefault();if(!e.repeat)closeOverview();return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyC","KeyR","KeyM","KeyE","KeyV","Escape","KeyP"].includes(k))e.preventDefault();if(!e.repeat){if((k==="Escape"||k==="KeyP")&&phase==="run"){modal(false);return}if((k==="Escape"||k==="KeyP")&&phase==="pause"){resume();return}if(k==="KeyC"&&phase==="run"){camMode=(camMode+1)%4;notify(["HIGH CAMERA","WIDE CAMERA","CHASE CAMERA","CLOSE CAMERA"][camMode],1)}if(k==="KeyR"&&phase==="run")recover();if(k==="KeyE"&&phase==="run")talk();if(k==="KeyM"){muted=!muted;if(muted&&window.speechSynthesis)window.speechSynthesis.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}}keys[k]=true;});window.addEventListener("keyup",e=>{if(!duo||!localKey(e,false))keys[e.code]=false});window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;if(phase==="run")modal(false)});canvas.addEventListener("pointerdown",()=>canvas.focus());
+window.addEventListener("keydown",e=>{if($("garage").open||$("settings").open||panel.open||e.target.tagName==="SELECT")return;const k=e.code;if(duo&&localKey(e,true))return;if(hunting()&&phase==="run"&&!e.repeat&&k==="KeyZ")hunt.tap=true;if(k==="KeyA"&&!e.repeat&&phase==="run"&&!mapPinned&&!showing)player.jumpQueued=true;if(phase==="run"&&!mapPinned&&!showing&&(k==="KeyQ"||k==="Tab")){e.preventDefault();if(!e.repeat)k==="KeyQ"?(player.use157=true):cycle147();return}if(!duo&&k==="KeyF"&&!e.repeat&&phase==="run")assistSwitch();if(mapPinned&&(k==="Escape"||k==="KeyB")){e.preventDefault();if(!e.repeat)closeOverview();return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyC","KeyR","KeyM","KeyE","KeyV","Escape","KeyP"].includes(k))e.preventDefault();if(!e.repeat){if((k==="Escape"||k==="KeyP")&&phase==="run"){modal(false);return}if((k==="Escape"||k==="KeyP")&&phase==="pause"){resume();return}if(k==="KeyC"&&phase==="run"){camMode=(camMode+1)%4;notify(["WIDE CAMERA","HIGH CAMERA","CHASE CAMERA","CLOSE CAMERA"][camMode],1)}if(k==="KeyR"&&phase==="run")recover();if(k==="KeyE"&&phase==="run")talk();if(k==="KeyM"){muted=!muted;if(muted&&window.speechSynthesis)window.speechSynthesis.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}}keys[k]=true;});window.addEventListener("keyup",e=>{if(!duo||!localKey(e,false))keys[e.code]=false});window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;if(phase==="run")modal(false)});canvas.addEventListener("pointerdown",()=>canvas.focus());
 function recover(){resetView(true);player.wet=false;player.pods=0;player.depthMode=false;if(practice){train();return}clearCross();flightReset(player);player.rampLock=0;player.yawRate=player.acc=player.lat=0;let s=nearestRoad(player.x,player.z);player.x=s.x;player.z=s.z;player.yaw=s.yaw+(Math.cos(s.yaw-player.yaw)<0?Math.PI:0);navTime=-99;player.vx=player.vz=player.speed=player.vy=0;player.y=s.y;player.oldX=player.x;player.oldZ=player.z;camReady=false;notify("RECOVERED TO ROAD");if(mode==="chase"&&!hunting()){rider.active=false;countdown=Math.max(countdown,3);path=[{x:player.x,z:player.z}];trailCursor=0;}}
 
 function candidates(x,z){return grid.get(key(x,z,STEP))||emptyBlock}
@@ -2122,7 +2122,7 @@ function aimStep157(p,dt){
   const dir=vector157(p.az157,p.el157),up=vector157(p.az157,p.el157+Math.PI/2),
    rise=.22,off=[rise*up[0]-dir[0],rise*up[1]-dir[1],rise*up[2]-dir[2]];
   [by,bp]=cameraDir163(...off);
-  length=[12.5,19,9.5,6.2][camMode]*opts.follow/100*Math.hypot(...off)
+  length=[19,12.5,9.5,6.2][camMode]*opts.follow/100*Math.hypot(...off)
  }
  // Interpolate on a spherical boom: a turn cannot cut directly through the car.
  const angRate=active?28:easing?5.5*fade9:16,step=Math.min(1,1-Math.exp(-angRate*dt));
@@ -2379,7 +2379,7 @@ function follow157(dt){
  if(!camReady){camYaw=targetYaw;camFov=.95;camReady=true}
  camYaw=angle(camYaw+angle(targetYaw-camYaw)*(1-Math.exp(-(p.flight?10:16)*dt*opts.stiff/100)));
  const back=!!(keys.KeyV||input.back),under=p.wet&&Y<-1.5;
- let rad=[12,17,9.4,6][camMode]+fast*2.1+(tune?.camR??0),h=[6.6,10,3.65,2.5][camMode]+(tune?.camH??0),look=[5,6,4,3][camMode]+fast*5;
+ let rad=[17,12,9.4,6][camMode]+fast*2.1+(tune?.camR??0),h=[10,6.6,3.65,2.5][camMode]+(tune?.camH??0),look=[6,5,4,3][camMode]+fast*5;
  p.back160=smooth(p.back160||0,!p.flight&&!p.wet&&p.speed< -3?.95:0,4,dt);
  p.rise161=smooth(p.rise161||0,p.surface?2:p.flight?1.15:.35,5,dt);
  const alt=Math.max(0,Y-basinY(p.x,p.z));
@@ -2405,7 +2405,7 @@ let cacheX=Infinity,cacheZ=Infinity,cacheRadius=0;
 const colors159=[['#ff8a21','#ffab43'],['#13a1dd','#71dcff'],['#cd2438','#ff8292'],['#189967','#85ffb0']];
 function paintColor159(o){return colors159[o.color??$(duo&&o.blue?'paint159':'paint158').selectedIndex]||colors159[0]}
 function overhead(){
- let g=lite,p=player,W=duo?viewW:canvas.width,H=duo?viewH:canvas.height,zoom=H/([138,192,83,57][camMode]+Math.abs(p.speed)*.72),range=Math.hypot(W,H)/zoom+28;
+ let g=lite,p=player,W=duo?viewW:canvas.width,H=duo?viewH:canvas.height,zoom=H/([192,138,83,57][camMode]+Math.abs(p.speed)*.72),range=Math.hypot(W,H)/zoom+28;
  g.resetTransform();if(duo)g.translate(viewX,viewY);g.fillStyle="#22899a";g.fillRect(0,0,W,H);
  g.save();g.translate(W*(phase==="menu"?.7:.5),H*.61);g.scale(zoom,-zoom);g.rotate(p.yaw+((keys.KeyV||input.back)?Math.PI:0));g.translate(-p.x,-p.z);
  function rect(x,z,w,d,c){g.fillStyle=c;g.fillRect(x-w/2,z-d/2,w,d)}
@@ -2679,8 +2679,8 @@ $("connectPad").onclick=$("pausePad").onclick=()=>{panel.showModal();paintAt=0};
 $("padDone").onclick=()=>panel.close();
 function resetView(hard=false){if(player){if(hard||phase!=="run"){player.sight157=null;player.camera163=null}player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;}orbit=tilt=freeUntil=0;camReady=false}
 // DS4 grip signals: strong, weak, spatial period (metres). Indexed by surface147.
-const roads12=[[.015,.045,6],[.07,.17,1.9],[.105,.055,9],[.125,.19,3.6],[.20,.25,2.6],[.16,.09,5.2]];
-const shots12=[[.14,.55,46],[.08,.4,36],[.64,.74,100],[.04,.32,28],[.74,.48,130],[.10,.36,30],[.23,.61,68]];
+const roads12=[[.015,.05,6],[.045,.10,1.9],[.065,.04,9],[.10,.16,3.6],[.16,.23,2.6],[.14,.085,5.2]];
+const shots12=[[.16,.64,49],[.10,.48,38],[.66,.79,100],[.06,.39,31],[.78,.52,130],[.12,.43,33],[.26,.66,68]];
 function vibrate(now){
  const p=player,a=pad?.vibrationActuator;
  if(!p)return;
@@ -2708,17 +2708,24 @@ function vibrate(now){
  if(p.jump12){pulse(p.jump12===2?.55:.45,.32,90);p.jump12=0}
  if(h.air&&!p.flight&&!p.wet&&h.vy< -2)pulse(clamp(-h.vy*.034,.23,.87),.19,65+Math.min(100,-4*h.vy));
  if(h.wet!==p.wet)pulse(p.wet?.55:.32,.27,p.wet?140:100);
- if(p.shift>0&&p.gear!==h.gear)pulse(.36,p.gear>h.gear?.16:.26,64);
- if(boost&&!h.boost)pulse(.64,.47,110);
+ if(p.shift>0&&p.gear!==h.gear)pulse(.16,p.gear>h.gear?.09:.13,50);
+ if(boost&&!h.boost)pulse(.42,.33,95);
  if(!boost&&h.boost)pulse(.13,.075,75);
  const sliding=drift>3.5&&!p.wet&&!p.flight;
- if(sliding&&!h.sliding)pulse(.27,.4,78);
- if(!sliding&&h.sliding&&!p.flight)pulse(.38,.16,68);
+ if(sliding&&!h.sliding)pulse(.12,.23,58);
+ if(!sliding&&h.sliding&&!p.flight)pulse(.17,.08,50);
  h.air=!!p.flight;h.wet=p.wet;h.vy=p.vy;h.gear=p.gear;h.boost=boost;h.sliding=sliding;
  if(mode==="chase"&&rider.active&&now>=h.beat){
   const d=dist(p,rider);if(d<120){pulse(.24-d*.0014,.045,50);pulse(.14,.04,38,135);h.beat=now+490+d*4}
  }
- if(now<h.next)return;
+ const stopped=speed<.12&&!p.flight&&!p.surface;
+ if(stopped&&!h.stopped&&h.roadUntil>now){
+  try{a.reset?.()?.catch(()=>{})}catch{}
+  h.next=0;h.roadUntil=0
+ }
+ h.stopped=stopped;
+ if(now<h.next&&!h.events.length)return;
+ if(now<h.next&&now-h.lastSend<28&&!h.events.some(e=>!e.sent&&e.start<=now))return;
  const pedal=(input.gas||0)-(input.reverse||0),load=Math.abs(pedal);
  if(p.wet){
   if(p.depthMode){strong=(.07+.12*load+.035*Math.sin(now*.008))*v;weak=.045*v}
@@ -2728,15 +2735,24 @@ function vibrate(now){
   if(!boost&&v>.6)weak=.085*v*Math.max(0,Math.sin(now*.009))
  }else{
   const road=roads12[p.patch?.id]||roads12[0],phase12=h.road*6.283185/road[2];
-  const texture=v*(.58+.29*Math.sin(phase12)+.13*Math.sin(phase12*2.37));
+  const motion=stopped?0:Math.sqrt(v);
+  const texture=motion*(.72+.19*Math.sin(phase12)+.09*Math.sin(phase12*2.37));
   strong=texture*road[0];weak=texture*road[1];
   const braking=Math.max(input.brake||0,pedal*p.speed<-.2?load:0);
-  if(braking){strong+=braking*(.19+.31*v);weak+=braking*(.075+.18*v*(.5+.5*Math.sin(now*.054)))}
-  else if(load>.015){strong+=.05+load*(pedal<0?.12:.19);weak+=.06+load*(.09+.16*rpm)*(.86+.14*Math.sin(now*(.012)+rpm*8))}
-  weak+=.10*v*Math.abs(input.turn||0);
-  if(sliding){strong+=.13;weak+=clamp(drift/13,.25,1)*(.31+.12*Math.sin(now*.047))}
+  if(braking){
+   strong=Math.max(strong,braking*.20*motion);
+   weak=Math.max(weak,braking*.07*motion)
+  }else if(!stopped&&load>.015){
+   const motor=pedal<0?.04+.025*load:.014+.14*load*load;
+   strong=Math.max(strong,motor);
+   weak=Math.max(weak,motor*(.35+.35*rpm))
+  }
+  if(sliding&&!stopped){
+   strong=Math.max(strong,.065*motion);
+   weak=Math.max(weak,clamp(drift/10,0,1)*(.105+.035*Math.sin(now*.047)))
+  }
  }
- if(boost){strong+=p.flight?.22:.18;weak+=.21+.10*v}
+ if(boost){strong=Math.max(strong,.12);weak=Math.max(weak,.135+.045*v)+(sliding?.024*Math.sin(now*.047):0)}
  // Leave headroom for short events; combine concurrent pulses independently on each motor.
  let x=0,y=0;
  for(let i=h.events.length-1;i>=0;i--){
@@ -2748,7 +2764,9 @@ function vibrate(now){
  const gain=clamp(cfg.power/100,0,1);
  strong=(x+(1-x)*Math.min(.54,strong))*gain;weak=(y+(1-y)*Math.min(.58,weak))*gain;
  if(strong+weak<.009)return;
- h.next=now+30;
+ const accent=x>0||y>0;
+ h.lastSend=now;h.next=now+(accent?30:boost||sliding?68:95);
+ h.roadUntil=accent?0:now+44;
  try{a.playEffect("dual-rumble",{duration:44,startDelay:0,strongMagnitude:strong,weakMagnitude:weak})?.catch(()=>{})}catch{}
 }
 function padPoll(now){
@@ -2821,7 +2839,7 @@ function padPoll(now){
  input.fire=!player.center157&&!radialOwns&&(held(11)||(alt156===10&&held(10)&&!held(13)))&&!held(8);
  if(tap(10)&&(alt156!==10||held(13)))player.l3158=now;
  if(player.l3158&&now-player.l3158>=450){resetView();player.l3158=0}
- if(!held(10)&&player.l3158){camMode=(camMode+1)%4;player.l3158=0;notify(["HIGH CAMERA","WIDE CAMERA","CHASE CAMERA","CLOSE CAMERA"][camMode],1)}
+ if(!held(10)&&player.l3158){camMode=(camMode+1)%4;player.l3158=0;notify(["WIDE CAMERA","HIGH CAMERA","CHASE CAMERA","CLOSE CAMERA"][camMode],1)}
  if(held(8)&&tap(11)){if(hunting()&&station158()>=0)buy158();else if(nearNPC)talk()}
  if(!radialOwns&&!shiftOwns&&(!player.flight||![cfg.left??14,cfg.right??15].includes(14))&&tap(14)){muted=!muted;if(muted)window.speechSynthesis?.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}
  if(!radialOwns&&!shiftOwns&&(!player.flight||![cfg.left??14,cfg.right??15].includes(15))&&tap(15))resetView();
