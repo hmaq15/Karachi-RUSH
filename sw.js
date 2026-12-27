@@ -1,4 +1,4 @@
-const scope=self.registration.scope,build='karachi-rush-1.6.1-momentum:'+scope+':1';
+const scope=self.registration.scope,build='karachi-rush-1.6.2-momentum-r2:'+scope+':1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);
  await cache.addAll(['./index.html','./rush.webmanifest','./classic-1.4.7.html'].map(path=>new Request(path,{cache:'reload'})));
@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
  if(!['index.html','rush.webmanifest','classic-1.4.7.html'].includes(name))return;
  e.respondWith((async()=>{
   const cache=await caches.open(build);
-  try{const res=await fetch(e.request,{cache:'no-cache'});if(res.ok)return res}catch{}
+  try{const res=await fetch(e.request,{cache:'no-cache'});if(res.ok){try{await cache.put('./'+name,res.clone())}catch{}return res}}catch{}
   return await cache.match('./'+name)||Response.error();
  })());
 });
