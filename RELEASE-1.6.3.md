@@ -33,3 +33,29 @@ Rollback: revert the scoped release commit to restore R17 and its service-worker
 Adds a menu **Record playthrough** control, local JSON input/physics logging, optional silent current-tab video (browser asks the user to select a tab), a visible recording indicator, explicit stop/download, automatic end-of-run stop, and a 45-minute recording cap. Input samples contain each reported button value/pressed/touched state, axes, mapped controls and monotonic timestamps; ticks include vehicle pose/motion, drift, NOS, health, mission and camera telemetry. Haptic events contain commanded motor strengths, not physically measured vibration. No upload, background collection or protected media is added. User must deliberately start and share exported files; download before a refresh. Recorder is off by default. No game physics or scoring changed.
 
 QA: 240 virtual controller poll/physics samples; 5% R2, steering, X hold and R1 captured; start, stop, downloadable log control and video lifecycle (mock MediaRecorder) passed. Actual video permission and hardware encoder require the user's browser and consent.
+
+## Recorder & Pedals R2 (2026-12-28)
+
+- Record with exactly two controls: **Start/Stop recording** and **Save recording**. Captures the game canvas, gameplay HUD/overlays and DS4 telemetry locally in the same session. No desktop/tab-sharing permission dialog. Save generates one valid ZIP containing `input-log.json` and encoded `gameplay.webm` (or MP4 if supported); if encoding actually fails, show an explicit log-only warning. No uploads or audio. 30 fps capture cap and maximum 960px source width; 45-minute cap retained. Download before refreshing.
+- Legacy Coupe only: stronger nonboost/non-drift acceleration and braking; faster reverse (65 km/h cap), preserving 220/300 km/h forward caps; equal R2/L2 cancels, unequal pressure uses the difference. L1 remains independent.
+- L1 + R2 deliberate stationary RWD burnout: independent rear-wheel rotation, smoke and high RPM; brake holds car at zero speed. Releasing L1 resumes normal drive. Does not award fake drift points or change the haptic mixer.
+- Gradual speed lines from ~85 km/h, at up to 30 Hz, rather than 216 km/h. Camera position, FOV, mapping and locked R17 haptic mixer remain unchanged.
+
+### R2 validation against Recorder R1
+
+27 paired virtual DS4 scenarios, 7,483 physics samples per build (controlled flat fixtures explicitly distinct from two real-map sequences). Numerical results:
+
+| Check | R1 | R2 |
+|---|---:|---:|
+| 0–60 km/h | 1.60 s | 1.35 s |
+| 0–100 km/h | 2.80 s | 2.37 s |
+| 60–0 km/h L1 | 12.48 m | 10.38 m |
+| 100–0 km/h L1 | 34.17 m | 28.53 m |
+| Reverse after 3 s | 55 km/h | 65 km/h |
+| Reverse after 1 s | 33.2 km/h | 54.7 km/h |
+| R2 + L2 from rest | 0 km/h | 0 km/h |
+| L1 + R2, 120 ticks | No burnout | 120/120; 0 km/h, ~7350 RPM |
+| Natural/NOS caps | 220/300 | 220/300 |
+| Drift + NOS, 8 cars | 792/792 ticks | 792/792 ticks |
+
+Actual normal-map X+R1 combination and jump/flight/landing sequences complete. Mock encoder test captured 240 input samples and 240 physics ticks, stopped, and generated a two-entry ZIP; archive CRC validation passed. Real-browser capture needs live smoke test; physical DS4 feel and recording performance on the user's iGPU are not certified by mocks. No new third-party code/assets or dependencies. Rollback baseline 434e054c50cc0d0cbf40c509943038c0fb0e2c56.
