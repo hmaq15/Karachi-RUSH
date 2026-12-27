@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.3 · NOS Lens R6</title>
+<title>Karachi RUSH · Build 1.6.3 · NOS Lens R7</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,7 +221,7 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · NOS LENS R6</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · NOS LENS R7</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
@@ -269,13 +269,13 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform float paint162;uniform vec3 sunDir3D;uniform vec3 lunar159;uniform vec3 lamp159,beam159;uniform vec3 lamps3D[4];uniform float day159;uniform sampler2D uAtlas;uniform vec3 uFog;uniform float uFogStart;uniform float uFogEnd;varying vec3 vColor;varying vec2 vUV;varying vec3 vWorld;uniform vec3 uEye;void main(){vec3 tex=texture2D(uAtlas,vUV).rgb;vec3 c=vColor*tex;${slopesLit?"vec3 N=normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(N.y<0.)N=-N;c*=mix(1.,.78+.31*max(0.,dot(N,sunDir3D)),day159);":""}float grain=fract(sin(dot(mod(floor(vWorld.xz*8.),97.),vec2(18.73,41.72)))*1253.93);float isGround=1.-smoothstep(.0,.27,abs(vWorld.y));c*=mix(1.,.93+.11*grain,isGround);float f=smoothstep(uFogStart/512.,uFogEnd/512.,length((vWorld-uEye)/512.));vec3 dv=vWorld-lamp159;float range159=length(dv);float cone=smoothstep(.90,.98,dot(dv/max(.01,range159),beam159))*(1.-smoothstep(5.,58.,range159));c*=mix(vec3(.143,.176,.255)+max(0.,lunar159.y)*vec3(.075,.10,.15),vec3(1.)-vec3(0.,.18,.37)*(1.-smoothstep(.0,.33,abs(sunDir3D.y))),day159)+vec3(1.15,1.10,.94)*cone*(1.-day159*.88);for(int i=0;i<4;i++){vec3 dl=lamps3D[i]-vWorld;float distL=length(dl);float fall=(1.-smoothstep(2.,19.,distL))*smoothstep(-.8,1.8,dl.y);c+=vColor*vec3(1.55,1.08,.56)*fall*(1.-day159*.99);}
+uniform float paint162,uBlurMask;uniform vec3 sunDir3D;uniform vec3 lunar159;uniform vec3 lamp159,beam159;uniform vec3 lamps3D[4];uniform float day159;uniform sampler2D uAtlas;uniform vec3 uFog;uniform float uFogStart;uniform float uFogEnd;varying vec3 vColor;varying vec2 vUV;varying vec3 vWorld;uniform vec3 uEye;void main(){vec3 tex=texture2D(uAtlas,vUV).rgb;vec3 c=vColor*tex;${slopesLit?"vec3 N=normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(N.y<0.)N=-N;c*=mix(1.,.78+.31*max(0.,dot(N,sunDir3D)),day159);":""}float grain=fract(sin(dot(mod(floor(vWorld.xz*8.),97.),vec2(18.73,41.72)))*1253.93);float isGround=1.-smoothstep(.0,.27,abs(vWorld.y));c*=mix(1.,.93+.11*grain,isGround);float f=smoothstep(uFogStart/512.,uFogEnd/512.,length((vWorld-uEye)/512.));vec3 dv=vWorld-lamp159;float range159=length(dv);float cone=smoothstep(.90,.98,dot(dv/max(.01,range159),beam159))*(1.-smoothstep(5.,58.,range159));c*=mix(vec3(.143,.176,.255)+max(0.,lunar159.y)*vec3(.075,.10,.15),vec3(1.)-vec3(0.,.18,.37)*(1.-smoothstep(.0,.33,abs(sunDir3D.y))),day159)+vec3(1.15,1.10,.94)*cone*(1.-day159*.88);for(int i=0;i<4;i++){vec3 dl=lamps3D[i]-vWorld;float distL=length(dl);float fall=(1.-smoothstep(2.,19.,distL))*smoothstep(-.8,1.8,dl.y);c+=vColor*vec3(1.55,1.08,.56)*fall*(1.-day159*.99);}
 ${slopesLit?"if(paint162>0.){vec3 V=normalize(uEye-vWorld);vec3 H=normalize(V+sunDir3D);float nh=max(dot(N,H),0.);float nv=abs(dot(N,V));float nl=max(0.,dot(N,sunDir3D));float a=.075;float D=a/(3.14159*pow(nh*nh*(a-1.)+1.,2.));vec3 F=mix(vec3(.04),vec3(1.),pow(max(0.,1.-dot(V,H)),5.));float G=nl*nv/((nl*.8+.2)*(nv*.8+.2));c+=day159*(D*F*G/(4.*nv+.01)+vec3(.09,.14,.18)*pow(1.-min(1.,nv),3.));}":""}
-gl_FragColor=vec4(mix(c,uFog,f),1.);}`;
+gl_FragColor=vec4(mix(c,uFog,f),uBlurMask);}`;
 function shader(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
 let prog,A,U,tex,skyprog,skyBuf,skyPos,blurProg,blurTex,blurA,blurAmt,blurLens,blurBudget,blurHorizon,blurScene;let skyUniform159={},sceneUniform159={};if(gl){prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
 A={p:gl.getAttribLocation(prog,"aPos"),c:gl.getAttribLocation(prog,"aColor"),uv:gl.getAttribLocation(prog,"aUV")};
-U={vp:gl.getUniformLocation(prog,"uVP"),model:gl.getUniformLocation(prog,"uModel"),eye:gl.getUniformLocation(prog,"uEye"),fog:gl.getUniformLocation(prog,"uFog"),fs:gl.getUniformLocation(prog,"uFogStart"),fe:gl.getUniformLocation(prog,"uFogEnd")};
+U={vp:gl.getUniformLocation(prog,"uVP"),model:gl.getUniformLocation(prog,"uModel"),eye:gl.getUniformLocation(prog,"uEye"),fog:gl.getUniformLocation(prog,"uFog"),fs:gl.getUniformLocation(prog,"uFogStart"),fe:gl.getUniformLocation(prog,"uFogEnd"),blurMask:gl.getUniformLocation(prog,"uBlurMask")};
 gl.enableVertexAttribArray(A.p);gl.enableVertexAttribArray(A.c);gl.enableVertexAttribArray(A.uv);
 }const TAU=Math.PI*2, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, smooth=(a,b,k,dt)=>lerp(a,b,1-Math.exp(-k*dt)), dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 let seed=179341;const rand=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};const rr=(a,b)=>a+(b-a)*rand();const pick=a=>a[Math.floor(rand()*a.length)];
@@ -1693,15 +1693,15 @@ function chime(freq=440,sec=.17){if(!audio||muted)return;const a=audio,o=a.ctx.c
 let keys={};let particles=[],skids=[],path=[],pathTimer=0,trailCursor=0, smokeTimer=0;
 function setTarget(p,d){pickup=p;destination=d;fareState="pickup";fareTime=0;}
 function notify(t,d=1.8){if(duo){player.note=t;player.until=runTime+d;return}$("notice").textContent=t;$("notice").classList.add("on");messageTime=d}
-function reset(m=mode){resetSea();hunt=null;HFX.style.display="none";hc?.clearRect(0,0,1280,720);if(window.speechSynthesis)window.speechSynthesis.cancel();mode=m;player={...equipment(),...setup162(0),...spawn,y:0,vy:0,damage:0,susp:0,suspV:0,rampLock:0,steer:0,spin:0,roll:0,pitch:0,vx:0,vz:0,speed:0};rider={...hunter,y:0,vy:0,speed:0,active:false,boost:false,route:[],nextPlan:0,history:[],nextSample:0,target:null,closeTime:0};nos=100;hp=100;boost=false;nosLock=false;drift=0;crashFlash=0;impactClock=0;money=0;trips=0;runTime=0;countdown=5;elapsedMove=false;fareIndex=0;setTarget(destinations[0],destinations[1]);particles=[];skids=[];path=[{x:player.x,z:player.z}];pathTimer=0;trailCursor=0;smokeTimer=0;camReady=false;fireEnd=0;fireTick=0;drivingTime=0;spawnTraffic();resetExtras();$("end").classList.remove("show");$("notice").classList.remove("on");messageTime=0;for(const k in keys)keys[k]=false;}
+function reset(m=mode){lensPrev=null;lensCurrent=null;lensLastSpeed=null;lensBoostMix=lensAmount=blurAmount=0;resetSea();hunt=null;HFX.style.display="none";hc?.clearRect(0,0,1280,720);if(window.speechSynthesis)window.speechSynthesis.cancel();mode=m;player={...equipment(),...setup162(0),...spawn,y:0,vy:0,damage:0,susp:0,suspV:0,rampLock:0,steer:0,spin:0,roll:0,pitch:0,vx:0,vz:0,speed:0};rider={...hunter,y:0,vy:0,speed:0,active:false,boost:false,route:[],nextPlan:0,history:[],nextSample:0,target:null,closeTime:0};nos=100;hp=100;boost=false;nosLock=false;drift=0;crashFlash=0;impactClock=0;money=0;trips=0;runTime=0;countdown=5;elapsedMove=false;fareIndex=0;setTarget(destinations[0],destinations[1]);particles=[];skids=[];path=[{x:player.x,z:player.z}];pathTimer=0;trailCursor=0;smokeTimer=0;camReady=false;fireEnd=0;fireTick=0;drivingTime=0;spawnTraffic();resetExtras();$("end").classList.remove("show");$("notice").classList.remove("on");messageTime=0;for(const k in keys)keys[k]=false;}
 function start(m){camMode=0;camReady=false;$("wheel162").hidden=true;v158.repath=0;v158.mark=null;v158.route=[];endless158=m==="chase"&&$("end158").checked;Object.assign(v158,{wave:1,owned:[0],gun:0,offer:0,next:0,day:((Number($("time159").value)||17.5)+16)%24*37.5});exitLocal();clearCross();resetView();fpsCount=fpsAccum=0;last=performance.now();soundInit();reset(m);if(m==="chase"){dispatch148();init150()}phase="run";$("menu").classList.add("hide");$("hud").classList.add("show");$("chasePanel").style.display=m==="chase"?"block":"none";canvas.focus();updateHUD();drawMap();notify(m==="chase"?"5 SECOND HEAD START":"FIND YOUR FIRST PASSENGER")}
 function modal(ended,r=""){if(duo)for(const slot of slots)if(slot?.player)slot.player.mix12=null;player.mix12=null;player.tri=0;player.radial=false;$("wheel162").hidden=true;for(let g of readPads())g.vibrationActuator?.reset?.()?.catch(()=>{});menu160.root=null;mouse156=false;if(hunt){hunt.mouse=hunt.tap=hunt.share=false;hc?.clearRect(0,0,1280,720)}if(mix150)mix150.gain.value=0;if(duo)for(let s of slots){for(let k in s.input)s.input[k]=0;for(let k in s.keys)s.keys[k]=false;s.crossBlocked=true;s.crossAt=null;s.crossJump=false;s.player.tap151=null;s.player.edge151=false;s.player.jumpQueued=false;s.player.crossThrust=false;}for(let k in input)input[k]=0;clearCross();phase=ended?"over":"pause";if(showing||mapPinned)closeOverview();for(const k in keys)keys[k]=false;$("end").classList.add("show");$("modalLabel").textContent=ended?"RUN ENDED":"PAUSED";$("modalTitle").textContent=ended?(r==="late"?"Time ran out":r==="caught"?"The Moon Stalker caught you":"Vehicle disabled"):"Take a break";$("modalText").textContent=ended?"You earned Rs "+money.toLocaleString()+" over "+trips+" completed trip"+(trips===1?"":"s")+".":"Your progress is safe until you resume.";$("resume").style.display=ended?"none":"flex";$("retry").textContent=ended?"Try again":"Restart run";$("home").textContent="Main menu";if(ended&&hunting())result150(r==="win")}
-function resume(){if(duo&&missing>=0)return;if(duo)each(()=>{for(let k in input)input[k]=0;clearCross()});else{for(let k in input)input[k]=0;clearCross()}last=performance.now();if(phase!=="pause")return;phase="run";$("end").classList.remove("show");canvas.focus()}
+function resume(){if(duo&&missing>=0)return;lensPrev=null;if(duo)each(()=>{for(let k in input)input[k]=0;clearCross()});else{for(let k in input)input[k]=0;clearCross()}last=performance.now();if(phase!=="pause")return;phase="run";$("end").classList.remove("show");canvas.focus()}
 function home(){stopRoom159();exitLocal();if(window.speechSynthesis)window.speechSynthesis.cancel();phase="menu";reset("free");soundTick();$("menu").classList.remove("hide");$("hud").classList.remove("show");}
 $("free").onclick=()=>start("free");$("chase").onclick=()=>start("chase");$("pause").onclick=()=>modal(false);$("resume").onclick=resume;$("retry").onclick=()=>duo?launch2():practice?train():start(mode);$("home").onclick=home;
 $("quality").onchange=e=>{quality=e.target.value;cacheRadius=0;autoScale=.82;sizePending=true};
 window.addEventListener("keydown",e=>{if($("garage").open||$("settings").open||panel.open||e.target.tagName==="SELECT")return;const k=e.code;if(duo&&localKey(e,true))return;if(hunting()&&phase==="run"&&!e.repeat&&k==="KeyZ")hunt.tap=true;if(k==="KeyA"&&!e.repeat&&phase==="run"&&!mapPinned&&!showing)player.jumpQueued=true;if(phase==="run"&&!mapPinned&&!showing&&(k==="KeyQ"||k==="Tab")){e.preventDefault();if(!e.repeat)k==="KeyQ"?(player.use157=true):cycle147();return}if(!duo&&k==="KeyF"&&!e.repeat&&phase==="run")assistSwitch();if(mapPinned&&(k==="Escape"||k==="KeyB")){e.preventDefault();if(!e.repeat)closeOverview();return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyC","KeyR","KeyM","KeyE","KeyV","Escape","KeyP"].includes(k))e.preventDefault();if(!e.repeat){if((k==="Escape"||k==="KeyP")&&phase==="run"){modal(false);return}if((k==="Escape"||k==="KeyP")&&phase==="pause"){resume();return}if(k==="KeyC"&&phase==="run"){camMode=(camMode+1)%4;notify(["WIDE CAMERA","HIGH CAMERA","CHASE CAMERA","CLOSE CAMERA"][camMode],1)}if(k==="KeyR"&&phase==="run")recover();if(k==="KeyE"&&phase==="run")talk();if(k==="KeyM"){muted=!muted;if(muted&&window.speechSynthesis)window.speechSynthesis.cancel();notify(muted?"SOUND OFF":"SOUND ON",1)}}keys[k]=true;});window.addEventListener("keyup",e=>{if(!duo||!localKey(e,false))keys[e.code]=false});window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;if(phase==="run")modal(false)});canvas.addEventListener("pointerdown",()=>canvas.focus());
-function recover(){resetView(true);player.wet=false;player.pods=0;player.depthMode=false;if(practice){train();return}clearCross();flightReset(player);player.rampLock=0;player.yawRate=player.acc=player.lat=0;let s=nearestRoad(player.x,player.z);player.x=s.x;player.z=s.z;player.yaw=s.yaw+(Math.cos(s.yaw-player.yaw)<0?Math.PI:0);navTime=-99;player.vx=player.vz=player.speed=player.vy=0;player.y=s.y;player.oldX=player.x;player.oldZ=player.z;camReady=false;notify("RECOVERED TO ROAD");if(mode==="chase"&&!hunting()){rider.active=false;countdown=Math.max(countdown,3);path=[{x:player.x,z:player.z}];trailCursor=0;}}
+function recover(){lensPrev=null;resetView(true);player.wet=false;player.pods=0;player.depthMode=false;if(practice){train();return}clearCross();flightReset(player);player.rampLock=0;player.yawRate=player.acc=player.lat=0;let s=nearestRoad(player.x,player.z);player.x=s.x;player.z=s.z;player.yaw=s.yaw+(Math.cos(s.yaw-player.yaw)<0?Math.PI:0);navTime=-99;player.vx=player.vz=player.speed=player.vy=0;player.y=s.y;player.oldX=player.x;player.oldZ=player.z;camReady=false;notify("RECOVERED TO ROAD");if(mode==="chase"&&!hunting()){rider.active=false;countdown=Math.max(countdown,3);path=[{x:player.x,z:player.z}];trailCursor=0;}}
 
 function candidates(x,z){return grid.get(key(x,z,STEP))||emptyBlock}
 function segmentDist(o,x,z,X,Z){let dx=X-x,dz=Z-z,t=clamp(((o.x-x)*dx+(o.z-z)*dz)/Math.max(.00001,dx*dx+dz*dz),0,1);return Math.hypot(o.x-x-dx*t,o.z-z-dz*t)}
@@ -2174,7 +2174,7 @@ function aimStep157(p,dt){
  s.lookPitch=clamp(smooth(s.lookPitch,lp,lookRate,dt),-1.48,1.48);
  const shake=active?0:opts.shake/100*clamp(screenShake,0,.9)*.016;
  const ray=vector157(s.lookYaw+Math.sin(runTime*40)*shake,s.lookPitch+Math.cos(runTime*47)*shake);
- s.fov=smooth(s.fov,active?1.02*opts.fov/100:chase.fov,easing?5*fade9:8,dt);
+ s.fov=smooth(s.fov,active?(1.02+lensFovGain())*opts.fov/100:chase.fov,easing?5*fade9:8,dt);
  p.arm157=Math.hypot(eye[0]-p.x,eye[1]-(p.y+muzzle162(p)),eye[2]-p.z);
  p.sight157={eye,at:eye.map((v,i)=>v+ray[i]),fov:s.fov};
  // Use actual rendered look ray, not unblended requested aim, for gun alignment.
@@ -2362,143 +2362,182 @@ void main(){vec3 q=normalize(camera159*vec3((v*2.-1.)*lens159,1.));float h=sun15
 c+=vec3(.69,.27,.09)*(1.-smoothstep(.0,.29,abs(h)))*(1.-t)*(.55+.45*dot(q,sun159));
 float d=distance(q,sun159);c+=vec3(1.,.84,.58)*(1.-smoothstep(.024,.029,d)+.48*exp(-14.*d))*smoothstep(-.04,.01,h);
 float m=distance(q,moon159);c+=vec3(.75,.86,1.)*(1.-smoothstep(.01,.013,m)+.12*exp(-24.*m))*(1.-day*.85)*smoothstep(.0,.04,moon159.y);
-vec3 u=floor(q*210.);c+=vec3(.65*step(.998,fract(sin(dot(u,vec3(.91,3.1,4.7)))*411.))*(1.-day)*smoothstep(.05,.35,q.y));gl_FragColor=vec4(c,1.);}`));gl.linkProgram(skyprog);if(!gl.getProgramParameter(skyprog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(skyprog));skyPos=gl.getAttribLocation(skyprog,"a");for(const k of ["camera159","lens159","sun159","moon159"])skyUniform159[k]=gl.getUniformLocation(skyprog,k);for(const k of ["lunar159","day159","sunDir3D","lamp159","beam159","lamps3D[0]"])sceneUniform159[k]=gl.getUniformLocation(prog,k);skyBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]),gl.STATIC_DRAW);
-blurProg=gl.createProgram();gl.attachShader(blurProg,shader(gl.VERTEX_SHADER,"attribute vec2 a; varying vec2 v; void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}"));gl.attachShader(blurProg,shader(gl.FRAGMENT_SHADER,`precision mediump float;
+vec3 u=floor(q*210.);c+=vec3(.65*step(.998,fract(sin(dot(u,vec3(.91,3.1,4.7)))*411.))*(1.-day)*smoothstep(.05,.35,q.y));gl_FragColor=vec4(c,0.);}`));gl.linkProgram(skyprog);if(!gl.getProgramParameter(skyprog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(skyprog));skyPos=gl.getAttribLocation(skyprog,"a");for(const k of ["camera159","lens159","sun159","moon159"])skyUniform159[k]=gl.getUniformLocation(skyprog,k);for(const k of ["lunar159","day159","sunDir3D","lamp159","beam159","lamps3D[0]"])sceneUniform159[k]=gl.getUniformLocation(prog,k);skyBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]),gl.STATIC_DRAW);
+blurProg=gl.createProgram();gl.attachShader(blurProg,shader(gl.VERTEX_SHADER,"attribute vec2 a; varying vec2 v; void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}"));gl.attachShader(blurProg,shader(gl.FRAGMENT_SHADER,`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 v;
-uniform sampler2D scene;
-uniform float amount;
-uniform float lensWarp;
-uniform float budget;
-uniform float horizon;
-void main(){
- // View-space radial exposure: sample real scenery, never draw synthetic streaks.
- // Leave the centered car and reticle sharp; fade in toward the road periphery.
- vec2 lensCenter=vec2(.5);
- vec2 d=v-lensCenter;
- float r2=clamp(dot(d,d)*2.0,0.0,1.0);
- // Mild barrel/fisheye geometry; normalize at the corners to avoid black borders.
-  // Fisheye curvature is more apparent around the sides, without changing
- // the center ray or introducing an out-of-frame black border.
- vec2 uv=lensCenter+d*(1.0-lensWarp*(1.0-r2));
- vec2 ray=uv-vec2(.5,.55);
- float rim=smoothstep(.13,.50,length(ray*vec2(1.15,1.0)));
- float protect=smoothstep(.10,.31,length((v-vec2(.5,.34))*vec2(1.45,1.0)));
- // Static sky has no translational optical flow; fade exposure above the horizon.
- float skyMask=1.0-.82*smoothstep(horizon-.025,horizon+.05,uv.y);
- vec2 o=ray*amount*rim*protect*skyMask;
- vec3 c;
- // Five-tap exposure at normal quality; three taps in economy mode.
- // Sample along the same real scene trajectory, not drawn speed lines.
- if(budget<.5){
-  c=texture2D(scene,uv).rgb*.40;
-  c+=texture2D(scene,clamp(uv-o*.5,0.,1.)).rgb*.36;
-  c+=texture2D(scene,clamp(uv-o,0.,1.)).rgb*.24;
- }else{
-  c=texture2D(scene,uv).rgb*.28;
-  c+=texture2D(scene,clamp(uv-o*.25,0.,1.)).rgb*.25;
-  c+=texture2D(scene,clamp(uv-o*.50,0.,1.)).rgb*.20;
-  c+=texture2D(scene,clamp(uv-o*.75,0.,1.)).rgb*.16;
-  c+=texture2D(scene,clamp(uv-o,0.,1.)).rgb*.11;
+uniform sampler2D scene,depthScene;
+uniform vec2 resolution,nowLens,oldLens;
+uniform mat3 nowWorld,oldView;
+uniform vec3 eyeDelta;
+uniform float lensWarp,exposureScale,capPx,budget,hasDepth,hasMask,hasHistory,groundOffset;
+// Aspect-corrected rectilinear-to-equidistant lens projection. Corners stay in bounds.
+vec2 lensUV(vec2 p){
+ float a=resolution.x/resolution.y,t=nowLens.y;
+ vec2 q=(p*2.-1.)*vec2(a,1.);
+ float r=length(q),R=length(vec2(a,1.));
+ if(r<.00001||lensWarp<.00001)return p;
+ float theta=mix(atan(r*t),r/R*atan(R*t),lensWarp);
+ return .5+q*(tan(theta)/(r*t))*.5/vec2(a,1.);
+}
+float viewDepth(float d){return .12/max(.0001,1.-d*(1.-.12/1200.));}
+vec3 rayWorld(vec2 uv){return nowWorld*vec3((uv*2.-1.)*nowLens,1.);}
+float depthAt(vec2 uv){
+ if(hasDepth>.5)return viewDepth(texture2D(depthScene,uv).r);
+ // Fallback: a ground-plane ray intersection, conservative for buildings.
+ vec3 ray=rayWorld(uv);
+ return ray.y<-.004?clamp(groundOffset/ray.y,1.,1200.):1200.;
+}
+void gather(vec2 uv,float z,float w,inout vec3 c,inout float sum){
+ if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)return;
+ vec4 q=texture2D(scene,uv);
+ if(hasMask>.5&&q.a<.95)return;
+ if(hasDepth>.5&&budget>.5){
+  float dz=depthAt(uv);
+  w*=1.-smoothstep(.20,.50,abs(dz-z)/max(z,1.));
  }
- gl_FragColor=vec4(c,1.);
+ c+=q.rgb*w;sum+=w;
+}
+void main(){
+ vec2 uv=lensUV(v);
+ vec4 center=texture2D(scene,uv);
+ float z=depthAt(uv);
+ // Sky and co-moving player mesh are masked; HUD is rendered separately.
+ if(hasHistory<.5||exposureScale<.00001||z>900.||(hasMask>.5&&center.a<.95)){
+  gl_FragColor=vec4(center.rgb,1.);return;
+ }
+ vec3 worldPos=rayWorld(uv)*z;
+ vec3 old=oldView*(worldPos+eyeDelta);
+ if(old.z<.15){gl_FragColor=vec4(center.rgb,1.);return;}
+ vec2 oldUV=.5+.5*old.xy/(old.z*oldLens);
+ vec2 delta=(uv-oldUV)*resolution*exposureScale;
+ float cap=capPx;
+ if(hasDepth<.5)cap*=.72;
+ delta*=min(1.,cap/max(.001,length(delta)));
+ // Conservative central-car protection in the no-alpha copy path.
+ if(hasMask<.5)delta*=smoothstep(.075,.23,length((uv-vec2(.5,.34))*vec2(1.4,1.)));
+ vec2 o=delta/resolution;
+ if(length(delta)<.7){gl_FragColor=vec4(center.rgb,1.);return;}
+ vec3 c=center.rgb*.32;float sum=.32;
+ if(budget>.5){
+  gather(uv-o*.16667,z,.14,c,sum);gather(uv+o*.16667,z,.14,c,sum);
+  gather(uv-o*.33333,z,.11,c,sum);gather(uv+o*.33333,z,.11,c,sum);
+  gather(uv-o*.5,z,.09,c,sum);gather(uv+o*.5,z,.09,c,sum);
+ }else{
+  gather(uv-o*.4,z,.34,c,sum);gather(uv+o*.4,z,.34,c,sum);
+ }
+ gl_FragColor=vec4(c/max(.001,sum),1.);
 }`));gl.linkProgram(blurProg);if(!gl.getProgramParameter(blurProg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(blurProg));
-blurTex=gl.createTexture(),blurA=gl.getAttribLocation(blurProg,"a"),blurAmt=gl.getUniformLocation(blurProg,"amount"),blurLens=gl.getUniformLocation(blurProg,"lensWarp"),blurBudget=gl.getUniformLocation(blurProg,"budget"),blurHorizon=gl.getUniformLocation(blurProg,"horizon"),blurScene=gl.getUniformLocation(blurProg,"scene");gl.bindTexture(gl.TEXTURE_2D,blurTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- }let blurWidth=0,blurHeight=0,blurAmount=0,lensAmount=0,blurBudgetMode=false,blurStatus="Idle",lensPath="none",lensError="",lensFBO=null,lensDepth=null,lensActive=false,lensDrawCount=0,lensTried=false,lensLastSpeed=null,lensAccel=0,lensBoostMix=0;
+blurTex=gl.createTexture();blurA=gl.getAttribLocation(blurProg,"a");blurScene=gl.getUniformLocation(blurProg,"scene");blurLens=gl.getUniformLocation(blurProg,"lensWarp");blurBudget=gl.getUniformLocation(blurProg,"budget");gl.bindTexture(gl.TEXTURE_2D,blurTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ }let blurWidth=0,blurHeight=0,blurAmount=0,lensAmount=0,blurBudgetMode=false,blurStatus="Idle",lensPath="none",lensError="",lensFBO=null,lensDepth=null,lensDepthTex=null,lensActive=false,lensDrawCount=0,lensTried=false,lensLastSpeed=null,lensAccel=0,lensBoostMix=0,lensCapPx=0,lensPrev=null,lensCurrent=null,lensHistory=false;
+const lensDepthExt=!!gl?.getExtension("WEBGL_depth_texture"),lensHighp=!!gl?.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision,lensUniforms={};
+if(gl)for(const key of ["depthScene","resolution","nowLens","oldLens","nowWorld","oldView","eyeDelta","exposureScale","capPx","hasDepth","hasMask","hasHistory","groundOffset"])lensUniforms[key]=gl.getUniformLocation(blurProg,key);
 function lensMapEnabled(){return !lite&&!duo&&phase==="run"&&opts.blur&&!(opts.blur===2&&reduce162.matches)&&lensAmount>.001}
+function lensFovGain(){return lensMapEnabled()?10*Math.PI/180*clamp(lensAmount/.65,0,1):0}
+function lensGeometry(){
+ const F=player.sight157?.fov||camFov||1.02,A=canvas.width/Math.max(1,canvas.height);
+ return [Math.tan(F/2),A,Math.hypot(A,1)]
+}
 function lensSourceUV(u,v){
  if(!lensMapEnabled())return [u,v];
- const x=u-.5,y=v-.5,r2=clamp(2*(x*x+y*y),0,1),f=1-lensAmount*(1-r2);
- return [.5+x*f,.5+y*f]
+ const [T,A,R]=lensGeometry(),x=(2*u-1)*A,y=2*v-1,r=Math.hypot(x,y);
+ if(r<.000001||r>R)return [u,v];
+ const t=(1-lensAmount)*Math.atan(r*T)+lensAmount*r/R*Math.atan(R*T),f=Math.tan(t)/(r*T);
+ return [.5+x*f/(2*A),.5+y*f/2]
 }
 function lensScreenUV(u,v){
  if(!lensMapEnabled())return [u,v];
- const x=u-.5,y=v-.5,rs=Math.hypot(x,y)*Math.SQRT2;
- if(rs<.00001||rs>=1)return [u,v];
- let r=rs,k=lensAmount;
- for(let i=0;i<4;i++)r=clamp(r-(r*(1-k+k*r*r)-rs)/(1-k+3*k*r*r),0,1);
- return [.5+x*r/rs,.5+y*r/rs]
+ const [T,A,R]=lensGeometry(),x=(2*u-1)*A,y=2*v-1,rs=Math.hypot(x,y);
+ if(rs<.000001||rs>R)return [u,v];
+ const theta=Math.atan(rs*T),k=lensAmount,edge=Math.atan(R*T)/R;
+ let r=rs;
+ for(let i=0;i<5;i++)r=clamp(r-((1-k)*Math.atan(r*T)+k*r*edge-theta)/((1-k)*T/(1+(r*T)**2)+k*edge),0,R);
+ return [.5+x*r/rs/(2*A),.5+y*r/rs/2]
 }
 function lensTargets(dt){
- lensActive=false;lensPath="none";
+ lensActive=false;lensPath="none";lensCurrent=null;
  if(!opts.blur||opts.blur===2&&reduce162.matches||lite||phase!=="run"||duo){
   blurStatus=!opts.blur?"Off (setting)":opts.blur===2&&reduce162.matches?"Off (reduced motion)":lite?"Unavailable (2D)":duo?"Off (split screen)":"Idle";
-  blurAmount=lensAmount=lensAccel=lensBoostMix=0;lensLastSpeed=null;return false
+  blurAmount=lensAmount=lensAccel=lensBoostMix=lensCapPx=0;lensLastSpeed=null;lensPrev=null;return false
  }
  if(fps<32||quality==="low"||quality==="auto"&&autoScale<.62)blurBudgetMode=true;
  else if(fps>40&&!(quality==="auto"&&autoScale<.68))blurBudgetMode=false;
- const speed=Math.hypot(player.vx||0,player.vz||0),naturalCap=Math.max(19,spec(player).top);
- // Derive longitudinal speed change from the actual simulated velocity,
- // including jumps, drifting and boost, rather than from a pedal flag.
- const stepDt=Math.min(.065,Math.max(0,dt));
+ const speed=Math.hypot(player.vx||0,player.vz||0),nat=Math.max(19,spec(player).top),stepDt=Math.min(.065,Math.max(0,dt));
  const accel=lensLastSpeed===null?0:clamp((speed-lensLastSpeed)/Math.max(.001,dt),-25,25);
  lensLastSpeed=speed;lensAccel=smooth(lensAccel,accel,11,stepDt);
- const f=clamp((speed/naturalCap-.50)/.50,0,1),n=clamp((speed-10)/(MAXSPD-10),0,1);
- const pushing=clamp(lensAccel/20,0,1),slowing=clamp(-lensAccel/18,0,1);
- // Modest exposure at natural cap; acceleration adds a short-lived ramp.
- // At NOS cap acceleration has settled, so don't keep the initial surge strength.
- const natural=.035*f;
- lensBoostMix=smooth(lensBoostMix,boost?1:0,boost?4.8:10,stepDt);
- const extra=lensBoostMix*n*(.055+.014*pushing);
- const blurTarget=(natural+extra+.012*pushing*f)*(1-.35*slowing);
- blurAmount=smooth(blurAmount,blurTarget,blurTarget>blurAmount?8:11,stepDt);
- // Lens curvature and field of view ramp independently from blur.
- const lensTarget=lensBoostMix*(.045+.180*n);
- lensAmount=smooth(lensAmount,lensTarget,lensTarget>lensAmount?7:8,stepDt);
- if(blurAmount<.002&&lensAmount<.001){blurStatus="Ready";return false}
+ const ramp=(a,b,v)=>{let f=clamp((v-a)/Math.max(.001,b-a),0,1);return f*f*(3-2*f)};
+ const f=ramp(nat*.38,nat,speed),n=ramp(nat*.5,MAXSPD,speed),pushing=clamp(lensAccel/20,0,1),slowing=clamp(-lensAccel/18,0,1);
+ lensBoostMix=smooth(lensBoostMix,boost?1:0,boost?5:10,stepDt);
+ const target=(f/150+lensBoostMix*n*(1/80-1/150+.0015*pushing))*(1-.25*slowing);
+ blurAmount=smooth(blurAmount,Math.min(1/60,target),target>blurAmount?8:11,stepDt);
+ lensCapPx=(14+18*lensBoostMix*n)*canvas.height/603;
+ const targetLens=.65*lensBoostMix*n;
+ lensAmount=smooth(lensAmount,targetLens,targetLens>lensAmount?7:8,stepDt);
+ if(blurAmount<.00025&&lensAmount<.001){blurStatus="Ready";return false}
  return true;
 }
-// Render directly into a color + depth framebuffer instead of copying the
-// browser's default drawing buffer. This avoids driver-specific copy behavior.
+function lensCaptureView(cam,m,aspect){
+ // Capture actual render orientation including bank, not a simulated input angle.
+ const t=Math.tan(cam.fov/2),eye=cam.eye;
+ lensCurrent={eye:eye.slice(),world:new Float32Array([m[0],m[4],m[8],m[1],m[5],m[9],m[2],m[6],m[10]]),view:new Float32Array([m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]]),lens:[aspect*t,t],time:performance.now(),player,mode,camMode,phase,ground:terrainY(player.x,player.z)};
+}
+function lensAllocate(w,h){
+ lensTried=true;if(lensFBO)gl.deleteFramebuffer(lensFBO);if(lensDepth)gl.deleteRenderbuffer(lensDepth);if(lensDepthTex)gl.deleteTexture(lensDepthTex);
+ lensFBO=gl.createFramebuffer();lensDepth=lensDepthTex=null;
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,lensFBO);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,blurTex,0);
+ if(lensDepthExt&&lensHighp){
+  for(const type of [gl.UNSIGNED_INT,gl.UNSIGNED_SHORT]){
+   const d=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,d);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   for(let i=0;i<8&&gl.getError()!==gl.NO_ERROR;i++){}
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT,w,h,0,gl.DEPTH_COMPONENT,type,null);
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,d,0);
+   if(gl.getError()===gl.NO_ERROR&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE){lensDepthTex=d;break}
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,null,0);gl.deleteTexture(d)
+  }
+ }
+ if(!lensDepthTex){lensDepth=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,lensDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,lensDepth)}
+ const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+ gl.bindRenderbuffer(gl.RENDERBUFFER,null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tex);
+ blurWidth=w;blurHeight=h;lensPrev=null;
+ if(!ok){gl.deleteFramebuffer(lensFBO);if(lensDepth)gl.deleteRenderbuffer(lensDepth);if(lensDepthTex)gl.deleteTexture(lensDepthTex);lensFBO=lensDepth=lensDepthTex=null;lensError="FBO incomplete"}else lensError="";
+}
 function beginLens(dt){
  if(!lensTargets(dt))return;
  const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;if(!w||!h)return;
- if(!lensTried||blurWidth!==w||blurHeight!==h){
-  lensTried=true;
-  if(lensFBO)gl.deleteFramebuffer(lensFBO);
-  if(lensDepth)gl.deleteRenderbuffer(lensDepth);
-  lensFBO=gl.createFramebuffer();lensDepth=gl.createRenderbuffer();
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,lensFBO);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,blurTex,0);
-  gl.bindRenderbuffer(gl.RENDERBUFFER,lensDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
-  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,lensDepth);
-  const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
-  gl.bindRenderbuffer(gl.RENDERBUFFER,null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tex);
-  blurWidth=w;blurHeight=h;
-  if(!ok){gl.deleteFramebuffer(lensFBO);gl.deleteRenderbuffer(lensDepth);lensFBO=lensDepth=null;lensError="FBO incomplete";}
-  else lensError="";
- }
- if(lensFBO&&!opts.aa){gl.bindFramebuffer(gl.FRAMEBUFFER,lensFBO);lensPath="direct";}
- else lensPath="copy";
+ if(!lensTried||blurWidth!==w||blurHeight!==h)lensAllocate(w,h);
+ if(lensFBO&&!opts.aa){gl.bindFramebuffer(gl.FRAMEBUFFER,lensFBO);lensPath=lensDepthTex?"depth":"plane"}
+ else lensPath="copy-plane";
  lensActive=true;
 }
 function finishLens(dt){
- if(!lensActive)return;
- gl.bindFramebuffer(gl.FRAMEBUFFER,null);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);
- if(lensPath==="copy"){
-  // AA and incomplete FBO fallback uses the normal framebuffer, never a blank screen.
+ const c=lensCurrent,p=lensPrev;lensPrev=c&&phase==="run"?c:null;lensHistory=false;
+ if(!lensActive||!c)return;
+ const frameSeconds=p?(c.time-p.time)/1000:0;
+ const delta=p?c.eye.map((x,i)=>x-p.eye[i]):[0,0,0];
+ const dot=p?c.world[6]*p.world[6]+c.world[7]*p.world[7]+c.world[8]*p.world[8]:0;
+ lensHistory=!!(p&&p.player===c.player&&p.mode===c.mode&&p.camMode===c.camMode&&p.phase==="run"&&frameSeconds>.001&&frameSeconds<.15&&Math.hypot(...delta)<(Math.hypot(player.vx,player.vz,player.vy||0)*frameSeconds+5)&&dot>.94);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);
+ if(lensPath==="copy-plane"){
   for(let i=0;i<8&&gl.getError()!==gl.NO_ERROR;i++){}
   gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
-  const err=gl.getError();
-  if(err!==gl.NO_ERROR){lensError="copy "+err;blurStatus="Unavailable ("+lensError+")";gl.bindTexture(gl.TEXTURE_2D,tex);return}
+  const err=gl.getError();if(err!==gl.NO_ERROR){lensError="copy "+err;blurStatus="Unavailable ("+lensError+")";gl.bindTexture(gl.TEXTURE_2D,tex);return}
  }
- gl.disable(gl.DEPTH_TEST);
- gl.disableVertexAttribArray(A.p);gl.disableVertexAttribArray(A.c);gl.disableVertexAttribArray(A.uv);gl.disableVertexAttribArray(skyPos);
- gl.useProgram(blurProg);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(blurA);gl.vertexAttribPointer(blurA,2,gl.FLOAT,false,0,0);gl.uniform1i(blurScene,0);gl.uniform1f(blurAmt,blurAmount);gl.uniform1f(blurLens,lensAmount);gl.uniform1f(blurBudget,blurBudgetMode?0:1);
- const view=player.sight157;let horizon=1;
- if(view){const dy=view.at[1]-view.eye[1],flat=Math.hypot(view.at[0]-view.eye[0],view.at[2]-view.eye[2]);horizon=clamp(.5-dy/Math.max(.001,2*flat*Math.tan(view.fov/2)),-.3,1.3)}
- gl.uniform1f(blurHorizon,horizon);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,lensPath==="depth"?lensDepthTex:blurTex);gl.activeTexture(gl.TEXTURE0);
+ gl.disable(gl.DEPTH_TEST);gl.disableVertexAttribArray(A.p);gl.disableVertexAttribArray(A.c);gl.disableVertexAttribArray(A.uv);gl.disableVertexAttribArray(skyPos);
+ gl.useProgram(blurProg);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(blurA);gl.vertexAttribPointer(blurA,2,gl.FLOAT,false,0,0);
+ const u=lensUniforms;gl.uniform1i(blurScene,0);gl.uniform1i(u.depthScene,1);gl.uniform1f(blurLens,lensAmount);gl.uniform1f(blurBudget,blurBudgetMode?0:1);
+ gl.uniform2f(u.resolution,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.uniform2fv(u.nowLens,c.lens);gl.uniform2fv(u.oldLens,(p||c).lens);gl.uniformMatrix3fv(u.nowWorld,false,c.world);gl.uniformMatrix3fv(u.oldView,false,(p||c).view);gl.uniform3fv(u.eyeDelta,delta);
+ gl.uniform1f(u.exposureScale,lensHistory?Math.min(1.5,blurAmount/frameSeconds):0);gl.uniform1f(u.capPx,lensCapPx);gl.uniform1f(u.hasDepth,lensPath==="depth"?1:0);gl.uniform1f(u.hasMask,lensPath==="copy-plane"?0:1);gl.uniform1f(u.hasHistory,lensHistory?1:0);gl.uniform1f(u.groundOffset,c.ground-c.eye[1]);
  gl.drawArrays(gl.TRIANGLES,0,6);
- gl.disableVertexAttribArray(blurA);gl.enable(gl.DEPTH_TEST);gl.bindTexture(gl.TEXTURE_2D,tex);
- // Check the first draw of each path and periodic errors; preserve the scene on failure.
- if(lensDrawCount%60===0){
-  const err=gl.getError();
-  if(err!==gl.NO_ERROR){lensError="draw "+err;blurStatus="Unavailable ("+lensError+")";render(0);lensDrawCount++;return}
- }
+ gl.disableVertexAttribArray(blurA);gl.enable(gl.DEPTH_TEST);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+ if(lensDrawCount%60===0){const err=gl.getError();if(err!==gl.NO_ERROR){lensError="draw "+err;blurStatus="Unavailable ("+lensError+")";render(0);lensDrawCount++;return}}
  lensDrawCount++;
- blurStatus=(blurBudgetMode?"Eco":"Active")+" "+lensPath+" · "+Math.round(blurAmount*100)+"% blur / "+Math.round(lensAmount*100)+"% lens";
+ blurStatus=(blurBudgetMode?"Eco":"Active")+" "+lensPath+" · "+(blurAmount*1000).toFixed(1)+" ms exposure / "+Math.round(lensAmount*100)+"% lens / "+Math.round(lensCapPx)+"px cap";
 }
 let visibleRange=310,sizePending=false;
 function resize(){let s=quality==="low"?.66:quality==="medium"?.87:quality==="high"?1:autoScale;s*=opts.res/100*(duo?.85:1);const cap=quality==="high"?1600:quality==="medium"?1280:quality==="low"?(lite?640:900):lite?800:1100;const w=Math.max(320,Math.min(cap,Math.round(innerWidth*s))),h=Math.max(200,Math.round(w*innerHeight/innerWidth));if(canvas.width!==w||canvas.height!==h){if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;if(gl)gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight)}visibleRange=quality==="high"?540:quality==="medium"?410:quality==="low"?245:clamp(275+(autoScale-.6)*225,245,370);visibleRange*=opts.range/100*(duo?.76:1);}
@@ -2534,7 +2573,7 @@ function follow157(dt){
  if(back){rad=8;h=3.8;look=7}
  const eye=[p.x-fx*rad,Y+h,p.z-fz*rad];
  const at=[p.x+fx*look,Y+1.48+(tune?.camH??0)*.5+(under?-4*Math.sin(p.pitch):p.aim161),p.z+fz*look];
- const nosWide=!lite&&!duo&&opts.blur&&!(opts.blur===2&&reduce162.matches)?lensAmount*.46:0;
+ const nosWide=lensFovGain();
  camFov=smooth(camFov,.96+fast*.16+(boost?.045:0)+nosWide,4.5,dt);
  return {eye,at,fov:camFov*opts.fov/100}
 }
@@ -2655,8 +2694,8 @@ gl.clearColor(.72,.79,.77,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);g
 gl.disableVertexAttribArray(A.p);gl.disableVertexAttribArray(A.c);gl.disableVertexAttribArray(A.uv);gl.useProgram(skyprog);let M=view(cam.eye,cam.at,p.flight?p.roll*(opts.invert?1:1-opts.horizon/100):0),T=Math.tan(cam.fov/2),{sun,moon,day,warm}=sky159();
 let loc=k=>skyUniform159[k];
 gl.uniformMatrix3fv(loc("camera159"),false,new Float32Array([M[0],M[4],M[8],M[1],M[5],M[9],M[2],M[6],M[10]]));gl.uniform2f(loc("lens159"),T*(duo?viewW/viewH:canvas.width/canvas.height),T);gl.uniform3fv(loc("sun159"),sun);gl.uniform3fv(loc("moon159"),moon);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(skyPos);gl.vertexAttribPointer(skyPos,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.DEPTH_TEST);
-gl.useProgram(prog);gl.enableVertexAttribArray(A.p);gl.enableVertexAttribArray(A.c);gl.enableVertexAttribArray(A.uv);
-const vp=mult(projection(cam.fov,(duo?viewW/viewH:canvas.width/canvas.height)),view(cam.eye,cam.at,p.flight?p.roll*(opts.invert?1:1-opts.horizon/100):0));gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3fv(U.eye,cam.eye);gl.uniform3f(U.fog,.027+.803*day+.28*warm,.05+.82*day+.11*warm,.115+.755*day+.035*warm);gl.uniform1f(sceneUniform159["day159"],day);gl.uniform3fv(sceneUniform159["sunDir3D"],sun);gl.uniform3fv(sceneUniform159["lunar159"],moon);gl.uniform3f(sceneUniform159["lamp159"],p.x,p.y+.85,p.z);let beam=p.flight?Array.from(basis(p)).slice(8,11):[Math.sin(p.yaw)*Math.cos(p.pitch||0),-Math.sin(p.pitch||0)-.075,Math.cos(p.yaw)*Math.cos(p.pitch||0)];gl.uniform3fv(sceneUniform159["beam159"],lights159?beam:[0,0,0]);let nearbyLamps=[];if(day<.999)for(let ix=Math.floor((p.x-45)/144);ix<=Math.floor((p.x+45)/144);ix++)for(let iz=Math.floor((p.z-45)/144);iz<=Math.floor((p.z+45)/144);iz++)for(let q of tilesById.get(ix*1000+iz)?.props||[])if(q.type===1)nearbyLamps.push(q);
+gl.useProgram(prog);gl.uniform1f(U.blurMask,1);gl.enableVertexAttribArray(A.p);gl.enableVertexAttribArray(A.c);gl.enableVertexAttribArray(A.uv);
+const aspect=duo?viewW/viewH:canvas.width/canvas.height,vm=view(cam.eye,cam.at,p.flight?p.roll*(opts.invert?1:1-opts.horizon/100):0);const vp=mult(projection(cam.fov,aspect),vm);if(!duo)lensCaptureView(cam,vm,aspect);gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3fv(U.eye,cam.eye);gl.uniform3f(U.fog,.027+.803*day+.28*warm,.05+.82*day+.11*warm,.115+.755*day+.035*warm);gl.uniform1f(sceneUniform159["day159"],day);gl.uniform3fv(sceneUniform159["sunDir3D"],sun);gl.uniform3fv(sceneUniform159["lunar159"],moon);gl.uniform3f(sceneUniform159["lamp159"],p.x,p.y+.85,p.z);let beam=p.flight?Array.from(basis(p)).slice(8,11):[Math.sin(p.yaw)*Math.cos(p.pitch||0),-Math.sin(p.pitch||0)-.075,Math.cos(p.yaw)*Math.cos(p.pitch||0)];gl.uniform3fv(sceneUniform159["beam159"],lights159?beam:[0,0,0]);let nearbyLamps=[];if(day<.999)for(let ix=Math.floor((p.x-45)/144);ix<=Math.floor((p.x+45)/144);ix++)for(let iz=Math.floor((p.z-45)/144);iz<=Math.floor((p.z+45)/144);iz++)for(let q of tilesById.get(ix*1000+iz)?.props||[])if(q.type===1)nearbyLamps.push(q);
  for(let e of verticalCells.get(key(p.x,p.z,48))||[])if(e.layer<0)for(let d=6;d<e.l;d+=18){let a=at(e,d,-e.w/2+.25);nearbyLamps.push({...a,tunnel:true})}nearbyLamps.sort((a,b)=>dist(a,p)-dist(b,p));let lamps=[];for(let i=0;i<4;i++){let q=nearbyLamps[i];lamps.push(...(q?(q.tunnel?[q.x,q.y+3,q.z]:[q.x+1.19,terrainY(q.x,q.z)+5.9,q.z]):[99999,99999,99999]))}gl.uniform3fv(sceneUniform159["lamps3D[0]"],new Float32Array(lamps));gl.uniform1f(U.fs,visibleRange*(1-opts.haze*.0057));gl.uniform1f(U.fe,visibleRange);gl.bindTexture(gl.TEXTURE_2D,tex);
 oceanRender(p,cam,vp);const dx=cam.at[0]-cam.eye[0],dz=cam.at[2]-cam.eye[2],dl=Math.hypot(dx,dz),cx=dx/dl,cz=dz/dl;
 if(!p.wet||p.y>=-1.5)drawCity(cam,cx,cz);if(duo&&dist(other(),p)<visibleRange)carAt(other());if(practice)draw(shed,model(tunnel.x,0,tunnel.z,tunnel.yaw));
@@ -2666,7 +2705,7 @@ const tar=duo?target():fareState==="pickup"?pickup:destination;if(tar&&dist(p,ta
 for(const r of ramps)if(dist(r,p)<visibleRange)draw(rampGPU,model(r.x,roadBase(r)+.035,r.z,r.yaw));
 for(const c of cracks)if(dist(c,p)<160)draw(crackGPU,model(c.x,0,c.z,c.yaw));
 for(const c of shockwaves){let r=.8+(1-c.life/.55)*10;draw(ringGPU,model(c.x,c.y,c.z,0,r,1,r));}
-if(opts.shadow&&!p.wet)draw(shadowGPU,model(p.x,roofAt(p.x,p.z,p.y)+.028,p.z,p.yaw,1.05+Math.min(.5,p.y*.018),1,2.0));if(!p.free157||p.arm157>3.2){carAt(p);carJets(p);}
+if(opts.shadow&&!p.wet)draw(shadowGPU,model(p.x,roofAt(p.x,p.z,p.y)+.028,p.z,p.yaw,1.05+Math.min(.5,p.y*.018),1,2.0));if(!p.free157||p.arm157>3.2){gl.uniform1f(U.blurMask,0);carAt(p);carJets(p);gl.uniform1f(U.blurMask,1);}
 if(duo&&dist(other(),p)<visibleRange)carJets(other());
 if(phase==="burn"||phase==="over"&&fireTick>0)moonCutscene(p);
 else if(hunting())world150(vp);else if(rider.active&&dist(rider,p)<visibleRange){if(opts.shadow)draw(shadowGPU,model(rider.x,.024,rider.z,0,1.8,1,1.8));let t=performance.now()*.003;draw(moonGPU,model(rider.x,rider.y+2.45+Math.sin(t)*.25,rider.z,rider.yaw,1.15,1.15+Math.sin(t*3)*.04,1.15,Math.sin(t*2)*.08));if(rider.boost)draw(jetGPU,model(rider.x,rider.y+1.65,rider.z,rider.yaw,2,2,2.6));}
@@ -3531,12 +3570,12 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.6.3 NOS Lens R6';
+ const MAX_MS=45*60*1000,VERSION='1.6.3 NOS Lens R7';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
  const buttons=['gas','reverse','brake','turn','side','pitch','x','y','hand','jump','nos','fire','back','asc','desc','strafe','rawR','rawL'];
- const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount','lensAccelerationMps2','cameraFovRad'];
+ const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount','lensAccelerationMps2','cameraFovRad','blurExposureMs','blurCapPx','lensHistoryValid'];
  const bar=document.createElement('div');bar.id='krRecorder163';bar.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
  bar.innerHTML='<button id="krRecToggle163" data-home-nav>Start recording</button><button id="krRecSave163" data-home-nav disabled>Save recording</button><span id="krRecStatus163" role="status" style="font-size:11px;color:#ffdd85;max-width:230px"></span>';
  const toggle=bar.querySelector('#krRecToggle163'),save=bar.querySelector('#krRecSave163'),status=bar.querySelector('#krRecStatus163'),menuToolbar=document.querySelector('#menu .home-utilities');
@@ -3640,7 +3679,7 @@ const krRecord163=(()=>{
  function tick(){
   if(!session?.active)return;
   const p=player,h=hunting()?hunt:null,q=fareState==='deliver'?destination:pickup,eye=p.sight157?.eye||[],at=p.sight157?.at||[];
-  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov];
+  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov,blurAmount*1000,lensCapPx,+lensHistory];
   session.ticks.push(values.map(v=>typeof v==='string'?v:finite(v)));phaseEvent();
   if(phase==='over'&&!session.video)stop('session ended')
  }
