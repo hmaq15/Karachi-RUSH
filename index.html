@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.2 · Haptics R17</title>
+<title>Karachi RUSH · Build 1.6.3 · Drive & Drift</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,11 +221,11 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.2 · HAPTICS R17</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · DRIVE & DRIFT</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
-<div id="wheel162" hidden style="pointer-events:none;position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:#04161ddd;border:2px solid #ffd34d"></div><div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.6.2&amp;quality=low">Restart in Low graphics</a></div></div>
+<div id="wheel162" hidden style="pointer-events:none;position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:#04161ddd;border:2px solid #ffd34d"></div><div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.6.3&amp;quality=low">Restart in Low graphics</a></div></div>
 <dialog id="padPanel" aria-label="Controller settings"><div id="preview157"></div><label>Extra fire button (R3 fires)<select id="profile157"><option value="-1">None</option><option value="10">L3 · ↓ + L3 camera</option><option value="11">R3 · ↓ + L3 camera</option></select></label><label>Camera<select id="cam157"><option value="0">Wide</option><option value="1">High</option><option value="2">Chase</option><option value="3">Close</option></select></label><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
 <label>Face buttons <select id="layout151"><option value="standard">Standard (1.4.7)</option><option value="raw">Raw DS4</option></select></label>
 <label><input type="checkbox" id="instant151"> Dedicated jump · × jumps on press, Share holds NOS</label>
@@ -813,7 +813,7 @@ const fleet=[
 ].map(([name,l,w,h,base,mass,drive,n,top,pull,turn,roll,tone],id)=>({id,name,l,w,h,base,mass,drive,n,top:top/3.6,pull,turn,roll,tone}));
 // Arcade vehicle-specific calibration. SI units; values are gameplay targets, not homologated data.
 const trio162=Object.freeze({
- 0:Object.freeze({front:.49,driveFront:0,brake:14.5,driftBrake:9.2,slideIn:5.8,slideOut:2.7,slip:.86,driftMix:1,driftYaw:1.03,gripRate:18,slipRate:12,boostRoad:30,rollK:1,rest:.18,damage:1,jump:1,airTurn:1,airBoost:32,glideMax:16.4,glideK:.0062,airDrag:.016,dodge:1,waterPower:30,waterDrag:1,waterTurn:1,buoy:1,diveDrag:1,waterCap:46,diveCap:24,wallDrive:13,wallCap:34,wallExit:19,camR:0,camH:0,wheel:.375}),
+ 0:Object.freeze({front:.49,driveFront:0,brake:9.7,driftBrake:8.5,slideIn:5.8,slideOut:3.0,slip:.86,driftMix:1,driftYaw:1.03,gripRate:18,slipRate:12,boostRoad:30,rollK:1,rest:.18,damage:1,jump:1,airTurn:1,airBoost:32,glideMax:16.4,glideK:.0062,airDrag:.016,dodge:1,waterPower:30,waterDrag:1,waterTurn:1,buoy:1,diveDrag:1,waterCap:46,diveCap:24,wallDrive:13,wallCap:34,wallExit:19,camR:0,camH:0,wheel:.375}),
  5:Object.freeze({front:.60,driveFront:.64,brake:10.2,driftBrake:7.5,slideIn:4.1,slideOut:2.1,slip:.57,driftMix:.94,driftYaw:.91,gripRate:13,slipRate:9,boostRoad:26,rollK:.78,rest:.075,damage:.90,jump:.87,airTurn:.76,airBoost:27,glideMax:13.8,glideK:.0048,airDrag:.031,dodge:.76,waterPower:24,waterDrag:1.28,waterTurn:.71,buoy:1.18,diveDrag:1.25,waterCap:35,diveCap:17,wallDrive:11,wallCap:24,wallExit:15,camR:.75,camH:.52,wheel:.371}),
  6:Object.freeze({front:.49,driveFront:.40,brake:13.4,driftBrake:10.4,slideIn:5.2,slideOut:3.1,slip:.72,driftMix:.98,driftYaw:1.0,gripRate:20,slipRate:15,boostRoad:29,rollK:1.13,rest:.11,damage:1.12,jump:.93,airTurn:.84,airBoost:29.5,glideMax:15.9,glideK:.0058,airDrag:.013,dodge:.85,waterPower:28,waterDrag:1.10,waterTurn:.88,buoy:.94,diveDrag:1.08,waterCap:41,diveCap:21,wallDrive:12,wallCap:29,wallExit:17,camR:.48,camH:.08,wheel:.35})
 });
@@ -1508,7 +1508,9 @@ function drive147(p,dt,up,down,hand){
   engine+=Math.sign(engine)*.24*Math.min(1,pedal/.045)*(1-pedal)*(1-speed/6);
  }
  let torque=engine*mass*.34;
- const front=clamp((t?.front??(frontDrive?.61:.52))-(p.acc||0)*.48/(L*12),.33,.72);
+ // Legacy: longitudinal load transfer from filtered acceleration; preserve other cars.
+ const legacy=f.id===0,loadTransfer=legacy?clamp((p.acc||0)*.48/(L*9.81),-.18,.18):(p.acc||0)*.48/(L*12);
+ const front=clamp((t?.front??(frontDrive?.61:.52))-loadTransfer,.33,.72);
  let rearLimit=(down&&!braking?Math.max(1-front,lerp(.51,.28,slide)):1-front)*mass*lerp(53,27,boost?1:slide)*traction;
  if(frontDrive||all)rearLimit=(all?1:front)*mass*15*traction;
  if(t){
@@ -1535,15 +1537,19 @@ function drive147(p,dt,up,down,hand){
  // assist the normal steering response with a speed-sensitive cornering limit.
  const legacyRate=lerp(desired,rate,blend);
  const gripTurn=p.steer*f.turn*(frontDrive?1-.12*up:1)*sign*Math.min(2.9,speed*.40,2.35/(1+speed*.017));
- const turnLimit=47*traction/a;
- const normalDesired=clamp(gripTurn,-turnLimit,turnLimit);
+ // Combined-grip budget: brake/drive demand reduces lateral authority smoothly.
+ const longitudinal=legacy?clamp(Math.abs(drive)/Math.max(1,traction*13),0,1):0;
+ const combined=legacy?Math.sqrt(Math.max(.52,1-.48*longitudinal*longitudinal)):1;
+ const turnLimit=47*traction*combined/a;
+ const normalDesired=clamp(gripTurn*combined,-turnLimit,turnLimit);
  const gripRate=smooth(yaw,normalDesired,(Math.sign(yaw)!==Math.sign(normalDesired)?22:(t?.gripRate??17))*traction,dt);
  const loose=clamp((1-grip)*.8,0,.55);
  const driftMix=slide*(t?.driftMix??1)+(1-slide)*loose;
  p.yawRate=lerp(gripRate,legacyRate,driftMix);
  let dy=p.yawRate*dt;p.yaw=angle(p.yaw+dy);
  let loss=resistance+(braking&&throttle?(f.id===6?1.9:f.id===5?1.25:.95)*(1-braking):0)+slide*(3.2-up*1.55)+Math.abs(v)*.10;
- let next=u+(drive+(boost?(t?.boostRoad??32)*clamp((MAXSPD-u)/2,.25,1):0))*dt;
+ const thrust=boost?(t?.boostRoad??32)*clamp((MAXSPD-u)/2,.25,1):0;
+ let next=u+(drive+thrust)*dt;
  if(braking&&(next*u<=0||Math.abs(u)<.12))next=0;
  next=Math.sign(next)*Math.max(0,Math.abs(next)-loss*dt);
  let lateral=v+sideForce*dt;
@@ -1553,7 +1559,8 @@ function drive147(p,dt,up,down,hand){
  // Controlled tyre compliance while gripping. Existing impact/landing slip
  // decays rather than snapping away. Steer-induced slip stays small; no
  // projection-induced loss of forward speed in ordinary dry-road driving.
- const slipTarget=-next*p.steer*.022;
+ // Small elastic tyre compliance under combined demand; never initiate drift without R1.
+ const slipTarget=-next*p.steer*(legacy?.022+.009*longitudinal:.022);
  const gripV=smooth(v,slipTarget,(t?.slipRate??28)*traction,dt)*blend;
  v=lerp(gripV,legacyV,driftMix);
  w=lerp(next,w,driftMix);
@@ -1562,7 +1569,8 @@ function drive147(p,dt,up,down,hand){
  // Recover forward traction progressively as the rear tyres hook up.
  let carried=Math.hypot(next,lateral),projected=Math.hypot(w,v);
  if(hand&&slide>.05&&w>0&&projected>1){
- let retain=Math.min(carried,Math.hypot(u,p.vx*c-p.vz*s)+dt*(drive-loss));
+ // NOS contributes to momentum while drifting; use the same actual force as the solver.
+ let retain=Math.min(carried,Math.hypot(u,p.vx*c-p.vz*s)+dt*(drive+thrust-loss));
  let keep=lerp(projected,Math.max(projected,retain),.94*slide);
  w*=keep/projected;v*=keep/projected
  }
@@ -2284,7 +2292,7 @@ if(p.surface)air=false;
 if(pressed&&!air){p.jump12=1;launch(p,AIR.jump*(tune162(p)?.jump??1)*(active147(p,8)?1.5:1),true);air=true;pressed=false;notify("JUMP",.55)}
 if(air&&!wet&&!p.flight)takeoff(p,false);
 if(up||down||jump||air||input.nos||keys.Space||Math.abs(p.speed)>1)elapsedMove=true;
-boost=!!((keys.Space||input.nos)&&((p.flightPower>0&&!groundOnly())||(!nosLock&&nos>0))&&(air||(!down&&!input.brake&&!hand)));
+boost=!!((keys.Space||input.nos)&&((p.flightPower>0&&!groundOnly())||(!nosLock&&nos>0))&&(air||(!down&&!input.brake)));
 if(boost){if(!(p.flightPower>0&&!groundOnly())){nos=Math.max(0,nos-(boostBuff>0?9:12.5)*dt);if(nos<.01)nosLock=true;}}else{nos=Math.min(100,nos+20*dt);if(nos>99.999999)nos=100;if(nos>12&&!(keys.Space||input.nos))nosLock=false}
 p.boosting=boost;p.braking=!!(down||input.brake||hand);
 let slipping=false,sf=0;
