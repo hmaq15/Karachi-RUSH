@@ -23,3 +23,5 @@ Canonical release: https://hmaq15.github.io/Karachi-RUSH/
 - Human DS4 subjective grade, HD520 rendering/performance and actual reactions must be checked on customer's hardware; do not declare 9.5+ accepted solely on automated measurements.
 
 Candidate SHA256: `3cadd71ae5f0ce7872002c89803be2d104ad7e854b5c0a08e5fe816118474abe`
+
+Label-only follow-up: menu footer / Low graphics restart version now match 1.6.5; cache revision 2. Physics source unchanged. Final served SHA256: `5d2a3d31bb67153d32115136bf158d621f81084de3fdd49a007a0fe9aca55fdc`.
