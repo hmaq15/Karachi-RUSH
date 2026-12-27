@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.6.3 · NOS Lens R4</title>
+<title>Karachi RUSH · Build 1.6.3 · NOS Lens R5</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,7 +221,7 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · NOS LENS R4</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.6.3 · NOS LENS R5</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
@@ -246,7 +246,7 @@
 <dialog class="sheet" id="settings"><div class="ghead"><h2>Driving setup</h2><button id="doneSettings">Done</button></div><div class="pair" id="params"><input type="hidden" id="auto150"><label>Start time<select id="time159"><option value="17.5">Sunset · 17:30</option><option value="21">Night · 21:00</option><option value="5.75">Dawn · 05:45</option><option value="8">Morning · 08:00</option><option value="12">Noon · 12:00</option></select></label><label>Place labels<input id="labels156" type="checkbox" checked></label><label>Extra fire<select id="alt156"><option value="-1">Off</option><option value="10">L3</option><option value="11">R3</option></select></label>
 <label>Aim horizontal<input id="aimX156" type="range" min="30" max="200" value="100"></label>
 <label>Aim vertical<input id="aimY156" type="range" min="30" max="200" value="100"></label>
-<label>Aim deadzone<input id="aimD156" type="range" min="0" max="30" value="12"></label><label>Response ×100<input id="curve157" type="range" min="100" max="250"></label><label>Outer deadzone %<input id="outer157" type="range" min="0" max="25"></label><label>Vertical aim<select id="flip157"><option value="0">Normal</option><option value="1">Inverted</option></select></label><button type="button" id="reset157">Reset aim</button><p>Right stick holds aim. Hold D-pad ↓ then tap R3 to follow. With extra fire, ↓ + L3 restores the displaced camera or horn action.</p><label>Combat FX<input type="range" id="sfx150" value="65"></label><label>Chase music<input type="range" id="music150" value="32"></label><label>Engine &amp; city<input type="range" id="city150" value="80"></label><label>Resolution %<input type=range min=50 max=110 id="optres"></label><label>View distance %<input type=range min=60 max=125 id="optrange"></label><label>Crash details<input type=range min=0 max=1 id="optcar"></label><label>Environment detail<input type=range min=0 max=1 id="optdetail"></label><label>Shadows<input type=range min=0 max=1 id="optshadow"></label><label>Motion blur<input type=range min=0 max=1 id="optblur"></label><label>Smoke %<input type=range min=0 max=100 id="optdust"></label><label>Anti-alias · reload<input type=range min=0 max=1 id="optaa"></label><label>Camera shake %<input type=range min=0 max=100 id="optshake"></label><label>Haze %<input type=range min=50 max=130 id="opthaze"></label><label>Field of view %<input type=range min=80 max=115 id="optfov"></label><label>Chase distance %<input type=range min=75 max=140 id="optfollow"></label><label>Camera stiffness %<input type=range min=50 max=160 id="optstiff"></label><label>Horizon lock %<input type=range min=0 max=100 id="opthorizon"></label><label>Follow inversion<input type=range min=0 max=1 id="optinvert"></label><label>Practice inputs<input type=range min=0 max=1 id="optinputs"></label></div>
+<label>Aim deadzone<input id="aimD156" type="range" min="0" max="30" value="12"></label><label>Response ×100<input id="curve157" type="range" min="100" max="250"></label><label>Outer deadzone %<input id="outer157" type="range" min="0" max="25"></label><label>Vertical aim<select id="flip157"><option value="0">Normal</option><option value="1">Inverted</option></select></label><button type="button" id="reset157">Reset aim</button><p>Right stick holds aim. Hold D-pad ↓ then tap R3 to follow. With extra fire, ↓ + L3 restores the displaced camera or horn action.</p><label>Combat FX<input type="range" id="sfx150" value="65"></label><label>Chase music<input type="range" id="music150" value="32"></label><label>Engine &amp; city<input type="range" id="city150" value="80"></label><label>Resolution %<input type=range min=50 max=110 id="optres"></label><label>View distance %<input type=range min=60 max=125 id="optrange"></label><label>Crash details<input type=range min=0 max=1 id="optcar"></label><label>Environment detail<input type=range min=0 max=1 id="optdetail"></label><label>Shadows<input type=range min=0 max=1 id="optshadow"></label><label>Motion blur &amp; NOS lens<select id="optblur"><option value="0">Off</option><option value="1">On</option><option value="2">Follow system</option></select></label><label>Smoke %<input type=range min=0 max=100 id="optdust"></label><label>Anti-alias · reload<input type=range min=0 max=1 id="optaa"></label><label>Camera shake %<input type=range min=0 max=100 id="optshake"></label><label>Haze %<input type=range min=50 max=130 id="opthaze"></label><label>Field of view %<input type=range min=80 max=115 id="optfov"></label><label>Chase distance %<input type=range min=75 max=140 id="optfollow"></label><label>Camera stiffness %<input type=range min=50 max=160 id="optstiff"></label><label>Horizon lock %<input type=range min=0 max=100 id="opthorizon"></label><label>Follow inversion<input type=range min=0 max=1 id="optinvert"></label><label>Practice inputs<input type=range min=0 max=1 id="optinputs"></label></div>
 <p>Aerials · Jump, pitch the nose upward, then hold boost. Release to glide. Raise the nose gently for lift, bank to turn and use L1 to shed speed. Collect ✦ then use ○ or Q for 30 seconds of flight. Hold boost for thrust, release to cut it. Lift, strafe and hover controls only operate during powered flight. Share / F changes rotation damping.</p>
 <p>Practice · W or R1 against a wall to ride it. Steer sideways on the wall and accelerate to keep climbing. Jump to launch. Try the covered section at the practice start. Tap jump with a direction just before landing to wave dash. Reverse pitch during a flip to cancel.</p>
 <details class="guide"><summary>Power-ups &amp; controls</summary><p>○ / Q uses the selected slot. □ / Tab cycles. Full inventory? Stored items stay on the street. A raised chevron marks a rooftop.</p><p>✚ Joint +20 HP · ◆ Bag +50 NOS · ▥ Bottle +30 repair</p><p>✦ Flight 30s · ♠ Shrooms 2× points 20s · ▤ Tyre grip 15s · ⬟ Shield 12s · ϟ Overdrive 10s · ⇈ Super jump 15s · ∩ Magnet 20s</p><p>While boosted in powered flight, use R2/L2 for altitude, L1 for hover and D-pad sides for strafe. L3 talks when stopped by a pedestrian.</p></details><label><input id="doubleTest" type="checkbox"> Benchmark split screen</label><button class="gold" id="runTest">Run 20-second benchmark</button><p id="report"></p>
@@ -1610,8 +1610,10 @@ function bank147(p,dt,slipping){
 const traffic=[];
 
 
-const opts={car:1,res:100,range:100,detail:1,shadow:1,dust:100,blur:1,aa:0,shake:65,haze:100,fov:100,follow:100,stiff:100,horizon:100,invert:0,inputs:1};
+const opts={car:1,res:100,range:100,detail:1,shadow:1,dust:100,blur:2,aa:0,shake:65,haze:100,fov:100,follow:100,stiff:100,horizon:100,invert:0,inputs:1};
 try{for(let k in opts){let n=JSON.parse(localStorage.krOpts||'{}')[k];if(Number.isFinite(n))opts[k]=n}}catch{}
+// Explicit per-game opt-in, without changing the OS accessibility setting.
+if(new URLSearchParams(location.search).get('lens')==='on')opts.blur=1;
 let duo=false,seat=0,slots=[],match=null,practice=false,lab=null,viewW=0,viewH=0,benchTime=0,viewX=0,viewY=0,aid=false;
 const other=()=>slots[1-seat]?.player;
 const groundOnly=()=>duo&&match.type==="race"&&!match.air;
@@ -2397,45 +2399,72 @@ void main(){
  gl_FragColor=vec4(c,1.);
 }`));gl.linkProgram(blurProg);if(!gl.getProgramParameter(blurProg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(blurProg));
 blurTex=gl.createTexture(),blurA=gl.getAttribLocation(blurProg,"a"),blurAmt=gl.getUniformLocation(blurProg,"amount"),blurLens=gl.getUniformLocation(blurProg,"lensWarp"),blurBudget=gl.getUniformLocation(blurProg,"budget"),blurScene=gl.getUniformLocation(blurProg,"scene");gl.bindTexture(gl.TEXTURE_2D,blurTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- }let blurWidth=0,blurHeight=0,blurDisabled=false,blurAmount=0,lensAmount=0,blurBudgetMode=false,blurStatus="Idle";
-// Use the existing single framebuffer copy and four-tap post pass. Maintain
-// accessibility controls and avoid the extra cost when performance is constrained.
-function motionBlur(dt){
- if(!opts.blur||reduce162.matches||lite||blurDisabled||phase!=="run"||duo){
-  blurStatus=!opts.blur?"Off (setting)":reduce162.matches?"Off (reduced motion)":lite?"Unavailable (2D)":blurDisabled?"Unavailable (WebGL copy)":duo?"Off (split screen)":"Idle";
-  blurAmount=lensAmount=0;return
+ }let blurWidth=0,blurHeight=0,blurAmount=0,lensAmount=0,blurBudgetMode=false,blurStatus="Idle",lensPath="none",lensError="",lensFBO=null,lensDepth=null,lensActive=false,lensDrawCount=0,lensTried=false;
+function lensTargets(dt){
+ lensActive=false;lensPath="none";
+ if(!opts.blur||opts.blur===2&&reduce162.matches||lite||phase!=="run"||duo){
+  blurStatus=!opts.blur?"Off (setting)":opts.blur===2&&reduce162.matches?"Off (reduced motion)":lite?"Unavailable (2D)":duo?"Off (split screen)":"Idle";
+  blurAmount=lensAmount=0;return false
  }
- // Avoid silently removing the effect on slower GPUs. Adaptive resolution
- // already controls fill cost; lower sample count instead, with hysteresis.
  if(fps<32||quality==="low"||quality==="auto"&&autoScale<.62)blurBudgetMode=true;
  else if(fps>40&&!(quality==="auto"&&autoScale<.68))blurBudgetMode=false;
- const speed=Math.hypot(player.vx||0,player.vz||0);
- const naturalCap=Math.max(19,spec(player).top);
- const f=clamp((speed/naturalCap-.50)/.50,0,1);
- const n=clamp((speed-10)/(MAXSPD-10),0,1);
- // Near a car's natural cap, a restrained exposure blur is visible.
- // NOS progressively adds exposure and mild barrel distortion; no synthetic lines.
- const targetBlur=f*.065+(boost?.020+.075*n:0);
- const targetLens=boost?(.055+.095*n):0;
+ const speed=Math.hypot(player.vx||0,player.vz||0),naturalCap=Math.max(19,spec(player).top);
+ const f=clamp((speed/naturalCap-.50)/.50,0,1),n=clamp((speed-10)/(MAXSPD-10),0,1);
  const stepDt=Math.min(.065,Math.max(0,dt));
- blurAmount=smooth(blurAmount,targetBlur,7,stepDt);
- lensAmount=smooth(lensAmount,targetLens,5.5,stepDt);
- if(blurAmount<.002&&lensAmount<.001){blurStatus="Ready";return}
+ blurAmount=smooth(blurAmount,f*.065+(boost?.020+.075*n:0),7,stepDt);
+ lensAmount=smooth(lensAmount,boost?(.055+.095*n):0,5.5,stepDt);
+ if(blurAmount<.002&&lensAmount<.001){blurStatus="Ready";return false}
+ return true;
+}
+// Render directly into a color + depth framebuffer instead of copying the
+// browser's default drawing buffer. This avoids driver-specific copy behavior.
+function beginLens(dt){
+ if(!lensTargets(dt))return;
  const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;if(!w||!h)return;
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);
- if(blurWidth!==w||blurHeight!==h){
-  // A prior unrelated GL error must not permanently disable the lens.
-  for(let i=0;i<8&&gl.getError()!==gl.NO_ERROR;i++){}
-  gl.copyTexImage2D(gl.TEXTURE_2D,0,gl.RGB,0,0,w,h,0);
-  if(gl.getError()!==gl.NO_ERROR){blurStatus="Unavailable (WebGL copy)";blurDisabled=true;gl.bindTexture(gl.TEXTURE_2D,tex);return}
+ if(!lensTried||blurWidth!==w||blurHeight!==h){
+  lensTried=true;
+  if(lensFBO)gl.deleteFramebuffer(lensFBO);
+  if(lensDepth)gl.deleteRenderbuffer(lensDepth);
+  lensFBO=gl.createFramebuffer();lensDepth=gl.createRenderbuffer();
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,lensFBO);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,blurTex,0);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,lensDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,lensDepth);
+  const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  gl.bindRenderbuffer(gl.RENDERBUFFER,null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tex);
   blurWidth=w;blurHeight=h;
- }else gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,w,h);
+  if(!ok){gl.deleteFramebuffer(lensFBO);gl.deleteRenderbuffer(lensDepth);lensFBO=lensDepth=null;lensError="FBO incomplete";}
+  else lensError="";
+ }
+ if(lensFBO&&!opts.aa){gl.bindFramebuffer(gl.FRAMEBUFFER,lensFBO);lensPath="direct";}
+ else lensPath="copy";
+ lensActive=true;
+}
+function finishLens(dt){
+ if(!lensActive)return;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blurTex);
+ if(lensPath==="copy"){
+  // AA and incomplete FBO fallback uses the normal framebuffer, never a blank screen.
+  for(let i=0;i<8&&gl.getError()!==gl.NO_ERROR;i++){}
+  gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
+  const err=gl.getError();
+  if(err!==gl.NO_ERROR){lensError="copy "+err;blurStatus="Unavailable ("+lensError+")";gl.bindTexture(gl.TEXTURE_2D,tex);return}
+ }
  gl.disable(gl.DEPTH_TEST);
- // Isolate the fullscreen quad from the last mesh's enabled attributes.
  gl.disableVertexAttribArray(A.p);gl.disableVertexAttribArray(A.c);gl.disableVertexAttribArray(A.uv);gl.disableVertexAttribArray(skyPos);
- gl.useProgram(blurProg);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(blurA);gl.vertexAttribPointer(blurA,2,gl.FLOAT,false,0,0);gl.uniform1i(blurScene,0);gl.uniform1f(blurAmt,blurAmount);gl.uniform1f(blurLens,lensAmount);gl.uniform1f(blurBudget,blurBudgetMode?0:1);gl.drawArrays(gl.TRIANGLES,0,6);
+ gl.useProgram(blurProg);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(blurA);gl.vertexAttribPointer(blurA,2,gl.FLOAT,false,0,0);gl.uniform1i(blurScene,0);gl.uniform1f(blurAmt,blurAmount);gl.uniform1f(blurLens,lensAmount);gl.uniform1f(blurBudget,blurBudgetMode?0:1);
+ gl.drawArrays(gl.TRIANGLES,0,6);
  gl.disableVertexAttribArray(blurA);gl.enable(gl.DEPTH_TEST);gl.bindTexture(gl.TEXTURE_2D,tex);
- blurStatus=(blurBudgetMode?"Eco":"Active")+" · "+Math.round(blurAmount*100)+"% blur / "+Math.round(lensAmount*100)+"% lens";
+ // Check the first draw of each path and periodic errors; preserve the scene on failure.
+ if(lensDrawCount%60===0){
+  const err=gl.getError();
+  if(err!==gl.NO_ERROR){lensError="draw "+err;blurStatus="Unavailable ("+lensError+")";render(0);lensDrawCount++;return}
+ }
+ lensDrawCount++;
+ blurStatus=(blurBudgetMode?"Eco":"Active")+" "+lensPath+" · "+Math.round(blurAmount*100)+"% blur / "+Math.round(lensAmount*100)+"% lens";
 }
 let visibleRange=310,sizePending=false;
 function resize(){let s=quality==="low"?.66:quality==="medium"?.87:quality==="high"?1:autoScale;s*=opts.res/100*(duo?.85:1);const cap=quality==="high"?1600:quality==="medium"?1280:quality==="low"?(lite?640:900):lite?800:1100;const w=Math.max(320,Math.min(cap,Math.round(innerWidth*s))),h=Math.max(200,Math.round(w*innerHeight/innerWidth));if(canvas.width!==w||canvas.height!==h){if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;if(gl)gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight)}visibleRange=quality==="high"?540:quality==="medium"?410:quality==="low"?245:clamp(275+(autoScale-.6)*225,245,370);visibleRange*=opts.range/100*(duo?.76:1);}
@@ -2620,6 +2649,7 @@ function updateHUD(){rack147("rack",player);let p=player,t=duo?target():fareStat
 $("district").textContent=district();$("speed").textContent=kmh161(p);$("altitude").textContent=Math.round(p.y)+" m";$("otherCount").textContent=bagCount+" / "+bottleCount;$("driveState").textContent=p.flight?boost?"AIRBORNE · NOS":"AIRBORNE":boost?"NOS · BOOST ACTIVE":(keys.KeyW||input.hand)?"HANDBRAKE · DRIFT":drift>3.5?"SLIDING":label162(p)+" · "+(pad&&!duo?"R2 "+Math.round((input.rawR||0)*100)+"%  L2 "+Math.round((input.rawL||0)*100)+"%":spec(p).name);
 $("nosFill").style.width=nos.toFixed(1)+"%";$("nosText").textContent=Math.round(nos)+"%"+(boost?" · BOOST":"");$("hpFill").style.width=hp+"%";$("hpText").textContent=hp+"%";$("hpBar").classList.toggle("low",hp<35);$("money").textContent="Rs "+money.toLocaleString();$("trips").textContent=trips;$("jointCount").textContent=jointCount;$("driftScore").textContent=Math.floor(driftScore);$("interact").style.display=phase==="run"&&nearNPC&&Math.hypot(p.vx,p.vz)<4?"block":"none";if(nearNPC)$("interact").textContent="E · Talk to "+npcNames[nearNPC.id];
 $("mtitle").textContent=fareState==="pickup"?"NEXT FARE":"PASSENGER ON BOARD";$("missionName").textContent=t.name;$("missionInfo").textContent=d<7?"Brake to a stop in the green marker.":(fareState==="pickup"?"Drive to the pickup point. ":"Deliver your passenger. ")+Math.round(navDistance||d)+" m";$("targetText").textContent=(fareState==="pickup"?"PICKUP":"DROP-OFF")+" · "+Math.round(navDistance||d)+" M";fareHUD148(d);let guide=navRoute.find(n=>dist(n,p)>20)||t;a=angle(Math.atan2(guide.x-p.x,guide.z-p.z)-p.yaw);$("direction").style.transform="rotate("+a+"rad)";
+if(showStats)$("perf").style.setProperty("display","inline-block","important");
 $("perf").textContent=Math.round(fps)+" FPS · "+canvas.height+"p"+(showStats?" · "+(lite?"2D":"3D")+" · JS "+workTime.toFixed(1)+" ms · Lens "+blurStatus:"");
 $("flash").style.opacity=crashFlash;$("boostfx").style.opacity=0;
 if(hunting()){panel150();return}if(mode==="chase"){const d=dist(p,rider);$("threat").textContent=!elapsedMove?"READY":countdown>0?Math.ceil(countdown)+" s":rider.active?Math.round(d)+" m":"WAIT";$("threatTitle").textContent=countdown>0?"HEAD START":"MOON STALKER";$("threatInfo").textContent=!elapsedMove?"Accelerate to start the countdown":countdown>0?"Get moving before the hunt begins":d<20?"DANGER · MOON CLOSE":d<60?"Closing in":"Stay on the move";$("threatFill").style.width=(countdown>0?(1-countdown/5)*100:clamp((1-d/180)*100,0,100))+"%"}}
@@ -3316,7 +3346,7 @@ const workStart=performance.now();
 if((phase==="pause"||phase==="menu"&&lite||phase==="over")&&phase===lastPhase&&now-lastDrawAt<250){last=now;requestAnimationFrame(frame);return}
 lastDrawAt=now;lastPhase=phase;if((mapPinned||keys.KeyB)&&phase==="run"){if(!showing){showing=true;if(duo)loadSeat(match.mapSeat||0);overview();if(duo)loadSeat(0);$("mapShade").style.display=$("closeMap").style.display="block";$("overview").style.display="block"}last=now;requestAnimationFrame(frame);return}
 if(showing)closeOverview()
-let raw=Math.max(.001,(now-last)/1000);last=now;let dt=Math.min(.20,raw);fixed+=dt;while(fixed>=1/60){step(1/60);krRecord163.tick();fixed-=1/60;}if(sizePending){sizePending=false;resize()}const time=performance.now();if(duo)split(dt);else{render(dt);motionBlur(dt)}krRecord163.capture(now);let duration=performance.now()-time;
+let raw=Math.max(.001,(now-last)/1000);last=now;let dt=Math.min(.20,raw);fixed+=dt;while(fixed>=1/60){step(1/60);krRecord163.tick();fixed-=1/60;}if(sizePending){sizePending=false;resize()}const time=performance.now();if(duo)split(dt);else{beginLens(dt);render(dt);finishLens(dt)}krRecord163.capture(now);let duration=performance.now()-time;
 fpsCount++;fpsAccum+=raw;if(fpsAccum>=.7){fps=fpsCount/fpsAccum;if(quality==="auto"&&phase==="run"&&drivingTime>2){if(fps<30&&autoScale>.48){autoScale=Math.max(.48,autoScale-.065);sizePending=true}else if(fps>51&&autoScale<.90){autoScale=Math.min(.90,autoScale+.025);sizePending=true}}fpsCount=0;fpsAccum=0;}
 if(phase==="run")drivingTime+=dt;
 if(phase==="run"||phase==="burn"){if(now-lastHUD>95){if(duo)dualHUD();else{updateHUD();tips()}if(lab)$(duo?"goal0":"airTip").textContent="BENCHMARK · "+Math.ceil(20-lab.time)+" s";soundTick();lastHUD=now}if(!duo&&now-lastMap>(Math.abs(player.speed)>40?49:Math.abs(player.speed)<1?130:75)){drawMap(Math.min(.1,(now-lastMap)/1000));lastMap=now}}
@@ -3466,12 +3496,12 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.6.3 NOS Lens R4';
+ const MAX_MS=45*60*1000,VERSION='1.6.3 NOS Lens R5';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
  const buttons=['gas','reverse','brake','turn','side','pitch','x','y','hand','jump','nos','fire','back','asc','desc','strafe','rawR','rawL'];
- const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout'];
+ const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount'];
  const bar=document.createElement('div');bar.id='krRecorder163';bar.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
  bar.innerHTML='<button id="krRecToggle163" data-home-nav>Start recording</button><button id="krRecSave163" data-home-nav disabled>Save recording</button><span id="krRecStatus163" role="status" style="font-size:11px;color:#ffdd85;max-width:230px"></span>';
  const toggle=bar.querySelector('#krRecToggle163'),save=bar.querySelector('#krRecSave163'),status=bar.querySelector('#krRecStatus163'),menuToolbar=document.querySelector('#menu .home-utilities');
@@ -3489,7 +3519,7 @@ const krRecord163=(()=>{
   const t=Math.floor(ms()/1000);status.textContent=running?'● '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+(session.video?' · Video + log':' · LOG ONLY: '+(session.videoError||'video unavailable')):mediaEnding?'Finalizing video…':notice||(ready?'Ready to save ZIP':'Local game video + DS4 log');
  }
  function fresh(){
-  session={schema:'karachi-rush-playtest-v1',version:VERSION,startedAt:performance.now(),startedISO:new Date().toISOString(),active:true,video:false,initial:{gameMode:mode,carId:player.carId,carName:spec(player).name,renderer:lite?'2D fallback':'WebGL',quality,viewport:[innerWidth,innerHeight],canvas:[canvas.width,canvas.height],controllerBinding:Array.from(cfg.bind),triggerSettings:{dead:cfg.dead,steer:cfg.steer,tap:cfg.tap,instant:cfg.instant},aimAssist:$('assist158').value},inputFrameColumns:['ms','gameSeconds','phase','mode','controllers','mapped'],controllerButtonColumns:['value','pressed','touched'],hapticColumns:['ms','gameSeconds','gamepadIndex','durationMs','strongMagnitude','weakMagnitude'],mappedColumns:buttons,tickColumns:physics,inputFrames:[],ticks:[],haptics:[],transitions:[]};
+  session={schema:'karachi-rush-playtest-v1',version:VERSION,startedAt:performance.now(),startedISO:new Date().toISOString(),active:true,video:false,initial:{gameMode:mode,carId:player.carId,carName:spec(player).name,renderer:lite?'2D fallback':'WebGL',quality,viewport:[innerWidth,innerHeight],canvas:[canvas.width,canvas.height],controllerBinding:Array.from(cfg.bind),triggerSettings:{dead:cfg.dead,steer:cfg.steer,tap:cfg.tap,instant:cfg.instant},aimAssist:$('assist158').value,lensSetting:opts.blur,reducedMotion:reduce162.matches},inputFrameColumns:['ms','gameSeconds','phase','mode','controllers','mapped'],controllerButtonColumns:['value','pressed','touched'],hapticColumns:['ms','gameSeconds','gamepadIndex','durationMs','strongMagnitude','weakMagnitude'],mappedColumns:buttons,tickColumns:physics,inputFrames:[],ticks:[],haptics:[],transitions:[]};
   videoBlob=null;chunks=[];notice='';lastUi=0;lastCapture=-Infinity;lastPhaseSeen='';
  }
  function box(x,y,w,h){ctx.fillStyle='rgba(8,18,28,.84)';ctx.fillRect(x,y,w,h)}
@@ -3575,7 +3605,7 @@ const krRecord163=(()=>{
  function tick(){
   if(!session?.active)return;
   const p=player,h=hunting()?hunt:null,q=fareState==='deliver'?destination:pickup,eye=p.sight157?.eye||[],at=p.sight157?.at||[];
-  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout];
+  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount];
   session.ticks.push(values.map(v=>typeof v==='string'?v:finite(v)));phaseEvent();
   if(phase==='over'&&!session.video)stop('session ended')
  }
