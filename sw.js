@@ -1,4 +1,4 @@
-const scope=self.registration.scope,build='karachi-rush-1.7.4-skill-combat:'+scope+':1';
+const scope=self.registration.scope,build='karachi-rush-1.7.4-multiplayer:'+scope+':1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);
  await cache.addAll(['./index.html','./rush.webmanifest','./classic-1.4.7.html'].map(path=>new Request(path,{cache:'reload'})));
