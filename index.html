@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.7.5 R2 · Multiplayer Combat & Tracking</title>
+<title>Karachi RUSH · Build 1.7.5 R2.1 · Multiplayer Combat & Tracking</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -152,7 +152,7 @@
 <style>.aim156{display:none;position:fixed;pointer-events:none;z-index:4;transform:translate(-50%,-50%);font:700 19px Arial;text-shadow:0 1px 3px #00242d}.aim156 span{position:absolute;top:27px;left:50%;transform:translateX(-50%);font:bold 11px system-ui;white-space:nowrap;letter-spacing:1px;background:#071c24c9;color:#b6fff0;border-radius:5px;padding:5px 9px}.aim156 span:empty{display:none}body:has(.menu:not(.hide)) .aim156{visibility:hidden}</style><div class="aim156" id="aim1560">＋<span id="tag1560"></span></div><div class="aim156" id="aim1561">＋<span id="tag1561"></span></div><div id="menu" class="menu home159">
   <div class="home-art" aria-hidden="true"></div>
   <header class="home-top">
-    <div class="home-location"><span class="home-mark" aria-hidden="true"></span>KARACHI, PAKISTAN · BUILD 1.7.5 R2</div>
+    <div class="home-location"><span class="home-mark" aria-hidden="true"></span>KARACHI, PAKISTAN · BUILD 1.7.5 R2.1</div>
     <nav aria-label="Menu utilities" class="home-utilities">
       <button type="button" id="connectPad" data-home-nav>Controller <span id="padStatus" aria-live="polite">Press any button</span></button>
       <button type="button" id="setup" data-home-nav>Settings</button>
@@ -1072,11 +1072,11 @@ const rangeAnchor174=along(85,-25);
 const rangeBoards174=[{...along(60,-35),id:0,name:'STATIC',height:2.5,r:1.75},{...along(105,-35),id:1,name:'PRECISION',height:2.5,r:1.25},{...along(150,-35),id:2,name:'MOVING',height:3.0,r:1.75,move:true},{...along(180,-35),id:3,name:'ELEVATED',height:9.5,r:1.75}].map(q=>({...q,yaw:q.yaw+Math.PI/2}));
 let rangeEnabled174=false,rangeStats174={shots:0,hits:0,bulls:0,points:0,last:'',by:{},lastId:-1,lastAt:0,radialSum:0,byTarget:{},events:[],switches:0,switchSeconds:0,lastHitAt:null,lastHitId:null};
 function resetRange174(){rangeEnabled174=false;rangeStats174={shots:0,hits:0,bulls:0,points:0,last:'',by:{},lastId:-1,lastAt:0,radialSum:0,byTarget:{},events:[],switches:0,switchSeconds:0,lastHitAt:null,lastHitId:null}}
-function availableRange174(){return (hunting()&&!net158)||onlineGroup174()?.kind==='pvp'}
-function activeRange174(p){const n=onlineGroup174();return rangeEnabled174&&availableRange174()&&!n?.eliminated&&!n?.winner&&dist(p,rangeAnchor174)<185}
+function availableRange174(){const n=onlineGroup174();return n?n.kind==='pvp':hunting()&&!net158?.mp174}
+function nearbyRange180(p){const n=onlineGroup174();return availableRange174()&&!n?.eliminated&&!n?.winner&&dist(p,rangeAnchor174)<245}function activeRange174(p){return rangeEnabled174&&nearbyRange180(p)&&dist(p,rangeAnchor174)<185}
 function boardPose174(q){const n=q.move?Math.sin(runTime*.85)*3.5:0;return {x:q.x+Math.cos(q.yaw)*n,z:q.z-Math.sin(q.yaw)*n,y:q.y+q.height,yaw:q.yaw}}
 function boardContact174(p,o,d,max){
- if(!activeRange174(p))return null;let hit=null,best=max;
+ if(!nearbyRange180(p))return null;let hit=null,best=max;
  for(const q of rangeBoards174){const b=boardPose174(q),nx=Math.sin(b.yaw),nz=Math.cos(b.yaw),den=nx*d[0]+nz*d[2];if(Math.abs(den)<.001)continue;
   const t=((b.x-o.x)*nx+(b.z-o.z)*nz)/den;if(t<=0||t>=best)continue;
   const x=o.x+d[0]*t-b.x,z=o.z+d[2]*t-b.z,y=o.y+d[1]*t-b.y,rad=Math.hypot(x*Math.cos(b.yaw)-z*Math.sin(b.yaw),y)/q.r;
@@ -1097,8 +1097,10 @@ for(let ring=0;ring<5;ring++){
 }
 rangeStand174.box(0,.5,0,.12,1,.12,'#839999');
 const rangeDiscGPU174=rangeDisc174.upload(),rangeStandGPU174=rangeStand174.upload();
-function drawRange174(p){if(!rangeEnabled174||!availableRange174()||dist(p,rangeAnchor174)>250)return;
- for(const q of rangeBoards174){const b=boardPose174(q);draw(rangeStandGPU174,model(b.x,q.y,b.z,b.yaw,1,q.height,1));const fx=objectTint179(q);if(fx)applyTint179(fx);draw(rangeDiscGPU174,model(b.x,b.y,b.z,b.yaw,q.r,q.r,1));if(fx)resetTint179()}
+const rangeSign180=new Mesh();rangeSign180.box(-1.8,2.2,0,.18,4.4,.18,'#4ec8d8');rangeSign180.box(1.8,2.2,0,.18,4.4,.18,'#4ec8d8');rangeSign180.box(0,4.25,0,4.4,1.16,.17,'#173c46');rangeSign180.box(0,4.86,.02,4.5,.12,.23,'#70f9ff');rangeSign180.box(0,3.64,.02,4.5,.12,.23,'#70f9ff');const rangeSignGPU180=rangeSign180.upload();
+function drawRange174(p){if(!availableRange174()||dist(p,rangeAnchor174)>280)return;
+ const r=rangeAnchor174;glow173(.7);draw(rangeSignGPU180,model(r.x,r.y,r.z,r.yaw+Math.PI/2));draw(rangeDiscGPU174,model(r.x,r.y+4.25,r.z,r.yaw+Math.PI/2,.46,.46,1));glow173(0);
+ for(const q of rangeBoards174){const b=boardPose174(q);draw(rangeStandGPU174,model(b.x,q.y,b.z,b.yaw,1,q.height,1));const fx=objectTint179(q);if(fx)applyTint179(fx);glow173(.42);draw(rangeDiscGPU174,model(b.x,b.y,b.z,b.yaw,q.r,q.r,1));glow173(0);if(fx)resetTint179()}
 }
 function rangeTrack174(p){
  const t=rangeStats174.track;if(!t?.active)return;
@@ -1113,9 +1115,9 @@ function rangeTrack174(p){
 function rangeHud174(p){
  const box=$('range174Box'),button=$('range174Toggle'),label=$('range174Stats');if(!box)return;
  const available=availableRange174();if(box.style.display!==(available?'block':'none'))box.style.display=available?'block':'none';if(!available)return;
- button.disabled=!!(onlineGroup174()?.eliminated||onlineGroup174()?.winner);label172(button,rangeEnabled174?'◎ End practice range':'◎ Phase 8 practice range');
+ button.disabled=!!(onlineGroup174()?.eliminated||onlineGroup174()?.winner);label172(button,rangeEnabled174?'◎ End practice range':'◎ Locate shooting range / practise');
  const a=rangeStats174,near=activeRange174(p);
- label172(label,!rangeEnabled174?(a.shots?a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes':'Marked on map · select RANGE to practise'):!near?'Travel to waypoint · '+Math.round(dist(p,rangeAnchor174))+' m':a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes · '+a.points+' practice pts'+(a.last?' · '+a.last:''));
+ label172(label,!rangeEnabled174?(a.shots?a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes':'Permanent targets · select RANGE for scored manual practice'):!near?'Travel to waypoint · '+Math.round(dist(p,rangeAnchor174))+' m':a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes · '+a.points+' practice pts'+(a.last?' · '+a.last:''));
  label172($('range174Track'),a.track?.active?'Tracking · '+Math.max(0,Math.ceil(a.track.end-runTime))+'s':'Track moving board · 15s');$('range174Track').disabled=!near||!!a.track?.active;
  for(const id of ['range174Track','range174Reset','range174Export','range174Detail'])$(id).style.display=rangeEnabled174||a.shots?'':'none';
  label172($('range174Detail'),a.shots?Math.round(100*a.hits/a.shots)+'% hit · '+(a.hits?(a.radialSum/a.hits*100).toFixed(0)+'% mean radius':'—')+' · '+Object.entries(a.by).map(([k,v])=>k+' '+v.hits+'/'+v.shots).join(' · ')+(a.track?.samples?' · track '+Math.round(100*a.track.on/a.track.samples)+'%':''):'Static · precision · moving · elevated'+(a.track?.samples?' · track '+Math.round(100*a.track.on/a.track.samples)+'%':''));
@@ -1575,6 +1577,7 @@ function overlay150(vp,zoom){
  g.fillStyle='#fff';g.fillText((m.shot>0?'! ':m.stun>runTime?'EMP ':'')+breeds[m.k]+' '+Math.ceil(m.hp),x,y-5);
  }
  remoteLabels175(g,project,W,H);
+ if(availableRange174()&&dist(p,rangeAnchor174)<240){const q=project(rangeAnchor174,5.45);if(q&&q[0]>5&&q[0]<W-5&&q[1]>5&&q[1]<H-5){g.save();g.font='bold 16px system-ui';g.lineWidth=4;g.strokeStyle='#071923';g.fillStyle='#85f8ff';g.strokeText('PHASE 8 SHOOTING RANGE',q[0],q[1]);g.fillText('PHASE 8 SHOOTING RANGE',q[0],q[1]);g.restore()}}
  let a=null;
  if(a)circ(a,h.flash>runTime?10:4,h.flash>runTime?'#ffd255':'#fff',2);
  
@@ -3171,9 +3174,9 @@ function shoot156(dt){
  if(!down||t<(h?h.fireAt:p.next156||0)||h&&countdown>0)return;
  let d=aim156(p),o={x:p.x,y:p.y+muzzle162(p),z:p.z},[target,L]=contact156(o,d,[165,135,57,147,245,125,105][g]);
  if(p.obscured157){target=null;L=0}
- const practice174=activeRange174(p),board174=practice174?boardContact174(p,o,d,L):null;
+ const practice174=activeRange174(p),board174=boardContact174(p,o,d,L);
  if(board174){target=null;L=board174.t}
- const practiceShot174=practice174&&(!!board174||!target);
+ const practiceShot174=!!board174||practice174&&!target;
  if(practiceShot174)recordRange174(p,board174);
  p.block157=!board174&&!target&&L<range157()-.01?t+.24:0;
  if(h&&target&&h.moons.includes(target)){h.direct157=(h.direct157||0)+1;impact=Math.max(impact,.18)}
@@ -3206,7 +3209,7 @@ function hud156(p){
  node.style.top=(Y+H*(.61-Math.cos(a)*.19))*100+'%';
  msg=(p.el157<0?'DOWN ':'UP ')+Math.round(Math.abs(p.el157)*57.2958)+'°'+(p.wet?'  /  '+Math.round(-p.y)+' m':'')
  }
- if(activeRange174(p)&&runTime-rangeStats174.lastAt<.75&&rangeStats174.shots)msg=rangeStats174.last;
+ if(nearbyRange180(p)&&runTime-rangeStats174.lastAt<.75&&rangeStats174.shots)msg=rangeStats174.last;
  else if(p.block157>runTime)msg='BLOCKED';
  else if(p.damageLabelUntil175>runTime)msg=p.damageLabel175;
  else if(p.hitUntil>runTime)msg='HIT';
@@ -3611,7 +3614,7 @@ function overhead(){
  }
  g.drawImage(terrain,cacheX-cacheRadius,cacheZ-cacheRadius,2*cacheRadius,2*cacheRadius);
  if(armoryAvailable176()&&dist(p,armory176)<range)for(const q of armoryPads176){dot(q.x,q.z,1.4,armoryColors176[q.id])}
- if(rangeEnabled174&&availableRange174())for(const q of rangeBoards174){const b=boardPose174(q);for(let i=5;i>0;i--)dot(b.x,b.z,q.r*i/5,["#f3c84b","#a83945","#eadfbd","#262e35","#eadfbd"][i-1])}
+ if(availableRange174()&&dist(p,rangeAnchor174)<range+150)for(const q of rangeBoards174){const b=boardPose174(q);for(let i=5;i>0;i--)dot(b.x,b.z,q.r*i/5,["#f3c84b","#a83945","#eadfbd","#262e35","#eadfbd"][i-1])}
  const {day,warm,moon}=sky159(),night=1-day;
  g.save();
  if(warm>0){g.fillStyle='rgba(244,115,42,'+(.21*warm)+')';g.fillRect(p.x-range,p.z-range,2*range,2*range)}
@@ -5068,7 +5071,7 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.7.5 R2 Multiplayer Combat & Tracking';
+ const MAX_MS=45*60*1000,VERSION='1.7.5 R2.1 Multiplayer Combat & Tracking';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
