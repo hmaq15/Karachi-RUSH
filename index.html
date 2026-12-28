@@ -2911,67 +2911,62 @@ function visibleTarget175(p,t,k){
  return contact156(o,d.map(v=>v/r),r+targetRadius175(t,k))[0]===t
 }
 function balancedAim179(){return +($('assist158')?.value||0)===.33}
-function balancedLock179(p,dt,stick,down){
- if(!pad||phase!=='run'||(hunting()&&countdown>0)||p.radial||p.tri||activeRange174(p)||onlineGroup174()?.eliminated||onlineGroup174()?.winner||!p.free157||input.back||keys.KeyV){
+// Contact-based acquisition is independent of the fire button. Run the cheap
+// sphere overlap every aim tick; do the exact world query only on a candidate.
+function contactAim180(){return +($('assist158')?.value||0)>=.33}
+function contactOverride180(p,stick){
+ const threshold=balancedAim179()?.27:.30;
+ if(stick<=threshold)return false;
+ const init=p.contactStick180;
+ if(init&&p.contactAt180!==undefined&&runTime-p.contactAt180<.075&&init.mag>threshold){
+  const dot=init.x*(input.x||0)+init.y*(input.y||0);
+  if(dot>init.mag*stick*.82&&stick<=init.mag+.18)return false;
+ }
+ return true
+}
+function overlapAim180(p,o,d,limit){
+ let best=limit,candidate=null;
+ for(const [t,k] of targets175()){
+  if(!aimMedium176(p,t,k))continue;
+  const x=t.x-o.x,z=t.z-o.z;if(x*x+z*z>(limit+3)**2)continue;
+  const y=targetY175(t,k)-o.y,r=(k==='player'||k==='rival')?1.52:targetRadius175(t,k),l=x*d[0]+y*d[1]+z*d[2],sq=x*x+y*y+z*z;
+  if(sq<=r*r){candidate=t;best=0;break}
+  if(l<=0||l>limit+r)continue;
+  const k2=r*r-sq+l*l;if(k2<0)continue;
+  const entry=Math.max(0,l-Math.sqrt(k2));if(entry<best){candidate=t;best=entry}
+ }
+ return candidate
+}
+function combatLock173(p,dt){
+ const strength=+($('assist158')?.value||0),stick=Math.hypot(input.x||0,input.y||0);
+ p.fireEdge174=!!input.fire; // bookkeeping only, never acquisition permission
+ if(!pad||strength<.33||phase!=='run'||(hunting()&&countdown>0)||p.radial||p.tri||activeRange174(p)||onlineGroup174()?.eliminated||onlineGroup174()?.winner||!p.free157||input.back||keys.KeyV){
   if(p.lock173)releaseLock173(p);p.balanceTouch179=null;return
  }
  if(p.lock173){
   const k=p.lockKind175;
-  if(stick>.27||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,k)||!aimMedium176(p,p.lock173,k)||space150(p,p.lock173)>range157()){
+  if(contactOverride180(p,stick)||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,k)||!aimMedium176(p,p.lock173,k)||space150(p,p.lock173)>range157()){
    releaseLock173(p);return
   }
-  if(runTime>=(p.lockSightAt175||0)){p.lockSightAt175=runTime+.09;if(!visibleTarget175(p,p.lock173,k))releaseLock173(p)}
+  if(runTime>=(p.lockSightAt175||0)){p.lockSightAt175=runTime+.075;if(!visibleTarget175(p,p.lock173,k))releaseLock173(p)}
   if(p.lock173&&hunting()){hunt.target=k==='moon'?p.lock173:null;hunt.lock=true}return
  }
- // The player must steer the reticle into a target. No autonomous acquisition while cruising.
- // Sample on small, deliberate stick motion or a recent aim gesture, even before firing.
- if(stick>.68||(!down&&stick<.001&&runTime-(p.look159||0)>.22)||runTime<(p.balanceScan179||0)||!p.sight157)return;
- p.balanceScan179=runTime+.045;
- const cam=p.sight157;
- // Orthographic fallback uses the corresponding actual grid reticle direction.
- const o=lite?{x:p.x,y:p.y+muzzle162(p),z:p.z}:{x:cam.eye[0],y:cam.eye[1],z:cam.eye[2]},d=lite?vector157(p.az157,p.el157):cam.at.map((x,i)=>x-cam.eye[i]);
- const [t]=contact156(o,d,range157()+(lite?0:p.arm157));
- const k=targetKind175(t);if(!targetAlive175(t,k)||!aimMedium176(p,t,k)||space150(p,t)>range157()){p.balanceTouch179=null;return}
- // Wait until leaving and touching again after a release; no repeated sticky reacquisition.
+ if(!p.sight157)return;
+ const cam=p.sight157,o=lite?{x:p.x,y:p.y+muzzle162(p),z:p.z}:{x:cam.eye[0],y:cam.eye[1],z:cam.eye[2]};
+ let d=lite?vector157(p.az157,p.el157):cam.at.map((x,i)=>x-cam.eye[i]),len=Math.hypot(...d);if(len<.001)return;d=d.map(v=>v/len);
+ const limit=range157()+(lite?0:p.arm157||0),maybe=overlapAim180(p,o,d,limit);
+ if(!maybe){p.balanceTouch179=null;return}
+ // We know the rendered ray touches a target sphere; validate the actual
+ // target/world ordering and muzzle LOS before acquiring.
+ const [t,L]=contact156(o,d,limit),k=targetKind175(t);
+ if(!targetAlive175(t,k)||!aimMedium176(p,t,k)||space150(p,t)>range157()||boardContact174(p,o,d,L)){p.balanceTouch179=null;return}
  const key=k==='player'?t.id:t;if(p.balanceTouch179===key)return;
- if(stick>.27||!visibleTarget175(p,t,k))return;
- p.balanceTouch179=key;p.lock173=t;p.lockKind175=k;p.snapUntil174=runTime+.40;p.lockSightAt175=runTime+.09;p.lockWindow175=0;
+ if(!visibleTarget175(p,t,k))return;
+ p.balanceTouch179=key;p.lock173=t;p.lockKind175=k;p.contactAt180=runTime;p.contactStick180={x:input.x||0,y:input.y||0,mag:stick};
+ p.snapUntil174=runTime+(strength>=.6?.85:strength>=.4?.60:.40);p.lockSightAt175=runTime+.075;p.lockWindow175=0;
  if(hunting()){hunt.target=k==='moon'?t:null;hunt.lock=true}
 }
-function combatLock173(p,dt){
- const strength=+($('assist158')?.value||0),stick=Math.hypot(input.x||0,input.y||0);
- const down=!!input.fire,edge=down&&!p.fireEdge174;p.fireEdge174=down;if(strength===.33){balancedLock179(p,dt,stick,down);return}p.balanceTouch179=null;
- // Practice stays a manual, genuinely measurable range, not a score exploit.
- if(!pad||strength<.33||phase!=='run'||(hunting()&&countdown>0)||p.radial||p.tri||activeRange174(p)||onlineGroup174()?.eliminated||onlineGroup174()?.winner){if(p.lock173)releaseLock173(p);return}
- const cone=strength>=.6?.215:strength>=.4?.155:.095,hold=strength>=.6?.85:strength>=.4?.60:.34;
- if(edge)p.lockWindow175=runTime+(strength>=.6?.38:strength>=.4?.30:.19);
- if(!down)p.lockWindow175=0;
- const [u,v]=cursor156(p),aspect=(duo?viewW:canvas.width)/Math.max(1,duo?viewH:canvas.height);
- if(p.lock173){
-  const old=p.lock173,k=p.lockKind175,uv=lockUV173(p,old,k),r=space150(p,old);
-  if(!down||stick>.30||input.back||keys.KeyV||runTime>=(p.snapUntil174||0)||!uv||r>range157()||Math.hypot((uv[0]-u)*aspect,uv[1]-v)>cone*1.7){releaseLock173(p);return}
-  if(runTime>=(p.lockSightAt175||0)){p.lockSightAt175=runTime+.065;if(!visibleTarget175(p,old,k)){releaseLock173(p);return}}
-  if(hunting()){hunt.target=k==='moon'?old:null;hunt.lock=true}return
- }
- // A press authorizes one short acquisition opportunity, even if the player finishes
- // lining up a few frames after pressing fire. No indefinite search or reacquisition.
- if(!down||stick>.30||input.back||keys.KeyV||runTime>=(p.lockWindow175||0)||runTime<(p.lockUntil173||0))return;
- if(runTime<(p.lockSearchAt175||0)&&!edge)return;p.lockSearchAt175=runTime+.045;
- const choices=[];
- for(const [m,k] of targets175()){
-  const r=space150(p,m);if(r>range157()||r<1||!aimMedium176(p,m,k))continue;
-  const uv=lockUV173(p,m,k);if(!uv||uv[0]<.015||uv[0]>.985||uv[1]<.015||uv[1]>.985)continue;
-  const e=Math.hypot((uv[0]-u)*aspect,uv[1]-v);if(e>cone)continue;
-  // A rival wins a close tie, but a deliberately centered city target still wins.
-  choices.push({m,k,score:e+(k==='player'||k==='rival'?0:.018)+r*.000035})
- }
- choices.sort((a,b)=>a.score-b.score);
- // Expensive exact visibility only for the four best screen-space candidates.
- for(const {m,k} of choices.slice(0,4))if(visibleTarget175(p,m,k)){
-  p.lock173=m;p.lockKind175=k;p.snapUntil174=runTime+hold;p.lockSightAt175=runTime+.065;p.lockWindow175=0;
-  if(hunting()){hunt.target=k==='moon'?m:null;hunt.lock=true}break
- }
-}
+
 function aimStep157(p,dt){
  p.assistGain174=1;
  const stick=!!(input.x||input.y),back=!!(input.back||keys.KeyV),manual=stick||input.fire&&(p.free157||!(p.aimUntil>runTime));
@@ -2987,7 +2982,7 @@ function aimStep157(p,dt){
  // avoids a one-frame tug of war and preserves the current rendered orientation.
  const manualMagnitude175=Math.hypot(input.x||0,input.y||0);
  const balanced179=balancedAim179();
- if(p.lock173&&((!balanced179&&!input.fire)||manualMagnitude175>(balanced179?.27:.30)||back||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,p.lockKind175)||activeRange174(p)||!aimMedium176(p,p.lock173,p.lockKind175)))releaseLock173(p);
+ if(p.lock173&&(!contactAim180()||contactOverride180(p,manualMagnitude175)||back||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,p.lockKind175)||activeRange174(p)||!aimMedium176(p,p.lock173,p.lockKind175)))releaseLock173(p);
  const goal175=pad&&!back&&p.lock173?lockCameraGoal175(p,p.lockKind175):null;
  if(manual&&!back){
   p.look159=runTime;
