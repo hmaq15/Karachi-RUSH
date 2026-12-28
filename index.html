@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.7.4 Multiplayer · Online PvE & PvP</title>
+<title>Karachi RUSH · Build 1.7.4 Multiplayer · DS4 R1</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -223,7 +223,7 @@
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
 <div id="wheel162" hidden style="pointer-events:none;position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:#04161ddd;border:2px solid #ffd34d"></div><div class="error" id="error"><div><h2>Unable to start 3D graphics</h2><p id="errorText"></p><p>Try opening this file directly in Chrome or Edge with hardware acceleration enabled.</p><a style="color:#ffd34d" href="?v=1.7.0&amp;quality=low">Restart in Low graphics</a></div></div>
-<dialog id="padPanel" aria-label="Controller settings"><div id="preview157"></div><label>Extra fire button (R3 fires)<select id="profile157"><option value="-1">None</option><option value="10">L3 · ↓ + L3 camera</option><option value="11">R3 · ↓ + L3 camera</option></select></label><label>Camera<select id="cam157"><option value="0">Wide</option><option value="1">High</option><option value="2">Chase</option><option value="3">Close</option></select></label><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
+<dialog id="padPanel" aria-label="Controller settings"><div id="preview157"></div><label>Extra fire button (R3 fires)<select id="profile157"><option value="-1">None</option><option value="10">L3 · ↓ + L3 camera</option><option value="11">R3 · ↓ + L3 camera</option></select></label><label>Camera<select id="cam157"><option value="0">Wide</option><option value="1">High</option><option value="2">Chase</option><option value="3">Close</option></select></label><header><strong>DualShock 4</strong><button id="padDone">Done</button></header><p id="padInfo"></p><label>Controller device <select id="device175"><option value="auto">Automatic (prefer DualShock 4)</option></select></label><p id="hidStatus175" aria-live="polite">If the controller is not detected, try Direct DS4 on Chrome or Edge.</p><button id="hidConnect175" type="button">Connect DS4 directly</button> <button id="hidDisconnect175" type="button">Disconnect direct DS4</button><label>Cross tap window · classic 110 ms <input id="tap150" type="range" min="110" max="320" step="10"><b id="tapDisplay"></b></label>
 <label>Face buttons <select id="layout151"><option value="standard">Standard (1.4.7)</option><option value="raw">Raw DS4</option></select></label>
 <label><input type="checkbox" id="instant151"> Dedicated jump · × jumps on press, Share holds NOS</label>
 <small id="read151"></small>
@@ -3446,7 +3446,7 @@ function classic153(c){
  return true
 }
 if(classic153(cfg)){try{localStorage.setItem("rush.ds4",JSON.stringify(cfg))}catch{}}
-function raw151(p,c){return c.face==='raw'}
+function raw151(p,c){return !p?.hid175&&c.face==='raw'}
 function face151(p,c,i){return i<3&&raw151(p,c)?[1,2,0][i]:i}
 function syncPanel(){bindAim157();
  $("layout151").value=cfg.face||'standard';$("layout151").onchange=()=>{cfg.face=$("layout151").value;clearCross();savePad()};
@@ -3579,9 +3579,9 @@ function vibrate(now){
 }
 function padPoll(now){
  let pads=readPads(),blocked=padBlocked170;
- let next=duo||editing?(duo?assignedPad(pads,seat):assignedPad(pads,1)||pads[1]||null):pads.find(p=>p.index===pad?.index&&p.id===pad.id)||pads.find(p=>/054c|dualshock|wireless controller/i.test(p.id))||pads.find(p=>p.mapping==="standard")||pads[0]||null;
+ let next=duo||editing?(duo?assignedPad(pads,seat):assignedPad(pads,1)||pads[1]||null):choosePad175(pads,pad);listPad175(pads);
  let changed=pad?.index!==next?.index||pad?.id!==next?.id;
- if(changed&&pad&&phase==="run"){try{pad.vibrationActuator?.reset?.()?.catch(()=>{})}catch{}modal(false);$("modalText").textContent="Controller disconnected. Reconnect or resume with the keyboard."}
+ if(changed&&pad&&phase==="run"&&!pads.some(p=>padKey175(p)===padKey175(pad))){try{pad.vibrationActuator?.reset?.()?.catch(()=>{})}catch{}modal(false);$("modalText").textContent="Controller disconnected. Reconnect or resume with the keyboard."}
  pad=next;
  const value=i=>{const b=pad?.buttons[face151(pad,cfg,i)];return Number.isFinite(b?.value)?clamp(b.value,0,1):+!!b?.pressed};
  const axis=i=>Number.isFinite(pad?.axes[i])?clamp(pad.axes[i],-1,1):0;
@@ -3592,10 +3592,10 @@ function padPoll(now){
  player.resumeMask170=(player.resumeMask170||0)&bits;
  let pressed=changed?0:bits&~prev&~player.resumeMask170;prev=bits;
  const tap=i=>!!(pressed&(1<<cfg.bind[i])),held=i=>!!((bits&~player.resumeMask170)&(1<<cfg.bind[i]));
- let status=blocked?"Gamepad unavailable":pad?"Connected":"Press any button";
+ let status=pad?"Connected":blocked?"Gamepad unavailable":"Press any button";
  if(remember!==status||changed){
  remember=status;$("padStatus").textContent=status;
- $("padInfo").textContent=pad?"Connected · "+pad.id+(pad.mapping==="standard"?"":" · Check button mapping")+(pad.vibrationActuator?.playEffect?"":" · No rumble detected"):blocked?"Gamepad access unavailable. Try a secure browser window.":"Pair via Bluetooth or USB, then press any controller button.";
+ $("padInfo").textContent=pad?"Connected · "+pad.id+(pad.mapping==="standard"?"":" · Check button mapping")+(pad.vibrationActuator?.playEffect?"":" · No rumble detected"):blocked?"Gamepad access unavailable ("+padProblem175+"). Try Direct DS4 or another browser.":"No controller reported by browser. Pair via USB or Bluetooth, click this window, then press a button.";
  }
  if(panel.open&&now>=paintAt){
  let u=axis(2),v=axis(3),r=Math.hypot(u,v),dz=opt157("deadAim",12,0,30)/100;
@@ -3673,7 +3673,75 @@ try{let v=JSON.parse(localStorage.getItem("rush.second"));if(v?.bind?.length===1
 if(classic153(profile)){try{localStorage.setItem("rush.second",JSON.stringify(profile))}catch{}}
 function assignedPad(list,i){let a=assigned[i];return a&&list.find(p=>p.index===a.index&&p.id===a.id)||null}
 let padFrame170=null,padBlocked170=false;
-function readPads(){if(padFrame170!==null)return padFrame170;try{padBlocked170=false;return Array.from(window.navigator.getGamepads()).filter(p=>p&&p.connected!==false)}catch{padBlocked170=true;return []}}
+function readPads(){if(padFrame170!==null)return padFrame170;let pads=[];try{padBlocked170=false;padProblem175='';pads=Array.from(window.navigator.getGamepads()||[]).filter(p=>p&&p.connected!==false)}catch(e){padBlocked170=true;padProblem175=e?.name||'API unavailable'}if(!duo&&!$('garage').open&&hidPad175?.connected&&!document.hidden&&performance.now()-hidLast175<1000){if(device175===padKey175(hidPad175)||!pads.some(sony175)){pads=pads.filter(p=>!sony175(p));pads.push(hidPad175)}}return pads}
+// Local controller selection and optional user-authorized DS4 input fallback.
+let device175='auto',hidDevice175=null,hidPad175=null,hidLast175=0,padListKey175='',padProblem175='';
+const sony175=p=>!!p&&/054c|dualshock|dual shock|wireless controller/i.test(p.id);
+const padKey175=p=>p?'pad:'+p.index+':'+p.id:'';
+function choosePad175(pads,old){
+ const selected=pads.find(p=>padKey175(p)===device175);
+ if(selected)return selected;
+ const prior=pads.find(p=>padKey175(p)===padKey175(old)),sony=pads.find(sony175);
+ // An idle generic/virtual device must not capture a newly available DS4.
+ if(prior&&(!sony||sony175(prior)))return prior;
+ return sony||prior||pads.find(p=>p.mapping==='standard')||pads[0]||null
+}
+function listPad175(pads){
+ const el=$('device175');if(!panel.open||!el)return;
+ const key=pads.map(p=>padKey175(p)).join('|')+';'+device175;
+ if(key===padListKey175)return;padListKey175=key;
+ el.replaceChildren(new Option('Automatic (prefer DualShock 4)','auto'));
+ for(const p of pads)el.add(new Option(p.id+(p.hid175?' · direct USB/Bluetooth':' · '+(p.mapping||'raw')),padKey175(p)));
+ if([...el.options].some(o=>o.value===device175))el.value=device175;else el.value='auto'
+}
+function clearHid175(){
+ if(hidPad175){hidPad175.buttons.forEach(b=>{b.value=0;b.pressed=b.touched=false});hidPad175.axes.fill(0);hidPad175.connected=false}
+ hidLast175=0;padFrame170=null
+}
+function parseHid175(reportId,data){
+ const k=reportId===0x11?2:reportId===0x01?0:-1;
+ if(k<0||data.byteLength<k+9)return null;
+ const at=i=>data.getUint8(k+i),axis=i=>clamp((at(i)-127.5)/127.5,-1,1),a=at(4),b=at(5),c=at(6),d=a&15;
+ const bit=(n,m)=>+(!!(n&m)),vals=[bit(a,32),bit(a,64),bit(a,16),bit(a,128),bit(b,1),bit(b,2),at(7)/255,at(8)/255,bit(b,16),bit(b,32),bit(b,64),bit(b,128),+(d===7||d<=1),+(d>=3&&d<=5),+(d>=5&&d<=7),+(d>=1&&d<=3),bit(c,1),bit(c,2)];
+ return {axes:[axis(0),axis(1),axis(2),axis(3)],buttons:vals.map(value=>({value,pressed:value>.5,touched:value>.015}))}
+}
+function hidReport175(e){
+ if(!hidPad175||e.device!==hidDevice175)return;
+ const report=parseHid175(e.reportId,e.data);if(!report)return;
+ // No input from hidden tabs; a fresh visible report is required.
+ if(document.hidden){clearHid175();return}
+ Object.assign(hidPad175,report,{timestamp:performance.now(),connected:true});hidLast175=performance.now()
+}
+async function closeHid175(){
+ const d=hidDevice175;hidDevice175=null;clearHid175();hidPad175=null;
+ if(d){d.removeEventListener('inputreport',hidReport175);try{if(d.opened)await d.close()}catch{}}
+ if(device175.startsWith('pad:1000:'))device175='auto';padListKey175=''
+}
+async function connectHid175(){
+ if(!navigator.hid?.requestDevice)return;
+ const status=$('hidStatus175');$('hidConnect175').disabled=true;status.textContent='Choose your Sony controller in the browser permission picker.';
+ try{
+  const devices=await navigator.hid.requestDevice({filters:[0x05c4,0x09cc,0x0ba0,0x05c5].map(productId=>({vendorId:0x054c,productId}))});
+  if(!devices.length){status.textContent='No controller selected. Try USB or reconnect Bluetooth.';return}
+  await closeHid175();const d=devices[0];hidDevice175=d;await d.open();
+  hidPad175={id:(d.productName||'Sony DualShock 4')+' [Direct DS4]',index:1000,mapping:'standard',connected:false,hid175:true,axes:[0,0,0,0],buttons:Array.from({length:18},()=>({value:0,pressed:false,touched:false}))};
+  device175=padKey175(hidPad175);d.addEventListener('inputreport',hidReport175);
+  status.textContent='Direct input enabled for solo/online. Press a button; vibration is unavailable in direct mode.';
+  // Read a DS4 feature report to enable the extended Bluetooth data stream if supported.
+  d.receiveFeatureReport?.(0x02)?.catch(()=>{});
+ }catch(err){await closeHid175();status.textContent='Could not open controller: '+(err?.message||'Unknown error')}
+ finally{$('hidConnect175').disabled=false;padListKey175=''}
+}
+$('device175').onchange=e=>{device175=e.target.value;padListKey175='';clearCross()};
+$('hidConnect175').hidden=!navigator.hid?.requestDevice;
+$('hidConnect175').onclick=connectHid175;
+$('hidDisconnect175').onclick=async()=>{await closeHid175();$('hidStatus175').textContent='Direct input disconnected.'};
+$('hidDisconnect175').hidden=!navigator.hid?.requestDevice;
+if(navigator.hid?.addEventListener)navigator.hid.addEventListener('disconnect',e=>{if(e.device===hidDevice175){closeHid175();$('hidStatus175').textContent='Direct controller disconnected.'}});
+window.addEventListener('gamepadconnected',()=>{padFrame170=null;padListKey175=''});
+window.addEventListener('gamepaddisconnected',()=>{padFrame170=null;padListKey175=''});
+document.addEventListener('visibilitychange',()=>{padFrame170=null;if(document.hidden)clearHid175()});
+
 function lobby(){
  let pads=readPads();
  for(let p of pads){
@@ -4435,7 +4503,7 @@ function homeKeyboard(e){
 }
 function homePad(now){
  if(phase!=='menu'||menu160.root){homePadReady=false;homePadActive=false;return}
- const g=readPads()[0];
+ const g=choosePad175(readPads(),pad);
  if(!g){homePadReady=false;homePadId=null;homePadActive=false;return}
  const id=g.index+':'+g.id;
  const state=Array.from({length:18},(_,i)=>{const b=g.buttons[face151(g,cfg,i)];return !!(b?.pressed||b?.value>.5)});
@@ -4490,7 +4558,7 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.7.4 Multiplayer PvE & PvP';
+ const MAX_MS=45*60*1000,VERSION='1.7.4 Multiplayer DS4 R1';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
