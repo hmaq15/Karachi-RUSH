@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.7.3 · Combat & Lighting</title>
+<title>Karachi RUSH · Build 1.7.4 · Skill-Based Combat</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -137,12 +137,16 @@
 #end .focus160,dialog .focus160{outline:3px solid #52ffd2;outline-offset:3px;box-shadow:0 0 14px #52ffd241}
 #touch159:empty{display:none!important}
 #mapTurn{font-variant-numeric:tabular-nums}
-</style></head>
+</style><style>
+.aim156[data-cue174="1"]::before,.aim156[data-cue174="2"]::before{content:"";position:absolute;inset:-5px;border:1px solid currentColor;border-radius:50%;opacity:.8;pointer-events:none}
+.aim156[data-cue174="2"]::before{inset:-9px;border-width:2px;opacity:.9}
+</style>
+</head>
 <body><canvas id="game" tabindex="0"></canvas>
 <div id="hud"><canvas id="huntfx" width="1280" height="720"></canvas><div id="rack" class="rack"></div><div class="top"><div class="heading">KARACHI <span class="yellow">RUSH</span></div><div id="district" class="overline" style="margin-top:5px"></div></div>
 <div class="panel mission"><div class="overline" id="mtitle">NEXT FARE</div><strong id="missionName" class="yellow">Passenger waiting</strong><div class="missionline" id="missionInfo"></div><div id="ride148" style="display:none;align-items:center;justify-content:space-between;background:#071719;border-radius:7px;margin-top:7px;padding:7px;font-variant-numeric:tabular-nums"><b id="time148" style="font-size:15px"></b><span id="pay148" style="font-size:12px"></span></div><div class="fare"><span>EARNINGS <b id="money" class="yellow">Rs 0</b></span><span>TRIPS <b id="trips">0</b></span></div></div>
 <div class="target"><span id="direction" class="targetArrow">↑</span><span id="targetText">PICKUP · 0 M</span></div>
-<div class="right"><span id="perf" class="perf"></span><button class="pausebtn" id="pause">Ⅱ Pause</button><div class="panel" id="chasePanel"><div class="status"><span id="threatTitle" class="overline danger">MOON STALKER</span><strong id="threat" class="small"></strong></div><div class="bar"><div id="threatFill"></div></div><div id="threatInfo" class="small muted" style="margin-top:7px"></div><div id="weapon150"></div><div id="goal150"></div><div id="keys150"></div></div></div>
+<div class="right"><span id="perf" class="perf"></span><button class="pausebtn" id="pause">Ⅱ Pause</button><div class="panel" id="chasePanel"><div class="status"><span id="threatTitle" class="overline danger">MOON STALKER</span><strong id="threat" class="small"></strong></div><div class="bar"><div id="threatFill"></div></div><div id="threatInfo" class="small muted" style="margin-top:7px"></div><div id="weapon150"></div><div id="goal150"></div><div id="keys150"></div><div id="range174Box" style="display:none;margin-top:8px"><button class="pausebtn" id="range174Toggle">◎ Phase 8 practice range</button><div id="range174Stats" class="small muted" style="margin-top:4px"></div><div id="range174Detail" class="small muted"></div><button id="range174Track" class="pausebtn">Track moving board · 15s</button> <button id="range174Reset" class="pausebtn">Reset stats</button> <button id="range174Export" class="pausebtn">Save range stats</button></div></div></div>
 <div class="mapwrap panel"><button id="fullMap" class="pausebtn" aria-controls="overview">⛶ Full map</button><div class="overline">B · MAP <span id="mapTurn">HEADING UP</span></div><canvas width="368" height="368" id="map"></canvas><div class="maplegend"><span><i class="dot" style="background:#ffd34d"></i>You</span><span><i class="dot" style="background:#69ebc4"></i>Fare</span><span><i class="dot" style="background:#ff6840"></i>Moon</span><span><i class="dot" style="background:#aaf56c"></i>Pickup</span><span><i class="dot" style="background:#ffb760"></i>Ramp</span></div></div>
 <div class="panel dash"><div class="overline" id="driveState">AUTOMATIC • DRIVE</div><div class="speed"><b id="speed">0</b><span class="unit">km/h</span></div><div class="boostrow"><span>NOS</span><small id="nosText">100%</small></div><div class="bar"><div id="nosFill"></div></div><div class="boostrow"><span style="color:#ffcc70">CONDITION</span><small id="hpText">100%</small></div><div class="bar" id="hpBar"><div id="hpFill"></div></div><div class="boostrow"><span style="color:#b6ef7a">JOINTS</span><small id="jointCount">0</small></div><div class="boostrow"><span style="color:#f7f2d0">BAGS / BOTTLES</span><small id="otherCount">0 / 0</small></div><div class="boostrow"><span style="color:#aadcec">AIRTIME</span><small id="altitude">0 m</small></div><div class="boostrow"><span style="color:#e2e7d2">DRIFT SCORE</span><small id="driftScore">0</small></div></div>
 <div class="hint"><span class="key">↑ ↓ ← →</span> Drive &nbsp;·&nbsp; <span class="key">W</span> Drift &nbsp;·&nbsp; <span class="key">A</span> Jump &nbsp;·&nbsp; <span class="key">SPACE</span> NOS &nbsp;·&nbsp; <span class="key">C</span> Camera &nbsp;·&nbsp; <span class="key">R</span> Recover &nbsp;·&nbsp; <span class="key">E</span> Talk &nbsp;·&nbsp; <span class="key">V</span> Look back &nbsp;·&nbsp; <span class="key">M</span> Sound</div><div id="notice" class="notice"></div><div id="interact" style="position:absolute;left:50%;bottom:65px;transform:translateX(-50%);border-radius:7px;background:#142b33e8;padding:9px 14px;font-weight:800;display:none"></div><div class="flash" id="flash"></div><div class="boostfx" id="boostfx"></div><canvas id="speedfx" width="640" height="360"></canvas></div>
@@ -194,7 +198,7 @@
           <button type="button" id="homeQuality" class="home-text-btn" data-home-nav>Graphics <b>Automatic</b></button>
           <select id="quality" hidden aria-label="Graphics quality"><option value="auto" selected>Automatic</option><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Cinematic</option></select>
           <button type="button" id="homeAssist" class="home-text-btn" data-home-nav>Aim assist <b>Light</b></button>
-          <select id="assist158" hidden aria-label="Aim assist"><option value=".25">Light</option><option value="0">Manual</option><option value=".4">Medium</option><option value=".6">Strong</option></select>
+          <select id="assist158" hidden aria-label="Aim assist"><option value=".25">Light</option><option value="0">Manual</option><option value=".4">Medium</option><option value=".6">Strong (snap)</option></select>
         </div>
       </section>
       <label id="homeEndless" class="home-check" hidden><input type="checkbox" id="end158" data-home-nav> Endless waves</label>
@@ -1071,6 +1075,56 @@ function along(d,offset=0){
  let a=trip[i-1],b=trip[i],l=dist(a,b);return at({a,fx:(b.x-a.x)/l,fz:(b.z-a.z)/l},d-course[i-1],offset)
 }
 const spawn={...along(0),yaw:-1.376},hunter={x:22,z:30,yaw:-1.94};
+const rangeAnchor174=along(85,-25);
+const rangeBoards174=[{...along(60,-35),id:0,name:'STATIC',height:2.5,r:1.75},{...along(105,-35),id:1,name:'PRECISION',height:2.5,r:1.25},{...along(150,-35),id:2,name:'MOVING',height:3.0,r:1.75,move:true},{...along(180,-35),id:3,name:'ELEVATED',height:9.5,r:1.75}].map(q=>({...q,yaw:q.yaw+Math.PI/2}));
+let rangeEnabled174=false,rangeStats174={shots:0,hits:0,bulls:0,points:0,last:'',by:{},lastId:-1,lastAt:0,radialSum:0,byTarget:{},events:[],switches:0,switchSeconds:0,lastHitAt:null,lastHitId:null};
+function resetRange174(){rangeEnabled174=false;rangeStats174={shots:0,hits:0,bulls:0,points:0,last:'',by:{},lastId:-1,lastAt:0,radialSum:0,byTarget:{},events:[],switches:0,switchSeconds:0,lastHitAt:null,lastHitId:null}}
+function activeRange174(p){return rangeEnabled174&&hunting()&&!net158&&dist(p,rangeAnchor174)<185}
+function boardPose174(q){const n=q.move?Math.sin(runTime*.85)*3.5:0;return {x:q.x+Math.cos(q.yaw)*n,z:q.z-Math.sin(q.yaw)*n,y:q.y+q.height,yaw:q.yaw}}
+function boardContact174(p,o,d,max){
+ if(!activeRange174(p))return null;let hit=null,best=max;
+ for(const q of rangeBoards174){const b=boardPose174(q),nx=Math.sin(b.yaw),nz=Math.cos(b.yaw),den=nx*d[0]+nz*d[2];if(Math.abs(den)<.001)continue;
+  const t=((b.x-o.x)*nx+(b.z-o.z)*nz)/den;if(t<=0||t>=best)continue;
+  const x=o.x+d[0]*t-b.x,z=o.z+d[2]*t-b.z,y=o.y+d[1]*t-b.y,rad=Math.hypot(x*Math.cos(b.yaw)-z*Math.sin(b.yaw),y)/q.r;
+  if(rad<=1){best=t;hit={q,t,rad,ring:Math.max(1,Math.ceil((1-rad)*5))*2}}
+ }return hit
+}
+function recordRange174(p,hit){
+ const a=rangeStats174,k=p.flight?(p.flight.glideMix168>.1?'glide':'air'):'ground',group=a.by[k]||(a.by[k]={shots:0,hits:0,bulls:0});a.shots++;group.shots++;
+ if(hit){a.hits++;group.hits++;a.points+=hit.ring;a.radialSum+=hit.rad;const target=a.byTarget[hit.q.name]||(a.byTarget[hit.q.name]={hits:0,bulls:0,radialSum:0});target.hits++;target.radialSum+=hit.rad;if(hit.rad<=.2)target.bulls++;if(a.lastHitAt!==null&&a.lastHitId!==hit.q.id){a.switches++;a.switchSeconds+=runTime-a.lastHitAt}a.lastHitAt=runTime;a.lastHitId=hit.q.id;if(hit.rad<=.2){a.bulls++;group.bulls++}a.last=hit.q.name+' · '+(hit.rad<=.2?'BULLSEYE':hit.ring+' / 10');a.lastId=hit.q.id}
+ else {a.last='MISS';a.lastId=-1}a.lastAt=runTime;a.events.push({t:runTime,board:hit?.q.name??null,radial:hit?.rad??null,ring:hit?.ring??0,motion:k,assist:+$('assist158').value,speed:Math.hypot(p.vx,p.vz)*3.6});if(a.events.length>600)a.events.shift();
+}
+const rangeDisc174=new Mesh(),rangeStand174=new Mesh();
+for(let ring=0;ring<5;ring++){
+ const inner=ring/5,outer=(ring+1)/5,col=['#f3c84b','#a83945','#eadfbd','#262e35','#eadfbd'][ring];
+ for(let j=0;j<32;j++){const a=j*TAU/32,b=(j+1)*TAU/32;
+  for(const z of [-.025,.025])rangeDisc174.quad([Math.cos(a)*inner,Math.sin(a)*inner,z],[Math.cos(a)*outer,Math.sin(a)*outer,z],[Math.cos(b)*outer,Math.sin(b)*outer,z],[Math.cos(b)*inner,Math.sin(b)*inner,z],col)
+ }
+}
+rangeStand174.box(0,.5,0,.12,1,.12,'#839999');
+const rangeDiscGPU174=rangeDisc174.upload(),rangeStandGPU174=rangeStand174.upload();
+function drawRange174(p){if(!rangeEnabled174||!hunting()||dist(p,rangeAnchor174)>250)return;
+ for(const q of rangeBoards174){const b=boardPose174(q);draw(rangeStandGPU174,model(b.x,q.y,b.z,b.yaw,1,q.height,1));glow173(rangeStats174.lastId===q.id&&runTime-rangeStats174.lastAt<.15?.28:0);draw(rangeDiscGPU174,model(b.x,b.y,b.z,b.yaw,q.r,q.r,1));glow173(0)}
+}
+function rangeTrack174(p){
+ const t=rangeStats174.track;if(!t?.active)return;
+ if(!activeRange174(p)||runTime>=t.end){t.active=false;return}
+ if(runTime<t.next)return;t.next+=.10;t.samples++;
+ const s=p.sight157;if(!s||!pad)return;
+ const delta=s.at.map((v,i)=>v-s.eye[i]),len=Math.hypot(...delta);if(len<.001)return;
+ const d=delta.map(v=>v/len),o={x:s.eye[0],y:s.eye[1],z:s.eye[2]};
+ const [,limit]=contact156(o,d,range157()+p.arm157),q=boardContact174(p,o,d,limit);
+ if(q?.q.id===2)t.on++;
+}
+function rangeHud174(p){
+ const box=$('range174Box'),button=$('range174Toggle'),label=$('range174Stats');if(!box)return;
+ const available=hunting()&&!net158;if(box.style.display!==(available?'block':'none'))box.style.display=available?'block':'none';if(!available)return;
+ label172(button,rangeEnabled174?'◎ End practice range':'◎ Phase 8 practice range');
+ const a=rangeStats174,near=activeRange174(p);
+ label172(label,!rangeEnabled174?(a.shots?a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes':'Optional, no mission-score rewards'):!near?'Travel to waypoint · '+Math.round(dist(p,rangeAnchor174))+' m':a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes · '+a.points+' practice pts'+(a.last?' · '+a.last:''));
+ label172($('range174Track'),a.track?.active?'Tracking · '+Math.max(0,Math.ceil(a.track.end-runTime))+'s':'Track moving board · 15s');$('range174Track').disabled=!near||!!a.track?.active;
+ label172($('range174Detail'),a.shots?Math.round(100*a.hits/a.shots)+'% hit · '+(a.hits?(a.radialSum/a.hits*100).toFixed(0)+'% mean radius':'—')+' · '+Object.entries(a.by).map(([k,v])=>k+' '+v.hits+'/'+v.shots).join(' · ')+(a.track?.samples?' · track '+Math.round(100*a.track.on/a.track.samples)+'%':''):'Static · precision · moving · elevated'+(a.track?.samples?' · track '+Math.round(100*a.track.on/a.track.samples)+'%':''));
+}
 const destinations=[{...along(75),name:"Do Darya"},{...along(course.at(-1)),name:"Khayaban-e-Badar"},...[70,90,100,40,110,15].map(i=>({x:trip[i].x,z:trip[i].z,name:trip[i].links.find(([n,e])=>e.name)?.[1].name||"DHA"}))];
 const ramps=[];
 for(let d=340;d<course.at(-1)-200;d+=760){let a=along(d,-4);if(Math.abs(angle(a.yaw-along(d+25).yaw))<.2)ramps.push(a)}
@@ -1982,7 +2036,7 @@ function chime(freq=440,sec=.17){if(!audio||muted)return;const a=audio,o=a.ctx.c
 let keys={};let particles=[],skids=[],path=[],pathTimer=0,trailCursor=0, smokeTimer=0;
 function setTarget(p,d){pickup=p;destination=d;fareState="pickup";fareTime=0;}
 function notify(t,d=1.8){if(duo){player.note=t;player.until=runTime+d;return}$("notice").textContent=t;$("notice").classList.add("on");messageTime=d}
-function reset(m=mode){lensPrev=null;lensCurrent=null;lensLastSpeed=null;lensBoostMix=lensAmount=blurAmount=0;resetSea();hunt=null;HFX.style.display="none";hc?.clearRect(0,0,1280,720);if(window.speechSynthesis)window.speechSynthesis.cancel();mode=m;player={...equipment(),...setup162(0),...spawn,y:0,vy:0,damage:0,susp:0,suspV:0,rampLock:0,steer:0,spin:0,roll:0,pitch:0,vx:0,vz:0,speed:0};rider={...hunter,y:0,vy:0,speed:0,active:false,boost:false,route:[],nextPlan:0,history:[],nextSample:0,target:null,closeTime:0};nos=100;hp=100;boost=false;nosLock=false;drift=0;crashFlash=0;impactClock=0;money=0;trips=0;runTime=0;countdown=5;elapsedMove=false;fareIndex=0;setTarget(destinations[0],destinations[1]);particles=[];skids=[];path=[{x:player.x,z:player.z}];pathTimer=0;trailCursor=0;smokeTimer=0;camReady=false;fireEnd=0;fireTick=0;drivingTime=0;spawnTraffic();resetExtras();$("end").classList.remove("show");$("notice").classList.remove("on");messageTime=0;for(const k in keys)keys[k]=false;}
+function reset(m=mode){resetRange174();lensPrev=null;lensCurrent=null;lensLastSpeed=null;lensBoostMix=lensAmount=blurAmount=0;resetSea();hunt=null;HFX.style.display="none";hc?.clearRect(0,0,1280,720);if(window.speechSynthesis)window.speechSynthesis.cancel();mode=m;player={...equipment(),...setup162(0),...spawn,y:0,vy:0,damage:0,susp:0,suspV:0,rampLock:0,steer:0,spin:0,roll:0,pitch:0,vx:0,vz:0,speed:0};rider={...hunter,y:0,vy:0,speed:0,active:false,boost:false,route:[],nextPlan:0,history:[],nextSample:0,target:null,closeTime:0};nos=100;hp=100;boost=false;nosLock=false;drift=0;crashFlash=0;impactClock=0;money=0;trips=0;runTime=0;countdown=5;elapsedMove=false;fareIndex=0;setTarget(destinations[0],destinations[1]);particles=[];skids=[];path=[{x:player.x,z:player.z}];pathTimer=0;trailCursor=0;smokeTimer=0;camReady=false;fireEnd=0;fireTick=0;drivingTime=0;spawnTraffic();resetExtras();$("end").classList.remove("show");$("notice").classList.remove("on");messageTime=0;for(const k in keys)keys[k]=false;}
 roadCacheReady171=true;
 function start(m){roadCache171.length=0;roadCacheSlot171=0;cityPrefetchAt171=-1e9;cityDeadline171=Infinity;camMode=0;camReady=false;$("wheel162").hidden=true;v158.repath=0;v158.mark=null;v158.route=[];endless158=m==="chase"&&$("end158").checked;Object.assign(v158,{wave:1,owned:[0],gun:0,offer:0,next:0,day:((Number($("time159").value)||17.5)+16)%24*37.5});exitLocal();clearCross();resetView();fpsCount=fpsAccum=0;last=performance.now();soundInit();reset(m);if(m==="chase"){dispatch148();init150()}phase="run";$("menu").classList.add("hide");$("hud").classList.add("show");$("chasePanel").style.display=m==="chase"?"block":"none";canvas.focus();updateHUD();drawMap();notify(m==="chase"?"5 SECOND HEAD START":"FIND YOUR FIRST PASSENGER")}
 function modal(ended,r=""){if(duo)for(const slot of slots)if(slot?.player)slot.player.mix12=null;player.mix12=null;player.tri=0;player.radial=false;$("wheel162").hidden=true;for(let g of readPads())g.vibrationActuator?.reset?.()?.catch(()=>{});menu160.root=null;mouse156=false;if(hunt){hunt.mouse=hunt.tap=hunt.share=false;hc?.clearRect(0,0,1280,720)}if(mix150)mix150.gain.value=0;if(duo)for(let s of slots){for(let k in s.input)s.input[k]=0;for(let k in s.keys)s.keys[k]=false;s.crossBlocked=true;s.crossAt=null;s.crossJump=false;s.player.tap151=null;s.player.edge151=false;s.player.jumpQueued=false;s.player.crossThrust=false;}for(let k in input)input[k]=0;clearCross();phase=ended?"over":"pause";if(showing||mapPinned)closeOverview();for(const k in keys)keys[k]=false;$("end").classList.add("show");$("modalLabel").textContent=ended?"RUN ENDED":"PAUSED";$("modalTitle").textContent=ended?(r==="late"?"Time ran out":r==="caught"?"The Moon Stalker caught you":"Vehicle disabled"):"Take a break";$("modalText").textContent=ended?"You earned Rs "+money.toLocaleString()+" over "+trips+" completed trip"+(trips===1?"":"s")+".":"Your progress is safe until you resume.";$("resume").style.display=ended?"none":"flex";$("retry").textContent=ended?"Try again":"Restart run";$("home").textContent="Main menu";if(ended&&hunting())result150(r==="win");$(ended?"retry":"resume").focus({preventScroll:true})}
@@ -2515,29 +2569,30 @@ function lockUV173(p,m){
  if(w<=.1)return null;return lensScreenUV(.5+.5*(vm[0]*x+vm[4]*y+vm[8]*z)/(w*T*aspect),.5-.5*(vm[1]*x+vm[5]*y+vm[9]*z)/(w*T))
 }
 function releaseLock173(p,delay=0){p.lock173=null;p.lockStrong173=0;p.lockUntil173=runTime+delay;if(hunting()){hunt.target=null;hunt.lock=false}}
+// 1.7.4: aim assistance slows the player's own motion; only Strong allows
+// one brief acquisition per deliberate trigger edge. It never carries into a burst.
 function combatLock173(p,dt){
- const strength=+($('assist158')?.value||0),stick=Math.hypot(input.x||0,input.y||0),engaged=!!(input.fire||stick>.025);
- if(!hunting()||!pad||strength<.4||phase!=='run'||countdown>0||p.wet||p.radial||p.tri){if(p.lock173)releaseLock173(p);return}
- const aspect=canvas.width/Math.max(1,canvas.height);
- const radius=strength>.5?.12:.085;
- const screenDistance=m=>{const uv=lockUV173(p,m);if(!uv||uv[0]<.015||uv[0]>.985||uv[1]<.015||uv[1]>.985)return Infinity;return Math.hypot((uv[0]-.5)*aspect,uv[1]-.5)};
- let old=p.lock173;
- if(old){
-  if(!old.hp||!hunt.live.includes(old)||space150(p,old)>range157()+3||!p.free157&&!input.fire){releaseLock173(p,.18);return}
-  const metric=screenDistance(old);
-  // Strong manual movement releases the UI lock; neutral stick never cycles targets.
-  p.lockStrong173=stick>.70?p.lockStrong173+dt:0;
-  if((p.lockStrong173>.20&&metric>radius*.60)||metric>radius*3.2){releaseLock173(p,.35);return}
-  if(runTime>=(p.lockSightAt173||0)){p.lockSightAt173=runTime+.075;if(!sight150(p,old)){releaseLock173(p,.18);return}}
+ const strength=+($('assist158')?.value||0),stick=Math.hypot(input.x||0,input.y||0);
+ const down=!!input.fire,edge=down&&!p.fireEdge174;p.fireEdge174=down;
+ if(!hunting()||!pad||strength<.6||phase!=='run'||countdown>0||p.wet||p.radial||p.tri){if(p.lock173)releaseLock173(p);return}
+ if(p.lock173){
+  const old=p.lock173;
+  if(!down||stick>.42||runTime>=(p.snapUntil174||0)||!old.hp||!hunt.live.includes(old)||space150(p,old)>range157()||!sight150(p,old)){releaseLock173(p);return}
   hunt.target=old;hunt.lock=true;return
  }
- if(!engaged||runTime<(p.lockUntil173||0)||runTime<(p.lockScan173||0))return;
- p.lockScan173=runTime+.05;
- let best=null,d=radius;
- for(const m of hunt.live){if(!m.hp||space150(p,m)>range157())continue;const e=screenDistance(m);if(e<d&&sight150(p,m)){d=e;best=m}}
- if(best){p.lock173=best;p.lockStrong173=0;p.lockSightAt173=runTime+.075;hunt.target=best;hunt.lock=true}
+ if(!edge||stick>.42)return;
+ // Narrow screen-space acquisition, for the optional accessibility preset only.
+ const aspect=canvas.width/Math.max(1,canvas.height);
+ let best=null,d=.035;
+ for(const m of hunt.live){if(!m.hp||space150(p,m)>range157())continue;
+  const uv=lockUV173(p,m);if(!uv||uv[0]<.015||uv[0]>.985||uv[1]<.015||uv[1]>.985)continue;
+  const e=Math.hypot((uv[0]-.5)*aspect,uv[1]-.5);
+  if(e<d&&sight150(p,m)){best=m;d=e}
+ }
+ if(best){p.lock173=best;p.snapUntil174=runTime+.10;hunt.target=best;hunt.lock=true}
 }
 function aimStep157(p,dt){
+ p.assistGain174=1;
  const stick=!!(input.x||input.y),back=!!(input.back||keys.KeyV),manual=stick||input.fire&&(p.free157||!(p.aimUntil>runTime));
  const chase=follow157(dt);
  const ax=p.x,ay=p.y+Math.min(muzzle162(p),1.6),az=p.z;
@@ -2554,9 +2609,9 @@ function aimStep157(p,dt){
   p.free157=true;
  }else if(p.free157&&runTime-(p.look159||0)>(p.combatHold8?4:.42)){if(p.combatHold8&&!back)s.returnAge9=0;p.free157=false;p.preview157=0;}
  if(p.free157&&!back){
-  p.az157=angle(p.az157+input.x*dt*Math.PI*210/180);
-  p.el157=clamp(p.el157-input.y*dt*Math.PI*150/180,-80*Math.PI/180,85*Math.PI/180);
-  assist158(p,dt)
+  const gain174=assist158(p,dt);
+  p.az157=angle(p.az157+input.x*gain174*dt*Math.PI*210/180);
+  p.el157=clamp(p.el157-input.y*gain174*dt*Math.PI*150/180,-80*Math.PI/180,85*Math.PI/180);
  }
  let active=p.free157&&!back;
  if(active||back)s.returnAge9=null;
@@ -2614,7 +2669,7 @@ function aimStep157(p,dt){
  s.fov=smooth(s.fov,active?(1.02+lensFovGain())*opts.fov/100:chase.fov,easing?5*fade9:8,dt);
  p.arm157=Math.hypot(eye[0]-p.x,eye[1]-(p.y+muzzle162(p)),eye[2]-p.z);
  p.sight157={eye,at:eye.map((v,i)=>v+ray[i]),fov:s.fov};
- combatLock173(p,dt);
+ combatLock173(p,dt);if(rangeEnabled174)rangeTrack174(p);
  // Use actual rendered look ray, not unblended requested aim, for gun alignment.
  if(p.lock173)aim156(p);else if(active){
   if(!lite&&(!(p.preview157>runTime)||stick&&p.preview157>runTime+.045)){aim156(p);p.preview157=runTime+.065}
@@ -2627,7 +2682,7 @@ function aim156(p){
  if(hunting()&&p.lock173?.hp>0){let m=p.lock173,x=m.x-p.x,y=m.y+2.3-p.y-muzzle162(p),z=m.z-p.z;p.fireYaw=Math.atan2(x,z);p.firePitch=Math.atan2(y,Math.hypot(x,z));return vector157(p.fireYaw,p.firePitch)}
  if(p.free157&&!input.back&&!keys.KeyV){a=lite?p.az157:(p.camera163?.lookYaw??p.az157);b=lite?p.el157:(p.camera163?.lookPitch??p.el157);
  if(!lite&&p.sight157){
- let [x,y,z]=p.sight157.eye,d=vector157(a,b),[,L]=contact156({x,y,z},d,range157()+p.arm157);
+ let [x,y,z]=p.sight157.eye,d=vector157(a,b),[,L]=contact156({x,y,z},d,range157()+p.arm157);const rb174=boardContact174(p,{x,y,z},d,L);if(rb174)L=rb174.t;
  if(L<=.10){p.obscured157=true}
  else{
  let X=x+L*d[0]-p.x,Y=y+L*d[1]-p.y-muzzle162(p),Z=z+L*d[2]-p.z;
@@ -2674,6 +2729,20 @@ function wound156(t,n){
  else notify((t===shark?'SHARK  ':'VEHICLE  ')+t.armor+' HP',.42)
  }else damage150(t,n)
 }
+function feedbackSound174(p,kill){
+ if(!audio||muted||runTime<(p.feedbackSoundAt174||0))return;
+ const level=clamp((+$('sfx150').value||0)/100,0,1);
+ if(!level)return;
+ p.feedbackSoundAt174=runTime+.095;
+ try{
+  const ctx=audio.ctx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),end=kill?.12:.047;
+  o.type='triangle';o.frequency.setValueAtTime(kill?760:1080,t);
+  o.frequency.exponentialRampToValueAtTime(kill?1150:560,t+end);
+  g.gain.setValueAtTime(.035*level,t);g.gain.exponentialRampToValueAtTime(.0001,t+end);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+end);
+  o.onended=()=>{o.disconnect();g.disconnect()};
+ }catch{}
+}
 function shoot156(dt){
  let p=player,h=hunting()?hunt:null,t=runTime;
  if(h&&t>=h.end)h.gun=v158.gun;
@@ -2681,14 +2750,24 @@ function shoot156(dt){
  if(h){h.target=p.lock173?.hp>0?p.lock173:null;h.lock=!!h.target;h.heat=clamp(h.heat+dt*(down?1.8:-3),0,1)}
  if(!down||t<(h?h.fireAt:p.next156||0)||h&&countdown>0)return;
  let d=aim156(p),o={x:p.x,y:p.y+muzzle162(p),z:p.z},[target,L]=contact156(o,d,[165,135,57,147,245,125,105][g]);
- if(p.obscured157){target=null;L=0}p.block157=!target&&L<range157()-.01?t+.24:0;
+ if(p.obscured157){target=null;L=0}
+ const practice174=activeRange174(p),board174=practice174?boardContact174(p,o,d,L):null;
+ if(board174){target=null;L=board174.t}
+ const practiceShot174=practice174&&(!!board174||!target);
+ if(practiceShot174)recordRange174(p,board174);
+ p.block157=!board174&&!target&&L<range157()-.01?t+.24:0;
  if(h&&target&&h.moons.includes(target)){h.direct157=(h.direct157||0)+1;impact=Math.max(impact,.18)}
  p.next156=t+[.24,.095,.72,.065,1.15,.17-.115*(h?.heat||0),.42][g]*(active147(p,20)?.62:1);
  const shotIndex=h?.shots||0,tip=barrelTip173(p,g,bodyPose173(p),shotIndex),end={x:o.x+d[0]*L,y:o.y+d[1]*L,z:o.z+d[2]*L};
  p.gun12=g;p.beam={x:o.x+d[0]*L/2,y:o.y+d[1]*L/2,z:o.z+d[2]*L/2,yaw:p.fireYaw,pitch:p.firePitch,len:L,until:t+.085,visual173:true,index173:shotIndex,origin173:tip,to173:end};
- if(h){h.tap=false;h.shots++;h.aim=p.fireYaw;h.pitch=p.firePitch;h.kick=t+.09;h.fireAt=p.next156;fx150(g);if((end.x-tip.x)*d[0]+(end.y-tip.y)*d[1]+(end.z-tip.z)*d[2]>.05)line150(tip,end)}
+ if(h){h.tap=false;if(!practiceShot174)h.shots++;h.aim=p.fireYaw;h.pitch=p.firePitch;h.kick=t+.09;h.fireAt=p.next156;fx150(g);if((end.x-tip.x)*d[0]+(end.y-tip.y)*d[1]+(end.z-tip.z)*d[2]>.05)line150(tip,end)}
+ const hits174=h?.hits||0,kills174=h?.kills||0;
  impact=Math.max(impact,.13);wound156(target,[18,9,Math.round(86-1.25*L),5,95,6,24][g]);
- if(g===2)for(let j of [-2,-1,1,2]){let a=p.fireYaw+j*.082,b=p.firePitch+(j%2)*.05;wound156(contact156(o,[Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)],35)[0],30)}
+ if(g===2&&!practiceShot174)for(let j of [-2,-1,1,2]){let a=p.fireYaw+j*.082,b=p.firePitch+(j%2)*.05;wound156(contact156(o,[Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)],35)[0],30)}
+ if(h){const kill=h.kills>kills174,hit=h.hits>hits174;
+  if(hit||board174){p.hitCue174=kill||board174?.rad<=.2?2:1;p.hitCueUntil174=t+(p.hitCue174===2?.25:.13);feedbackSound174(p,p.hitCue174===2)}
+  if(p.lock173)releaseLock173(p); // never track after first fired shot
+ }
 }
 function hud156(p){
  let node=$('aim156'+seat);if(!node||!node.style)return;
@@ -2696,7 +2775,9 @@ function hud156(p){
  let W=duo?viewW/canvas.width:1,H=duo?viewH/canvas.height:1,X=duo?viewX/canvas.width:0,Y=duo?viewY/canvas.height:0,[u,v]=cursor156(p);
  const uv173=p.lock173?.hp>0?lockUV173(p,p.lock173):null;
  if(uv173){u=clamp(uv173[0],.02,.98);v=clamp(uv173[1],.02,.98)}
- node.style.left=(X+u*W)*100+'%';node.style.top=(Y+v*H)*100+'%';node.style.color=p.hitUntil>runTime?'#ffaf4a':uv173?'#71ffd5':'white';
+ node.style.left=(X+u*W)*100+'%';node.style.top=(Y+v*H)*100+'%';node.style.color=p.hitCueUntil174>runTime&&p.hitCue174===2?'#ffd36b':p.hitUntil>runTime?'#ffaf4a':uv173?'#71ffd5':'white';
+ const cue=hunting()&&p.hitCueUntil174>runTime?String(p.hitCue174):'0';
+ if(node.dataset.cue174!==cue)node.dataset.cue174=cue;
  let tag=$('tag156'+seat);if(!tag)return;
  let msg='';
  if(p.wet){let [x,z,y]=course156[p.gate156||0];msg=(p.depthMode?'SUB  '+Math.round(-p.y)+' m':'SKIM')+'   /   '+(shark.alert?'SHARK  '+Math.round(dist(p,shark))+' m':'REEF  '+Math.round(Math.hypot(x-p.x,z-p.z))+' m  ↓'+(-y)+' m')}
@@ -2707,9 +2788,11 @@ function hud156(p){
  node.style.top=(Y+H*(.61-Math.cos(a)*.19))*100+'%';
  msg=(p.el157<0?'DOWN ':'UP ')+Math.round(Math.abs(p.el157)*57.2958)+'°'+(p.wet?'  /  '+Math.round(-p.y)+' m':'')
  }
- if(p.block157>runTime)msg='BLOCKED';
+ if(activeRange174(p)&&runTime-rangeStats174.lastAt<.75&&rangeStats174.shots)msg=rangeStats174.last;
+ else if(p.block157>runTime)msg='BLOCKED';
+ else if(hunting()&&p.hitCueUntil174>runTime&&p.hitCue174===2)msg='MOON DOWN';
  else if(p.hitUntil>runTime)msg='HIT';
- else if(uv173)msg='LOCKED';
+ else if(uv173)msg='SNAP';
  else if(hunting()&&hunt.near?.shot>0&&hunt.near.d<165&&!lite)msg='INCOMING';
  else if(!lite&&p.hitUntil>runTime)msg='HIT';
  if(tag.textContent!==msg)tag.textContent=msg
@@ -3109,6 +3192,7 @@ function overhead(){
  g=lite;
  }
  g.drawImage(terrain,cacheX-cacheRadius,cacheZ-cacheRadius,2*cacheRadius,2*cacheRadius);
+ if(rangeEnabled174&&hunting())for(const q of rangeBoards174){const b=boardPose174(q);for(let i=5;i>0;i--)dot(b.x,b.z,q.r*i/5,["#f3c84b","#a83945","#eadfbd","#262e35","#eadfbd"][i-1])}
  const {day,warm,moon}=sky159(),night=1-day;
  g.save();
  if(warm>0){g.fillStyle='rgba(244,115,42,'+(.21*warm)+')';g.fillRect(p.x-range,p.z-range,2*range,2*range)}
@@ -3190,7 +3274,7 @@ const aspect=duo?viewW/viewH:canvas.width/canvas.height,vm=M;const vp=mult(proje
  glow173(0);gl.uniform3fv(sceneUniform159["sunDir3D"],sun);gl.uniform3fv(sceneUniform159["lunar159"],moon);gl.uniform3f(sceneUniform159["lamp159"],p.x,p.y+.85,p.z);let beam=p.flight?Array.from(basis(p)).slice(8,11):[Math.sin(p.yaw)*Math.cos(p.pitch||0),-Math.sin(p.pitch||0)-.075,Math.cos(p.yaw)*Math.cos(p.pitch||0)];gl.uniform3fv(sceneUniform159["beam159"],beam);gl.uniform1f(sceneUniform159.headOn173,lights159?1:0);let nearbyLamps=[];if(day<.999)for(let ix=Math.floor((p.x-45)/144);ix<=Math.floor((p.x+45)/144);ix++)for(let iz=Math.floor((p.z-45)/144);iz<=Math.floor((p.z+45)/144);iz++)for(let q of tilesById.get(ix*1000+iz)?.props||[])if(q.type===1)nearbyLamps.push(q);
  for(let e of verticalCells.get(key(p.x,p.z,48))||[])if(e.layer<0)for(let d=6;d<e.l;d+=18){let a=at(e,d,-e.w/2+.25);nearbyLamps.push({...a,tunnel:true})}nearbyLamps.sort((a,b)=>dist(a,p)-dist(b,p));let lamps=[];for(let i=0;i<4;i++){let q=nearbyLamps[i];lamps.push(...(q?(q.tunnel?[q.x,q.y+3,q.z]:[q.x+1.19,terrainY(q.x,q.z)+5.9,q.z]):[99999,99999,99999]))}gl.uniform3fv(sceneUniform159["lamps3D[0]"],new Float32Array(lamps));gl.uniform1f(U.fs,visibleRange*(1-opts.haze*.0057));gl.uniform1f(U.fe,visibleRange);gl.bindTexture(gl.TEXTURE_2D,tex);
 oceanRender(p,cam,vp);const dx=cam.at[0]-cam.eye[0],dz=cam.at[2]-cam.eye[2],dl=Math.hypot(dx,dz),cx=dx/dl,cz=dz/dl;
-if(!p.wet||p.y>=-1.5)drawCity(cam,cx,cz);if(duo&&dist(other(),p)<visibleRange)carAt(other());if(practice)draw(shed,model(tunnel.x,0,tunnel.z,tunnel.yaw));
+if(!p.wet||p.y>=-1.5)drawCity(cam,cx,cz);if(duo&&dist(other(),p)<visibleRange)carAt(other());if(practice)draw(shed,model(tunnel.x,0,tunnel.z,tunnel.yaw));drawRange174(p);
 for(let t of traffic){if(t.dead>runTime)continue;if(dist(t,p)>visibleRange*.65)continue;if(opts.shadow)draw(shadowGPU,model(t.x,(t.y||0)+.025,t.z,t.yaw,t.kind===4?1.45:1,.9,t.kind===4?3.7:2.1));draw(trafficModels[t.kind],model(t.x,(t.y||0)+.05,t.z,t.yaw));}
 for(let s of skids){if(dist(s,p)<100)draw(skidGPU,model(s.x,(s.y||0)+.037,s.z,s.yaw))}
 const tar=duo?target():fareState==="pickup"?pickup:destination;if(tar&&dist(p,tar)<visibleRange){draw(beaconGPU,model(tar.x,roadBase(tar),tar.z));if(fareState==="pickup")draw(personGPU,model(tar.x-2.5,roadBase(tar)+.03,tar.z,0))}
@@ -3211,7 +3295,7 @@ if(phase==="burn"||phase==="over"&&fireTick>0){const M=model(p.x,p.y,p.z,p.yaw);
 for(let part of particles)if(part.y>0){let scale=part.type==="dust"?.62:part.type==="smoke"?1.1+(1-part.life)*1.0:1;draw(part.type==="dust"?dirtGPU:part.type==="smoke"?smokeGPU:sparkGPU,model(part.x,part.y,part.z,part.vx,scale,.9*scale,scale))}
 }
 function district(){if(player.wet)return player.depthMode?'ARABIAN SEA · SUB':'ARABIAN SEA · SKIM';let p=player,s=nearestRoad(p.x,p.z);return dist(p,spawn)<220?"DO DARYA · PHASE 8":s.e.name||"DHA · KARACHI"}
-function updateHUD(){rack147("rack",player);let p=player,t=duo?target():fareState==="pickup"?pickup:destination,d=dist(p,t),a=angle(Math.atan2(t.x-p.x,t.z-p.z)-p.yaw);
+function updateHUD(){rangeHud174(player);rack147("rack",player);let p=player,t=duo?target():fareState==="pickup"?pickup:destination,d=dist(p,t),a=angle(Math.atan2(t.x-p.x,t.z-p.z)-p.yaw);
 label172($("district"),district());label172($("speed"),kmh161(p));label172($("altitude"),Math.round(p.y)+" m");label172($("otherCount"),bagCount+" / "+bottleCount);label172($("driveState"),p.flight?boost?"AIRBORNE · NOS":"AIRBORNE":boost?"NOS · BOOST ACTIVE":(keys.KeyW||input.hand)?"HANDBRAKE · DRIFT":driftFeedback164(p)>3.5?"GRIP RECOVERING":label162(p)+" · "+(pad&&!duo?"R2 "+Math.round((input.rawR||0)*100)+"%  L2 "+Math.round((input.rawL||0)*100)+"%":spec(p).name));
 $("nosFill").style.width=nos.toFixed(1)+"%";label172($("nosText"),Math.round(nos)+"%"+(boost?" · BOOST":""));$("hpFill").style.width=hp+"%";label172($("hpText"),hp+"%");$("hpBar").classList.toggle("low",hp<35);label172($("money"),"Rs "+money.toLocaleString());label172($("trips"),trips);label172($("jointCount"),jointCount);label172($("driftScore"),Math.floor(driftScore));$("interact").style.display=phase==="run"&&nearNPC&&Math.hypot(p.vx,p.vz)<4?"block":"none";if(nearNPC)label172($("interact"),"E · Talk to "+npcNames[nearNPC.id]);
 label172($("mtitle"),fareState==="pickup"?"NEXT FARE":"PASSENGER ON BOARD");label172($("missionName"),t.name);label172($("missionInfo"),d<7?"Brake to a stop in the green marker.":(fareState==="pickup"?"Drive to the pickup point. ":"Deliver your passenger. ")+Math.round(navDistance||d)+" m");label172($("targetText"),(fareState==="pickup"?"PICKUP":"DROP-OFF")+" · "+Math.round(navDistance||d)+" M");fareHUD148(d);let guide=navRoute.find(n=>dist(n,p)>20)||t;a=angle(Math.atan2(guide.x-p.x,guide.z-p.z)-p.yaw);$("direction").style.transform="rotate("+a+"rad)";
@@ -3380,7 +3464,7 @@ syncPanel();
 $("padReset").onclick=()=>{cfg=JSON.parse(JSON.stringify(defaults));classic153(cfg);clearCross();savePad();syncPanel()};
 $("connectPad").onclick=$("pausePad").onclick=()=>{panel.showModal();paintAt=0};
 $("padDone").onclick=()=>panel.close();
-function resetView(hard=false){if(player){if(hard||phase!=="run"){player.sight157=null;player.camera163=null}player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;player.lock173=null;player.lockUntil173=runTime+.18;}orbit=tilt=freeUntil=0;camReady=false}
+function resetView(hard=false){if(player){if(hard||phase!=="run"){player.sight157=null;player.camera163=null}player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;player.lock173=null;player.lockUntil173=runTime+.18;player.fireEdge174=false;player.assistGain174=1;}orbit=tilt=freeUntil=0;camReady=false}
 // DS4 grip signals: strong, weak, spatial period (metres). Indexed by surface147.
 const roads12=[[.015,.05,6],[.045,.10,1.9],[.065,.04,9],[.10,.16,3.6],[.16,.23,2.6],[.14,.085,5.2]];
 const shots12=[[.16,.64,49],[.10,.48,38],[.66,.79,100],[.06,.39,31],[.78,.52,130],[.12,.43,33],[.26,.66,68]];
@@ -3797,6 +3881,10 @@ function equip158(i){v158.gun=hunt.gun=i;hunt.end=runTime;notify(guns150[i])}
 function buy158(){if(!hunting()||phase!=='run')return;let i=station158()+1;if(!i||v158.owned.includes(i))return;if(money<prices158[i])return notify('INSUFFICIENT FARE CREDIT');money-=prices158[i];v158.owned.push(i);equip158(i)}
 function swap158(){if(hunting()&&phase==='run')equip158(v158.owned[(v158.owned.indexOf(v158.gun)+1)%v158.owned.length])}
 $('yes158').onclick=()=>reply158(true);$('no158').onclick=()=>reply158(false);$('buy158').onclick=buy158;$('swap158').onclick=swap158;
+$('range174Track').onclick=()=>{if(!activeRange174(player)||rangeStats174.track?.active)return;rangeStats174.track={active:true,start:runTime,end:runTime+15,next:runTime,samples:0,on:0};notify('TRACK THE MOVING BOARD FOR 15s',2)};
+$('range174Reset').onclick=()=>{const enabled=rangeEnabled174;resetRange174();rangeEnabled174=enabled;rangeHud174(player)};
+$('range174Export').onclick=()=>{const blob=new Blob([JSON.stringify({version:'1.7.4',car:player.carId,aim:+$('assist158').value,stats:rangeStats174},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Karachi-RUSH-range-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('range174Toggle').onclick=()=>{if(!hunting()||net158||phase!=='run')return;rangeEnabled174=!rangeEnabled174;if(!rangeEnabled174&&rangeStats174.track)rangeStats174.track.active=false;if(rangeEnabled174){v158.mark={x:rangeAnchor174.x,z:rangeAnchor174.z};v158.route=roadRoute(player,v158.mark);v158.repath=runTime+.65;notify('PHASE 8 PRACTICE RANGE',2)}else if(v158.mark&&dist(v158.mark,rangeAnchor174)<.1){v158.mark=null;v158.route=[]}rangeHud174(player)};
 addEventListener('keydown',e=>{if(e.repeat||phase!=='run'||showing)return;({KeyY:()=>reply158(true),KeyN:()=>reply158(false),KeyJ:buy158,KeyT:swap158})[e.code]?.()});
 function hud158(){sync158();if(!duo&&v158.mark&&phase==="run"&&runTime>(v158.repath||0)){v158.repath=runTime+.65;v158.route=roadRoute(player,v158.mark)}
  let v=v158,active=phase==='run'&&hunting()&&!duo&&!showing;
@@ -3807,13 +3895,26 @@ function hud158(){sync158();if(!duo&&v158.mark&&phase==="run"&&runTime>(v158.rep
  label172($('buy158'),'Buy '+guns150[i]+' · Rs '+prices158[i]+' · J');
  label172($('status158'),(net158?"Room "+net158.code+" · ":"")+s+'  •  Rs '+money+(endless158?'  •  Wave '+v.wave:'')+(v.offer?'  |  '+pickup.name+' → '+destination.name+' · '+(meters148/1000).toFixed(1)+' km · Rs '+quote148+' · '+Math.ceil((v.offer-performance.now())/1000)+'s':'')+(v.mark?'  •  ◆ '+Math.round(dist(player,v.mark))+' m':''));
 }
+// Friction alone: no change of heading on a neutral stick, no rotation
+// toward a Moon, no change to the registered hit volume or weapon damage.
 function assist158(p,dt){
- if(!pad||!hunting()||!+ $('assist158').value||p.lock173||(!input.x&&!input.y&&!input.fire))return;
- let best=.21,target;
- for(let m of hunt.live){let x=m.x-p.x,z=m.z-p.z,r=Math.hypot(x,z);if(!m.hp||r>range157())continue;
- let a=angle(Math.atan2(x,z)-p.az157),b=Math.atan2(m.y+2.3-p.y-muzzle162(p),r)-p.el157,e=Math.hypot(a,b);
- if(e<best&&a*input.x-b*input.y>=0&&sight150(p,m)){best=e;target=[a,b]}}
- if(target){let f=Math.min(.18,(1-best/.21)*Number($('assist158').value)*(1-Math.exp(-16*dt)));p.az157+=target[0]*f;p.el157+=target[1]*f}
+ const strength=+($('assist158')?.value||0),ix=input.x||0,iy=input.y||0,stick=Math.hypot(ix,iy);
+ p.assistGain174=1;
+ if(!pad||!hunting()||!strength||stick<.001||stick>.82||p.wet||p.radial||p.tri||phase!=='run'||countdown>0)return 1;
+ let best=0;
+ for(const m of hunt.live){
+  const x=m.x-p.x,z=m.z-p.z,r=Math.hypot(x,z);
+  if(!m.hp||r<1||space150(p,m)>range157())continue;
+  const a=angle(Math.atan2(x,z)-p.az157),b=Math.atan2(m.y+2.3-p.y-muzzle162(p),r)-p.el157;
+  const e=Math.hypot(a,b),window=clamp(Math.atan2(2.35,r)+.025,.035,.115);
+  if(e>=window||a*ix-b*iy<=0)continue;
+  const q=1-e/window,weight=q*q*(3-2*q);
+  if(weight>best&&sight150(p,m))best=weight;
+ }
+ const max=strength>=.6?.30:strength>=.4?.24:.12;
+ // The edge fades smoothly and full stick preserves normal turn authority.
+ const fade=1-clamp((stick-.6)/.22,0,1);
+ return p.assistGain174=1-max*best*fade;
 }
 let drag158;
 const map158=$('overview');
@@ -4166,12 +4267,12 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.7.3 Combat & Lighting';
+ const MAX_MS=45*60*1000,VERSION='1.7.4 Skill-Based Combat';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
  const buttons=['gas','reverse','brake','turn','side','pitch','x','y','hand','jump','nos','fire','back','asc','desc','strafe','rawR','rawL'];
- const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount','lensAccelerationMps2','cameraFovRad','blurExposureMs','blurCapPx','lensHistoryValid','driftFeedbackMps','driftRecoveryRemainingS','nosFeedback166','nosKick166','nosRoadForce166','longitudinalLoadAccel166','driftRecoveryActive167','nosExitRampAge167','driftSlipAngle167','glideMix168','wingDeployment168','jumpLandingRecovery168','airDirectionalFlip168','glideLift169','glideVerticalLift169','glideDrag169','glideFlare169','glideAngleOfAttack169','bankTarget169','airRoll170','poweredFlip170','glideTurnRate170','moonLock173','rearBrake173','rearReverse173','jetGain173'];
+ const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount','lensAccelerationMps2','cameraFovRad','blurExposureMs','blurCapPx','lensHistoryValid','driftFeedbackMps','driftRecoveryRemainingS','nosFeedback166','nosKick166','nosRoadForce166','longitudinalLoadAccel166','driftRecoveryActive167','nosExitRampAge167','driftSlipAngle167','glideMix168','wingDeployment168','jumpLandingRecovery168','airDirectionalFlip168','glideLift169','glideVerticalLift169','glideDrag169','glideFlare169','glideAngleOfAttack169','bankTarget169','airRoll170','poweredFlip170','glideTurnRate170','moonLock173','rearBrake173','rearReverse173','jetGain173','aimGain174','hitCue174','rangeShots174','rangeHits174','rangeBulls174'];
  const bar=document.createElement('div');bar.id='krRecorder163';bar.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
  bar.innerHTML='<button id="krRecToggle163" data-home-nav>Start recording</button><button id="krRecSave163" data-home-nav disabled>Save recording</button><span id="krRecStatus163" role="status" style="font-size:11px;color:#ffdd85;max-width:230px"></span>';
  const toggle=bar.querySelector('#krRecToggle163'),save=bar.querySelector('#krRecSave163'),status=bar.querySelector('#krRecStatus163'),menuToolbar=document.querySelector('#menu .home-utilities');
@@ -4291,7 +4392,7 @@ const krRecord163=(()=>{
  function tick(){
   if(!session?.active)return;
   const p=player,h=hunting()?hunt:null,q=fareState==='deliver'?destination:pickup,eye=p.sight157?.eye||[],at=p.sight157?.at||[];
-  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov,blurAmount*1000,lensCapPx,+lensHistory,driftFeedback164(p),p.driftRecover164?Math.max(0,p.driftRecover164.duration-p.driftRecover164.time):0,p.nosMix166||0,p.nosKick166||0,p.nosForce166||0,p.loadAccel165||0,+!!p.driftRecover164?.intentional167,p.driftRecover164?.boostAge??null,Math.atan2(Math.abs(p.lateralSlip||0),Math.max(2,Math.abs(p.speed||0))),p.flight?.glideMix168||0,p.wing168||0,p.jumpLanding168||0,+!!p.flight?.spin,p.flight?.glide16||0,p.flight?.liftY169||0,p.flight?.drag169||0,p.flight?.flare169||0,p.flight?.aoa169||0,p.flight?.bank169||0,+!!p.flight?.rollHeld170,+!!p.flight?.spin?.powered170,p.flight?.turnRate170||0,p.lock173?.id??-1,+rearState173(p).brake,+rearState173(p).reverse,rearState173(p).gain];
+  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov,blurAmount*1000,lensCapPx,+lensHistory,driftFeedback164(p),p.driftRecover164?Math.max(0,p.driftRecover164.duration-p.driftRecover164.time):0,p.nosMix166||0,p.nosKick166||0,p.nosForce166||0,p.loadAccel165||0,+!!p.driftRecover164?.intentional167,p.driftRecover164?.boostAge??null,Math.atan2(Math.abs(p.lateralSlip||0),Math.max(2,Math.abs(p.speed||0))),p.flight?.glideMix168||0,p.wing168||0,p.jumpLanding168||0,+!!p.flight?.spin,p.flight?.glide16||0,p.flight?.liftY169||0,p.flight?.drag169||0,p.flight?.flare169||0,p.flight?.aoa169||0,p.flight?.bank169||0,+!!p.flight?.rollHeld170,+!!p.flight?.spin?.powered170,p.flight?.turnRate170||0,p.lock173?.id??-1,+rearState173(p).brake,+rearState173(p).reverse,rearState173(p).gain,p.assistGain174??1,p.hitCueUntil174>runTime?p.hitCue174:0,rangeStats174.shots,rangeStats174.hits,rangeStats174.bulls];
   session.ticks.push(values.map(v=>typeof v==='string'?v:finite(v)));phaseEvent();
   if(phase==='over'&&!session.video)stop('session ended')
  }
