@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.7.1 · Aerial Precision &amp; Performance</title>
+<title>Karachi RUSH · Build 1.7.2 · Frame Pacing</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -221,7 +221,7 @@
   </main>
   <footer class="home-footer">
     <div class="home-input-hints"><span class="home-key">↑ ↓ ← →</span> Navigate <span class="home-key">× / ENTER</span> Select</div>
-    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.7.1 · AERIAL PRECISION &amp; PERFORMANCE</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
+    <div class="home-footer-end"><span id="homeRenderer" aria-live="polite">3D renderer</span><a href="https://hmaq15.github.io/Karachi-RUSH/classic-1.4.7.html" data-home-nav>Classic 1.4.7</a><a id="homeDownload" href="" download="Karachi-RUSH.html" data-home-nav>Save offline</a><span class="home-build">1.7.2 · FRAME PACING</span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" data-home-nav>© OpenStreetMap</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" data-home-nav>ODbL</a></div>
   </footer>
 </div>
 <div id="mapShade"></div><button id="closeMap" class="pausebtn">× Close map</button><canvas id="overview" width="960" height="960" style="display:none;position:fixed;z-index:50;inset:0;margin:auto;width:min(94vw,94vh);border-radius:14px;box-shadow:0 0 0 100vmax #071520bb"></canvas><div id="end" class="center" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="card"><div class="eyebrow" id="modalLabel">PAUSED</div><h2 id="modalTitle">Take a break</h2><p id="modalText"></p><button class="mode primary" id="resume">Resume</button><button class="mode" id="pausePad">Controller settings</button><button class="mode" id="retry">Restart run</button><button class="mode" id="home">Main menu</button></div></div>
@@ -708,7 +708,7 @@ function cityStep171(deadline,limit){
  for(let k=0;k<limit&&performance.now()<deadline;k++){
   if(!j.done){const saved=seed;seed=j.seed;let result;try{result=j.gen.next();j.seed=seed}finally{seed=saved}cityWork171++;if(!result.done)continue;j.done=true;}
   if(!j.v){j.v=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,j.v);boundMesh170=null;gl.bufferData(gl.ARRAY_BUFFER,m.ptr*4,gl.STATIC_DRAW);cityUploads171++;continue;}
-  if(j.offset<m.ptr){const end=Math.min(m.ptr,j.offset+32768);gl.bindBuffer(gl.ARRAY_BUFFER,j.v);boundMesh170=null;gl.bufferSubData(gl.ARRAY_BUFFER,j.offset*4,m.data.subarray(j.offset,end));j.offset=end;cityUploads171++;continue;}
+  if(j.offset<m.ptr){const end=Math.min(m.ptr,j.offset+16384);gl.bindBuffer(gl.ARRAY_BUFFER,j.v);boundMesh170=null;gl.bufferSubData(gl.ARRAY_BUFFER,j.offset*4,m.data.subarray(j.offset,end));j.offset=end;cityUploads171++;continue;}
   const o=j.o,previous=o.mesh;o.mesh={v:j.v,n:m.ptr/8};o.detail=j.detail;activeTiles.add(o);if(previous)gl.deleteBuffer(previous.v);
   if(j.prefetch)cityPrefetch171++;cityJob171=null;m.ptr=0;tileBuilds170++;break;
  }
@@ -735,7 +735,7 @@ function drawCity(cam,cx,cz){
   }if(best){startCityJob171(best,false,true);cityPrefetchAt171=runTime;}
  }
  loadList.sort((a,b)=>a.priority-b.priority);
- const start170=performance.now(),budget=cityJob171?.prefetch ? .85 : duo ? 1.25 : pressure170>.16 ? 1.4 : 2.25;
+ const start170=performance.now(),budget=cityJob171?.prefetch ? .85 : duo ? 1.2 : pressure170>.16 ? 1.1 : 1.35;
  const urgent=citySlice171===0&&loadList.length>0&&!loadList[0].mesh&&loadList[0].distance<150;
  const remaining=Math.max(urgent?.45:0,Math.min(budget-citySlice171,cityDeadline171-start170));
  if(cityJob171){let j=cityJob171,far=Math.hypot(j.o.x-x,j.o.z-z)>radius+340&&(!duo||dist(j.o,other())>radius+340);
@@ -1431,18 +1431,19 @@ function world150(vp){
  for(let q of h.pool)if(q.life>0&&q.type==='decoy')carAt({...q,damage:0,speed:0,roll:0,pitch:0,susp:0,steer:0,spin:0,blue:true});
  overlay150(vp)
 }
+function label172(el,value){const str=String(value);if(el.textContent!==str)el.textContent=str}
 function panel150(){
  let h=hunt,m=h.target||h.near,g=h.gun;
- $('threatTitle').textContent=countdown>0?'HEAD START':m?breeds[m.k].toUpperCase():'CITY CLEAR';
- $('threat').textContent=countdown>0?elapsedMove?Math.ceil(countdown)+' s':'READY':m?Math.round(dist(player,m))+' m':'✓';
+ label172($('threatTitle'),countdown>0?'HEAD START':m?breeds[m.k].toUpperCase():'CITY CLEAR');
+ label172($('threat'),countdown>0?elapsedMove?Math.ceil(countdown)+' s':'READY':m?Math.round(dist(player,m))+' m':'✓');
  $('threatFill').style.width=(countdown>0?100-countdown*20:m?100*m.hp/m.max:0)+'%';
  let warning=h.live.some(v=>v.shot>0);
- $('threatInfo').textContent=hp<25?'LOW HEALTH':warning?'⚠ INCOMING':m?m.state?.toUpperCase()||'PATROL':'Finish your fares';
- $('weapon150').textContent=guns150[g].toUpperCase()+'  ∞'+(g&&h.end>runTime?'  '+Math.ceil(h.end-runTime)+'s':'')+'   /   '+(h.lock?h.target?'LOCKED':'ASSIST':'MANUAL');
- $('goal150').textContent=h.kills+'/11 moons   ·   '+trips+(endless158?' rides':'/5 rides');
- $('keys150').textContent=pad?'R3 fire · △ weapons · L3 view':'Click / Z fire  ·  R recover';
+ label172($('threatInfo'),hp<25?'LOW HEALTH':warning?'⚠ INCOMING':m?m.state?.toUpperCase()||'PATROL':'Finish your fares');
+ label172($('weapon150'),guns150[g].toUpperCase()+'  ∞'+(g&&h.end>runTime?'  '+Math.ceil(h.end-runTime)+'s':'')+'   /   '+(h.lock?h.target?'LOCKED':'ASSIST':'MANUAL'));
+ label172($('goal150'),h.kills+'/11 moons   ·   '+trips+(endless158?' rides':'/5 rides'));
+ label172($('keys150'),pad?'R3 fire · △ weapons · L3 view':'Click / Z fire  ·  R recover');
  if((!endless158&&trips>=5)){
- $('mtitle').textContent='HUNT  /  '+(11-h.kills)+' LEFT';$('missionName').textContent=m?m.name:'Clear';$('missionInfo').textContent='Follow green to the nearest Moon';
+ label172($('mtitle'),'HUNT  /  '+(11-h.kills)+' LEFT');label172($('missionName'),m?m.name:'Clear');label172($('missionInfo'),'Follow green to the nearest Moon');
  $('ride148').style.display='none';$('targetText').textContent='HUNT · '+Math.round(navDistance)+' M'
  }
 }
@@ -3145,13 +3146,13 @@ for(let part of particles)if(part.y>0){let scale=part.type==="dust"?.62:part.typ
 }
 function district(){if(player.wet)return player.depthMode?'ARABIAN SEA · SUB':'ARABIAN SEA · SKIM';let p=player,s=nearestRoad(p.x,p.z);return dist(p,spawn)<220?"DO DARYA · PHASE 8":s.e.name||"DHA · KARACHI"}
 function updateHUD(){rack147("rack",player);let p=player,t=duo?target():fareState==="pickup"?pickup:destination,d=dist(p,t),a=angle(Math.atan2(t.x-p.x,t.z-p.z)-p.yaw);
-$("district").textContent=district();$("speed").textContent=kmh161(p);$("altitude").textContent=Math.round(p.y)+" m";$("otherCount").textContent=bagCount+" / "+bottleCount;$("driveState").textContent=p.flight?boost?"AIRBORNE · NOS":"AIRBORNE":boost?"NOS · BOOST ACTIVE":(keys.KeyW||input.hand)?"HANDBRAKE · DRIFT":driftFeedback164(p)>3.5?"GRIP RECOVERING":label162(p)+" · "+(pad&&!duo?"R2 "+Math.round((input.rawR||0)*100)+"%  L2 "+Math.round((input.rawL||0)*100)+"%":spec(p).name);
-$("nosFill").style.width=nos.toFixed(1)+"%";$("nosText").textContent=Math.round(nos)+"%"+(boost?" · BOOST":"");$("hpFill").style.width=hp+"%";$("hpText").textContent=hp+"%";$("hpBar").classList.toggle("low",hp<35);$("money").textContent="Rs "+money.toLocaleString();$("trips").textContent=trips;$("jointCount").textContent=jointCount;$("driftScore").textContent=Math.floor(driftScore);$("interact").style.display=phase==="run"&&nearNPC&&Math.hypot(p.vx,p.vz)<4?"block":"none";if(nearNPC)$("interact").textContent="E · Talk to "+npcNames[nearNPC.id];
-$("mtitle").textContent=fareState==="pickup"?"NEXT FARE":"PASSENGER ON BOARD";$("missionName").textContent=t.name;$("missionInfo").textContent=d<7?"Brake to a stop in the green marker.":(fareState==="pickup"?"Drive to the pickup point. ":"Deliver your passenger. ")+Math.round(navDistance||d)+" m";$("targetText").textContent=(fareState==="pickup"?"PICKUP":"DROP-OFF")+" · "+Math.round(navDistance||d)+" M";fareHUD148(d);let guide=navRoute.find(n=>dist(n,p)>20)||t;a=angle(Math.atan2(guide.x-p.x,guide.z-p.z)-p.yaw);$("direction").style.transform="rotate("+a+"rad)";
+label172($("district"),district());label172($("speed"),kmh161(p));label172($("altitude"),Math.round(p.y)+" m");label172($("otherCount"),bagCount+" / "+bottleCount);label172($("driveState"),p.flight?boost?"AIRBORNE · NOS":"AIRBORNE":boost?"NOS · BOOST ACTIVE":(keys.KeyW||input.hand)?"HANDBRAKE · DRIFT":driftFeedback164(p)>3.5?"GRIP RECOVERING":label162(p)+" · "+(pad&&!duo?"R2 "+Math.round((input.rawR||0)*100)+"%  L2 "+Math.round((input.rawL||0)*100)+"%":spec(p).name));
+$("nosFill").style.width=nos.toFixed(1)+"%";label172($("nosText"),Math.round(nos)+"%"+(boost?" · BOOST":""));$("hpFill").style.width=hp+"%";label172($("hpText"),hp+"%");$("hpBar").classList.toggle("low",hp<35);label172($("money"),"Rs "+money.toLocaleString());label172($("trips"),trips);label172($("jointCount"),jointCount);label172($("driftScore"),Math.floor(driftScore));$("interact").style.display=phase==="run"&&nearNPC&&Math.hypot(p.vx,p.vz)<4?"block":"none";if(nearNPC)label172($("interact"),"E · Talk to "+npcNames[nearNPC.id]);
+label172($("mtitle"),fareState==="pickup"?"NEXT FARE":"PASSENGER ON BOARD");label172($("missionName"),t.name);label172($("missionInfo"),d<7?"Brake to a stop in the green marker.":(fareState==="pickup"?"Drive to the pickup point. ":"Deliver your passenger. ")+Math.round(navDistance||d)+" m");label172($("targetText"),(fareState==="pickup"?"PICKUP":"DROP-OFF")+" · "+Math.round(navDistance||d)+" M");fareHUD148(d);let guide=navRoute.find(n=>dist(n,p)>20)||t;a=angle(Math.atan2(guide.x-p.x,guide.z-p.z)-p.yaw);$("direction").style.transform="rotate("+a+"rad)";
 if(showStats)$("perf").style.setProperty("display","inline-block","important");
-$("perf").textContent=Math.round(fps)+" FPS · "+canvas.height+"p"+(showStats?" · "+(lite?"2D":"3D")+" · JS "+workTime.toFixed(1)+" ms · Lens "+blurStatus:"");
+label172($("perf"),Math.round(fps)+" FPS · "+canvas.height+"p"+(showStats?" · "+(lite?"2D":"3D")+" · JS "+workTime.toFixed(1)+" ms · Lens "+blurStatus:""));
 $("flash").style.opacity=crashFlash;$("boostfx").style.opacity=0;
-if(hunting()){panel150();return}if(mode==="chase"){const d=dist(p,rider);$("threat").textContent=!elapsedMove?"READY":countdown>0?Math.ceil(countdown)+" s":rider.active?Math.round(d)+" m":"WAIT";$("threatTitle").textContent=countdown>0?"HEAD START":"MOON STALKER";$("threatInfo").textContent=!elapsedMove?"Accelerate to start the countdown":countdown>0?"Get moving before the hunt begins":d<20?"DANGER · MOON CLOSE":d<60?"Closing in":"Stay on the move";$("threatFill").style.width=(countdown>0?(1-countdown/5)*100:clamp((1-d/180)*100,0,100))+"%"}}
+if(hunting()){panel150();return}if(mode==="chase"){const d=dist(p,rider);label172($("threat"),!elapsedMove?"READY":countdown>0?Math.ceil(countdown)+" s":rider.active?Math.round(d)+" m":"WAIT");label172($("threatTitle"),countdown>0?"HEAD START":"MOON STALKER");label172($("threatInfo"),!elapsedMove?"Accelerate to start the countdown":countdown>0?"Get moving before the hunt begins":d<20?"DANGER · MOON CLOSE":d<60?"Closing in":"Stay on the move");$("threatFill").style.width=(countdown>0?(1-countdown/5)*100:clamp((1-d/180)*100,0,100))+"%"}}
 let navDistance=0;const mapCanvas=$("map"),mc=mapCanvas.getContext("2d");
 const streets=[[],[],[],[],[]];function mapStatic(){}
 const mapCombined171=[null,null];let mapCacheHits171=0;
@@ -3220,12 +3221,29 @@ if(new URLSearchParams(window.location.search).has("mapqa")){
  let qa=document.createElement("select");qa.style.cssText="position:fixed;top:8px;left:45%;z-index:9999;background:#162730;color:white;padding:8px";qa.innerHTML='<option>Map QA · jump to pilot</option><option value="khadda">Khadda Market</option><option value="gizri">Gizri Flyover</option><option value="bahria">Bahria Underpass</option>';
  document.body.append(qa);qa.onchange=()=>{start("free");let e=qa.value==="khadda"?nearestRoad(-3793,6961).e:edges[qa.value==="gizri"?11539:14662];let a=at(e,e.l*.25);Object.assign(player,a,{y:edgeY(e,e.l*.25),oldX:a.x,oldZ:a.z,prevY:edgeY(e,e.l*.25),vx:0,vz:0,speed:0,vy:0});camReady=false;qa.selectedIndex=0};
 }resize();let last=performance.now(),benchmark={frames:0,draws:0,triangles:0,ms:0};let fixed=0;
+// Cache immutable road geometry in overview coordinates. Dynamic markers stay in screen space.
+let atlas172=null,revision172=0,panMs172=0;
+function roads172(g,v,s){
+ if(typeof Path2D==='undefined')return false;
+ if(!atlas172){
+  const paths=Array.from({length:5},()=>new Path2D());
+  for(const e of edges){const h=paths[e.k];if(!h)continue;
+   h.moveTo((e.a.x+2720)*s,-5-(e.a.z-4245)*s);
+   h.lineTo((e.b.x+2720)*s,-5-(e.b.z-4245)*s)}
+  atlas172=paths;
+ }
+ g.save();g.translate(480-v.x*v.zoom,480-v.z*v.zoom);g.scale(v.zoom,v.zoom);
+ for(let k=0;k<5;k++){g.lineWidth=[.6,.9,1.5,2,2.8][k]/v.zoom;
+  g.strokeStyle=["#415557","#536765","#82938f","#9caeab","#bfc5b3"][k];g.stroke(atlas172[k])}
+ g.restore();return true
+}
 function overview(){
+ const start172=performance.now();revision172++;
  const c=$("overview"),g=c.getContext("2d"),v=v158,s=740/10010;
  const xy=({x,z})=>[480+((x+2720)*s-v.x)*v.zoom,480+(-5-(z-4245)*s-v.z)*v.zoom];
  g.fillStyle="#102d3c";g.fillRect(0,0,960,960);g.fillStyle="#213637";g.beginPath();for(let [x,z] of coast)g.lineTo(...xy({x,z}));g.fill();
  g.lineCap="round";
- for(let k=0;k<5;k++){g.beginPath();for(let e of edges)if(e.k===k){g.moveTo(...xy(e.a));g.lineTo(...xy(e.b))}g.lineWidth=[.6,.9,1.5,2,2.8][k];g.strokeStyle=["#415557","#536765","#82938f","#9caeab","#bfc5b3"][k];g.stroke()}
+ if(!roads172(g,v,s))for(let k=0;k<5;k++){g.beginPath();for(let e of edges)if(e.k===k){g.moveTo(...xy(e.a));g.lineTo(...xy(e.b))}g.lineWidth=[.6,.9,1.5,2,2.8][k];g.strokeStyle=["#415557","#536765","#82938f","#9caeab","#bfc5b3"][k];g.stroke()}
  function trace(arr,color,w){g.beginPath();for(let n of arr)g.lineTo(...xy(n));g.strokeStyle=color;g.lineWidth=w;g.stroke()}
  if(mode==="chase"&&!duo){
  let goal=fareState==="deliver"?destination:pickup;
@@ -3240,7 +3258,7 @@ function overview(){
  if(hunting())shops158.forEach((q,i)=>{g.fillStyle='#ffce62';g.fillText('$'+(i+1),...xy(q))});
  let [x,y]=xy(player);g.fillStyle="#ffb742";g.beginPath();g.moveTo(x,y-17);g.lineTo(x+13,y+12);g.lineTo(x,y+7);g.lineTo(x-13,y+12);g.closePath();g.stroke();g.fill();
  g.fillStyle="#f3eee4";g.font="bold 30px system-ui";g.fillText(hunting()&&(!endless158&&trips>=5)?"HUNT   /   "+hunt.kills+" OF 11":mode==="chase"&&!duo?(fareState==="deliver"?"DROP-OFF   ·   "+clock148(limit148-fareTime):"PICKUP")+"   /   "+(fareState==="deliver"?destination:pickup).name:"DO DARYA   →   KHAYABAN-E-BADAR     /     9.7 KM",480,53);
- g.font="21px system-ui";g.fillText("North ↑ · × Pin · □ Clear · △ Centre · ○ Close · "+(mapPinned?"Esc to drive":"Release B to drive")+"     •     © OpenStreetMap contributors",480,932);
+ g.font="21px system-ui";g.fillText("North ↑ · × Pin · □ Clear · △ Centre · ○ Close · "+(mapPinned?"Esc to drive":"Release B to drive")+"     •     © OpenStreetMap contributors",480,932);panMs172+=performance.now()-start172;
 }
 
 let showing=false,mapPinned=false;
@@ -3720,8 +3738,8 @@ function hud158(){sync158();if(!duo&&v158.mark&&phase==="run"&&runTime>(v158.rep
  if(v.offer&&performance.now()>=v.offer)reply158(false);
  let i=station158()+1,h=hour158(),s=Math.floor(h)+':'+String(Math.floor(h%1*60)).padStart(2,'0');
  $('actions158').hidden=!v.offer;$('buy158').hidden=!i||v.owned.includes(i);
- $('buy158').textContent='Buy '+guns150[i]+' · Rs '+prices158[i]+' · J';
- $('status158').textContent=(net158?"Room "+net158.code+" · ":"")+s+'  •  Rs '+money+(endless158?'  •  Wave '+v.wave:'')+(v.offer?'  |  '+pickup.name+' → '+destination.name+' · '+(meters148/1000).toFixed(1)+' km · Rs '+quote148+' · '+Math.ceil((v.offer-performance.now())/1000)+'s':'')+(v.mark?'  •  ◆ '+Math.round(dist(player,v.mark))+' m':'');
+ label172($('buy158'),'Buy '+guns150[i]+' · Rs '+prices158[i]+' · J');
+ label172($('status158'),(net158?"Room "+net158.code+" · ":"")+s+'  •  Rs '+money+(endless158?'  •  Wave '+v.wave:'')+(v.offer?'  |  '+pickup.name+' → '+destination.name+' · '+(meters148/1000).toFixed(1)+' km · Rs '+quote148+' · '+Math.ceil((v.offer-performance.now())/1000)+'s':'')+(v.mark?'  •  ◆ '+Math.round(dist(player,v.mark))+' m':''));
 }
 function assist158(p,dt){
  if(!pad||!hunting()||!+ $('assist158').value||(!input.x&&!input.y&&!input.fire))return;
@@ -3872,18 +3890,43 @@ function mapPad159(now){
  let g=duo?assignedPad(readPads(),match.mapSeat||0):readPads()[0];if(!g||phase!=='run')return;
  let held=i=>!!g.buttons[face151(g,cfg,i)]?.pressed,tap=i=>held(i)&&!prev159[face151(g,cfg,i)],v=v158;
  // padPoll handles the bound touchpad button once.
- if(showing){let dt=Math.min(.05,(now-last159)/1000),axis=i=>Math.abs(g.axes[i])>.16?g.axes[i]:0;
+ if(showing){const ox=v.x,oz=v.z,zoom=v.zoom;let dt=Math.min(.05,(now-last159)/1000),axis=i=>Math.abs(g.axes[i])>.16?g.axes[i]:0;
  v.zoom=clamp(v.zoom+dt*2*(Number(held(7))-Number(held(6))),1,5);
  v.x+=dt*300*(axis(0)+axis(2))/v.zoom;v.z+=dt*300*(axis(1)+axis(3))/v.zoom;
  if(tap(3)){v.x=(player.x+2720)*740/10010;v.z=-5-(player.z-4245)*740/10010}
  if(tap(0)){v.repath=0;v.mark={x:v.x*10010/740-2720,z:4245-(v.z+5)*10010/740};v.route=roadRoute(player,v.mark)}
- if(tap(2)){v.mark=null;v.route=[]}if(tap(1))closeOverview();else overview()}
- last159=now;prev159=g.buttons.map(x=>x.pressed)}
+ if(tap(2)){v.mark=null;v.route=[]}if(tap(1))closeOverview();
+ else if(ox!==v.x||oz!==v.z||zoom!==v.zoom||tap(0)||tap(2)||net158?.peer)overview()}
+ last159=now;prev159.length=g.buttons.length;for(let j=0;j<g.buttons.length;j++)prev159[j]=g.buttons[j].pressed}
 
-function frame(now){padFrame170=null;padFrame170=readPads();if(duo&&showing)loadSeat(match.mapSeat||0);mapPad159(now);if(duo)loadSeat(0);let touch=phase==='run'&&!showing&&!duo&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&!readPads().length;
+// Optional, bounded diagnostics. The default path never queries the GPU.
+const profile172=new URLSearchParams(location.search).has("profile172");
+const gpu172=profile172&&gl&&gl.getExtension("EXT_disjoint_timer_query");
+let query172=null,busy172=false,gpuMs172=null,frameId172=0;
+function gpuBegin172(){
+ if(!gpu172)return;
+ if(query172){
+  const disjoint=gl.getParameter(gpu172.GPU_DISJOINT_EXT);
+  if(!disjoint&&!gpu172.getQueryObjectEXT(query172,gpu172.QUERY_RESULT_AVAILABLE_EXT))return;
+  gpuMs172=disjoint?null:gpu172.getQueryObjectEXT(query172,gpu172.QUERY_RESULT_EXT)/1e6;
+  gpu172.deleteQueryEXT(query172);query172=null
+ }
+ if(frameId172%12===0){query172=gpu172.createQueryEXT();if(query172){gpu172.beginQueryEXT(gpu172.TIME_ELAPSED_EXT,query172);busy172=true}}
+}
+function gpuEnd172(){if(busy172){gpu172.endQueryEXT(gpu172.TIME_ELAPSED_EXT);busy172=false}}
+const ring172=profile172?Array.from({length:900},()=>({})):null;
+function time172(raf,start,state,pre,cost,dt,steps){
+ if(!ring172)return;
+ const a=ring172[frameId172%900];a.id=++frameId172;a.raf=raf;a.start=start;a.state=state;a.inputAndUI=pre;a.cpu=cost;a.dt=dt;a.steps=steps;a.debt=fixed;a.overview=panMs172;a.redraws=revision172;a.lastGpuMs=gpuMs172;
+ a.tiles=steps?tileMs170:0;a.pending=net158?.w?.bufferedAmount||0;
+}
+if(profile172)window.krProfile172=()=>ring172.filter(a=>a.id).sort((a,b)=>a.id-b.id).map(a=>({...a}));
+function frame(now){
+ const entered172=performance.now();panMs172=0;let steps172=0,accepted172=0,pre172=0;
+ padFrame170=null;padFrame170=readPads();if(duo&&showing)loadSeat(match.mapSeat||0);mapPad159(now);if(duo)loadSeat(0);let touch=phase==='run'&&!showing&&!duo&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&!readPads().length;
  if(!touch&&fingers159.size)fingers159.forEach((k,id)=>release159(id));
  if(touch159.style.display!==(touch?'grid':'none'))touch159.style.display=touch?'grid':'none';if(now>(v158.hud||0)){v158.hud=now+100;hud158()}
-try{controls(now);homePad(now);krRecord163.rawFrame(now);
+try{controls(now);homePad(now);krRecord163.rawFrame(now);pre172=performance.now()-entered172;
 if(phase==="menu"){last=now;fixed=0;lastPhase=phase;requestAnimationFrame(frame);return}
 if(phase==="pause"){
  if(showStats){$("perf").style.setProperty("display","block","important");
@@ -3894,22 +3937,25 @@ if(phase==="pause"){
  last=now;requestAnimationFrame(frame);return
 }
 idleSince=0;
-const workStart=performance.now();cityDeadline171=workStart+8.5;
+const workStart=performance.now();cityDeadline171=entered172+8.5;
 
 if((phase==="pause"||phase==="menu"&&lite||phase==="over")&&phase===lastPhase&&now-lastDrawAt<250){last=now;requestAnimationFrame(frame);return}
-lastDrawAt=now;lastPhase=phase;if((mapPinned||keys.KeyB)&&phase==="run"){if(!showing){showing=true;if(duo)loadSeat(match.mapSeat||0);overview();if(duo)loadSeat(0);$("mapShade").style.display=$("closeMap").style.display="block";$("overview").style.display="block"}last=now;requestAnimationFrame(frame);return}
+lastDrawAt=now;lastPhase=phase;if((mapPinned||keys.KeyB)&&phase==="run"){if(!showing){showing=true;if(duo)loadSeat(match.mapSeat||0);overview();if(duo)loadSeat(0);$("mapShade").style.display=$("closeMap").style.display="block";$("overview").style.display="block"}krRecord163.mapFrame172(now);last=now;requestAnimationFrame(frame);return}
 if(showing)closeOverview()
 let raw=Math.max(.001,(now-last)/1000);last=now;let dt=Math.min(.20,raw);
 pressure170=smooth(pressure170,clamp((raw-.018)/.022,0,1),2.2,Math.min(dt,.065));
 tileMs170=tileBuilds170=tileHits170=0;citySlice171=cityWork171=cityUploads171=cityCanceled171=cityPrefetch171=0;routeCalls171=routeMs171=mapCacheHits171=roadCacheHits171=routeDeferrals171=0;fixed+=dt;
 const physicsStart170=performance.now();let steps171=0,tickRecordMs171=0;while(fixed>=1/60){step(1/60);const tickStart171=performance.now();krRecord163.tick();tickRecordMs171+=performance.now()-tickStart171;fixed-=1/60;steps171++;}const physicsMs170=performance.now()-physicsStart170;
-if(sizePending){sizePending=false;resize()}const time=performance.now();stepPeer170(dt);if(duo)split(dt);else{beginLens(dt);render(dt);finishLens(dt)}
-const renderMs170=performance.now()-time;krRecord163.capture(now);let duration=performance.now()-time;
+steps172=steps171;accepted172=dt;if(sizePending){sizePending=false;resize()}const time=performance.now();gpuBegin172();stepPeer170(dt);if(duo)split(dt);else{beginLens(dt);render(dt);finishLens(dt)}
+gpuEnd172();const renderMs170=performance.now()-time;krRecord163.capture(now);let duration=performance.now()-time;
 fpsCount++;fpsAccum+=raw;if(fpsAccum>=.7){fps=fpsCount/fpsAccum;if(quality==="auto"&&phase==="run"&&drivingTime>2){if(fps<30&&autoScale>.48){autoScale=Math.max(.48,autoScale-.065);sizePending=true}else if(fps>51&&autoScale<.90){autoScale=Math.min(.90,autoScale+.025);sizePending=true}}fpsCount=0;fpsAccum=0;}
 if(phase==="run")drivingTime+=dt;
 const hudStart170=performance.now();if(phase==="run"||phase==="burn"){if(now-lastHUD>95){if(duo)dualHUD();else{updateHUD();tips()}if(lab)$(duo?"goal0":"airTip").textContent="BENCHMARK · "+Math.ceil(20-lab.time)+" s";soundTick();lastHUD=now}if(!duo){const interval171=Math.abs(player.speed)>40?49:Math.abs(player.speed)<1?130:75,age171=now-lastMap;if(age171>interval171&&(performance.now()-workStart<9.5||age171>interval171+30||navTime<0)){drawMap(Math.min(.1,age171/1000));lastMap=now}}}
 if(lab)sample(raw);krRecord163.framePerf170(raw,physicsMs170,renderMs170,duration-renderMs170,performance.now()-hudStart170,steps171,tickRecordMs171);workTime+=.12*(performance.now()-workStart-workTime);benchmark={frames:benchmark.frames+1,draws,triangles,groundTriangles:groundDrawn159,groundCalls:groundCalls159,groundTotal:groundGPU?groundGPU.n/3:0,groundChunks:groundGPU?.chunks||0,roadCache:roadFine159.size,ms:duration,fps:Math.round(fps),width:canvas.width,height:canvas.height};
-requestAnimationFrame(frame);}catch(e){console.error(e);$("error").style.display="grid";$("errorText").textContent=String(e.message||e);}finally{padFrame170=null}}
+requestAnimationFrame(frame);}catch(e){console.error(e);$("error").style.display="grid";$("errorText").textContent=String(e.message||e);}finally{padFrame170=null;const kind=document.hidden?'hidden':showing?'overview':phase;
+ const cost=performance.now()-entered172;
+ time172(now,entered172,kind,pre172,cost,accepted172,steps172);
+ krRecord163.clock172(now,entered172,kind,pre172,cost,accepted172,steps172)}}
 canvas.addEventListener("webglcontextrestored",()=>window.location.reload());canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();$("error").style.display="grid";$("errorText").textContent="Graphics context was lost. Close other browser tabs, then reload this file."});
 Object.defineProperty(window,"gameStatus",{get:()=>({phase,mode,position:{x:player.x,z:player.z,y:player.y,yaw:player.yaw,vy:player.vy},speed:player.speed,nos,hp,drift,lateralSlip:player.lateralSlip||0,gripBlend:1-(player.slide||0),money,trips,fareState,countdown,rider:{...rider},benchmark:{...benchmark},jointCount,bagCount,bottleCount,ramps:ramps.length,damage:player.damage,mapYaw,mapZoom,boost,driftScore:Math.floor(driftScore),npcs:npcs.map(n=>({id:n.id,x:n.x,z:n.z,fallen:n.fallen,interacted:n.interacted})),pickups:pickups.filter(q=>q.ready<=runTime).length,hunt:hunting()?{gun:guns150[hunt.gun],kills:hunt.kills,shots:hunt.shots,moons:hunt.live.map(m=>[m.name,m.hp,m.state])}:null,world:{roads:edges.length,km:lengthKm,blocks:city.length,colliders:obstacles.length},target:{...(fareState==="pickup"?pickup:destination)}})});
 
@@ -4054,7 +4100,7 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.7.1 Aerial Precision & Performance';
+ const MAX_MS=45*60*1000,VERSION='1.7.2 Frame Pacing';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
@@ -4071,10 +4117,10 @@ const krRecord163=(()=>{
   const running=!!session?.active,ready=!!session&&!running,playing=phase!=='menu';
   const parent=playing?floating:menuToolbar;if(bar.parentElement!==parent)parent.append(bar);
   floating.style.display=playing?'block':'none';
-  toggle.textContent=running?'■ Stop recording':'● Start recording';toggle.disabled=mediaEnding||saving;
+  label172(toggle,running?'■ Stop recording':'● Start recording');toggle.disabled=mediaEnding||saving;
   save.disabled=!ready||mediaEnding||saving;
-  save.textContent=saving?'Preparing ZIP…':'Save recording';
-  const t=Math.floor(ms()/1000);status.textContent=running?'● '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+(session.video?' · Video + log':' · LOG ONLY: '+(session.videoError||'video unavailable')):mediaEnding?'Finalizing video…':notice||(ready?'Ready to save ZIP':'Local game video + DS4 log');
+  label172(save,saving?'Preparing ZIP…':'Save recording');
+  const t=Math.floor(ms()/1000);label172(status,running?'● '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+(session.video?' · Video + log':' · LOG ONLY: '+(session.videoError||'video unavailable')):mediaEnding?'Finalizing video…':notice||(ready?'Ready to save ZIP':'Local game video + DS4 log'));
  }
  function fresh(){
   session={schema:'karachi-rush-playtest-v1',version:VERSION,startedAt:performance.now(),startedISO:new Date().toISOString(),active:true,video:false,initial:{gameMode:mode,carId:player.carId,carName:spec(player).name,renderer:lite?'2D fallback':'WebGL',quality,viewport:[innerWidth,innerHeight],canvas:[canvas.width,canvas.height],controllerBinding:Array.from(cfg.bind),triggerSettings:{dead:cfg.dead,steer:cfg.steer,tap:cfg.tap,instant:cfg.instant},aimAssist:$('assist158').value,lensSetting:opts.blur,reducedMotion:reduce162.matches},inputFrameColumns:['ms','gameSeconds','phase','mode','controllers','mapped'],controllerButtonColumns:['value','pressed','touched'],hapticColumns:['ms','gameSeconds','gamepadIndex','durationMs','strongMagnitude','weakMagnitude'],mappedColumns:buttons,tickColumns:physics,inputFrames:[],ticks:[],haptics:[],transitions:[]};
@@ -4084,7 +4130,8 @@ const krRecord163=(()=>{
  function line(text,x,y,size=14,color='#fff'){ctx.font='600 '+size+'px system-ui,sans-serif';ctx.fillStyle=color;ctx.fillText(String(text??''),x,y)}
  function paint(){
   if(!ctx||!vid)return;const W=vid.width,H=vid.height;ctx.fillStyle='#0b1622';ctx.fillRect(0,0,W,H);
-  if(phase==='menu'){line('KARACHI RUSH — RECORDING',20,36,22,'#ffd34d');line('Start your game to capture the playthrough.',20,64,15)}
+  if(showing&&phase==='run'){const size=Math.min(W,H);ctx.drawImage($('overview'),(W-size)/2,0,size,size)}
+  else if(phase==='menu'){line('KARACHI RUSH — RECORDING',20,36,22,'#ffd34d');line('Start your game to capture the playthrough.',20,64,15)}
   else{
    // The render canvas is copied directly after drawing, before WebGL can discard its framebuffer.
    ctx.drawImage(canvas,0,0,W,H);
@@ -4167,8 +4214,12 @@ const krRecord163=(()=>{
  function rawFrame(now){
   sync();if(!session?.active)return;
   if(ms()>=MAX_MS){stop('45-minute recording limit');return}
-  const pads=readPads().map(snapshotPad170);
-  session.inputFrames.push([ms(),round(runTime),phase,mode,pads,buttons.map(k=>typeof input[k]==='boolean'?+input[k]:finite(input[k]))]);phaseEvent();
+  const src=readPads(),pads=src.map(snapshotPad170),prev=session.inputFrames.at(-1);
+  let mapped=prev?.[5],same=!!mapped;
+  for(let j=0;j<buttons.length&&same;j++){const val=input[buttons[j]];if(mapped[j]!== (typeof val==='boolean'?+val:finite(val)))same=false}
+  if(!same)mapped=buttons.map(k=>typeof input[k]==='boolean'?+input[k]:finite(input[k]));
+  const stable=prev&&prev[4].length===pads.length&&pads.every((p,i)=>p===prev[4][i]);
+  session.inputFrames.push([ms(),round(runTime),phase,mode,stable?prev[4]:pads,mapped]);phaseEvent();
   if(phase==='menu'||phase==='pause'){if(phase==='menu'&&session.video&&now-lastCapture>1000){lastCapture=now;paint()}}else if(phase==='over'&&!session.video)stop('session ended')
  }
  function tick(){
@@ -4187,7 +4238,26 @@ const krRecord163=(()=>{
   if(++perfFrame170%6&&raw<.025)return;
   session.framePerf170.push([ms(),raw*1000,physics,render,capture,hud,tileMs170,tileBuilds170,tileHits170,draws,triangles,parkedBytes170,blurTier170,steps,tickRecord,cityWork171,cityUploads171,cityCanceled171,cityPrefetch171,routeCalls171,routeMs171,mapCacheHits171,roadCacheHits171,routeDeferrals171].map(round));
  }
- return {rawFrame,tick,rumble,capture,framePerf170}
+  let painted172=-1,prevStart172=0,prevRaf172=0,prevKind172='';
+ function mapFrame172(now){
+  if(!session?.active||!session.video||now-lastCapture<1000/30)return;
+  if(painted172===revision172&&now-lastCapture<1000)return;
+  capture(now);painted172=revision172
+ }
+ function clock172(raf,start,kind,pre,cost,dt,steps){
+  if(!session?.active)return;
+  if(!session.clock172){
+   session.clock172=[];session.clockColumns172=['elapsedMs','rafDeltaMs','callbackDeltaMs','state','inputUiMs','totalCpuMs','acceptedMs','steps','debtMs','mapDrawMs','lastGpuMs'];
+   prevStart172=start;prevRaf172=raf;prevKind172='';
+  }
+  const gap=start-prevStart172,interval=raf-prevRaf172;
+  // Preserve transitions, hot frames and periodic context alongside the full raw log.
+  if(kind!==prevKind172||gap>20||interval>20||cost>10||session.inputFrames.length%12===0)
+   session.clock172.push([ms(),round(interval),round(gap),kind,round(pre),round(cost),round(dt*1000),steps,round(fixed*1000),round(panMs172),round(gpuMs172)]);
+  prevKind172=kind;prevRaf172=raf;prevStart172=start
+ }
+
+ return {rawFrame,tick,rumble,capture,framePerf170,clock172,mapFrame172}
 })();
 
 
