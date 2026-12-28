@@ -1018,7 +1018,7 @@ function glow173(a){gl.uniform1f(sceneUniform159.emissive173,a)}
 function drawRear173(p,b){const state=rearState173(p);glow173(state.brake?1:.32);draw(rear173.tail,b);if(state.reverse){glow173(.85);draw(rear173.reverse,b)}glow173(0)}
 function carAt(obj){const b=bodyPose173(obj);if(obj===player||obj.online174||obj===net158?.peer&&net158.mp174){
  const g=obj===player?(hunting()?hunt.gun:0):clamp(obj.gun12||0,0,6);draw(gunModels[g],gunPose173(obj,b));
- if(obj.beam?.until>runTime&&obj.beam.visual173){const tip=barrelTip173(obj,g,b,obj.beam.index173||0);glow173(1);draw(sparkGPU,model(tip.x,tip.y,tip.z,0,1.5));glow173(0)}
+ if(obj.beam?.until>runTime&&obj.beam.visual173){const tip=barrelTip173(obj,obj.beam.gun176??g,b,obj.beam.index173||0);glow173(1);draw(sparkGPU,model(tip.x,tip.y,tip.z,0,1.5));glow173(0)}
  }const damage=obj.damage||0;
 if(obj.effects&&active147(obj,6))draw(ringGPU,model(obj.x,obj.y+.45,obj.z,0,2.4,1,2.4));drawGlider168(obj,b);if(obj.carId!==undefined&&body162(obj,b))return;if(obj.carId!==0&&obj.braking&&obj.speed>=-.3)for(let i of [-1,1])draw(stopLamp,mult(b,model(i*.54,.69,-2.16)));if(obj.online174)glow173(peerNight175());draw(duo&&(obj===player||obj===other())?(paints158[$(obj.blue?"paint159":"paint158").selectedIndex]||carGPU):obj.color!==undefined?(paints158[obj.color]||carGPU):obj===player&&!duo&&paints158[$("paint158").selectedIndex]?paints158[$("paint158").selectedIndex]:obj.blue?blueCar:damage>.09?damagedCars[obj.damageSide||0][Math.min(2,Math.floor(damage*3))]:carGPU,b);if(obj.online174)glow173(0);
 if(obj.carId===0)drawRear173(obj,b);
@@ -2458,6 +2458,47 @@ const rippleMesh=new Mesh();
 for(let i=-12;i<=12;i++)for(let j=-8;j<=8;j++)rippleMesh.flat(i*8+3*Math.sin(i+4*j),0,j*10+3*Math.cos(j+i*7),1.6+.8*Math.cos(i-j),.13,'#70bdc4');
 const ripples156=rippleMesh.upload();
 const fishGPU=schoolGPU.upload(),sharkGPU=beastGPU.upload(),rotorGPU=rotor.upload(),traceGPU=beam156.upload(),bedGPU=bed.upload();
+const traceCore176=new Mesh(),traceHalo176=new Mesh();
+traceCore176.box(0,0,0,.044,.044,1,'#e4fff5');
+traceHalo176.box(0,0,0,.125,.125,1,'#153d35');
+const traceCoreGPU176=traceCore176.upload(),traceHaloGPU176=traceHalo176.upload();
+function beamSegment176(p){
+ const b=p.beam;if(!b||!b.visual173||b.until<=runTime||!b.to173)return null;
+ const tip=barrelTip173(p,b.gun176??p.gun12??0,bodyPose173(p),b.index173||0),end=b.to173;
+ const dx=end.x-tip.x,dy=end.y-tip.y,dz=end.z-tip.z,len=Math.hypot(dx,dy,dz);
+ if(!(len>.025&&len<280)||![tip.x,tip.y,tip.z,end.x,end.y,end.z].every(Number.isFinite))return null;
+ const aimYaw=Number.isFinite(b.yaw)?b.yaw:p.fireYaw,aimPitch=Number.isFinite(b.pitch)?b.pitch:p.firePitch;if(Number.isFinite(aimYaw)&&Number.isFinite(aimPitch)){const dir=vector157(aimYaw,aimPitch);if(dx*dir[0]+dy*dir[1]+dz*dir[2]<=.02)return null}
+ // The single cosmetic pulse never changes the existing collision endpoint.
+ return {tip,end,len,yaw:Math.atan2(dx,dz),pitch:Math.atan2(dy,Math.hypot(dx,dz)),age:clamp((b.until-runTime)/.085,0,1)}
+}
+function beamCars176(p){return duo?[p,other()]:[p,...onlinePeers174()]}
+function renderBeams176(p){
+ const segments=[];for(const a of beamCars176(p)){if(dist(a,p)>visibleRange)continue;const b=beamSegment176(a);if(!b)continue;segments.push(b)}
+ if(!segments.length)return;
+ // Small additive halo, depth-tested but not depth-writing. Preserve framebuffer
+ // alpha because it is used as the lens-history mask; no fullscreen bloom pass.
+ gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE,gl.ZERO,gl.ONE);gl.depthMask(false);glow173(.44);
+ for(const b of segments){const a=b.tip,z=b.end,k=.65+.35*b.age;draw(traceHaloGPU176,model((a.x+z.x)/2,(a.y+z.y)/2,(a.z+z.z)/2,b.yaw,k,k,b.len,0,-b.pitch))}
+ gl.disable(gl.BLEND);gl.depthMask(true);glow173(.94);
+ for(const b of segments){const a=b.tip,z=b.end;draw(traceCoreGPU176,model((a.x+z.x)/2,(a.y+z.y)/2,(a.z+z.z)/2,b.yaw,1,1,b.len,0,-b.pitch))}
+ glow173(0);
+}
+function renderBeams2D176(g,p,zoom){
+ g.save();g.lineCap='round';
+ for(const a of beamCars176(p)){const b=beamSegment176(a);if(!b)continue;g.beginPath();g.moveTo(b.tip.x,b.tip.z);g.lineTo(b.end.x,b.end.z);g.strokeStyle='rgba(74,239,185,.36)';g.lineWidth=4.0/zoom;g.stroke();g.strokeStyle='#effff1';g.lineWidth=1.65/zoom;g.stroke()}
+ g.restore()
+}
+function traceWire176(p){
+ const b=p.beam;if(!b?.to173||!Number.isSafeInteger(b.serial176)||runTime>b.until+.32)return null;
+ const round=v=>Math.round(v*100)/100;return [b.serial176,round(b.to173.x),round(b.to173.y),round(b.to173.z),b.gun176??p.gun12??0,Math.max(0,(b.index173||0)%6)]
+}
+function peerTrace176(slot,s,p){
+ const t=s.trace176,previous=slot.peer?.beam;
+ if(Array.isArray(t)&&t.length===6&&t.every(Number.isFinite)&&Number.isSafeInteger(t[0])&&t[0]>0&&Number.isInteger(t[4])&&t[4]>=0&&t[4]<=6&&Number.isInteger(t[5])&&t[5]>=0&&t[5]<6&&Math.hypot(t[1]-p.x,t[2]-p.y,t[3]-p.z)<280){
+  if(t[0]>(slot.traceSeq176||0)){slot.traceSeq176=t[0];return {until:runTime+.085,visual173:true,index173:t[5],gun176:t[4],to173:{x:t[1],y:t[2],z:t[3]},serial176:t[0]}}
+ }
+ return previous?.until>runTime?previous:null
+}
 const course156=[[-580, -352, -6],[-705,-368,-13],[-844,-362,-22],[-995,-365,-13],[-1120,-465,-5]];
 function waterStep(p,dt,up,down,hand,turn,pressed){
  const t=tune162(p);p.pods=smooth(p.pods||0,p.depthMode?1:0,9,dt);
@@ -2531,7 +2572,7 @@ function oceanRender(p,cam,vp){
  for(let j=0;j<5;j++){let [x,z,y]=course156[j];if(Math.hypot(p.x-x,p.z-z)<80)draw(ringGPU,model(x,y,z,Math.PI/2,6,6,6,0,Math.PI/2))}
  for(let i=0;i<9;i++){let t=(runTime*1.4+i/9)%1;draw(sparkGPU,model(p.x-p.vx*t*.3+Math.sin(i*7),p.y+t*3,p.z-p.vz*t*.3-.7,i,.08+t*.07))}
  }
- for(let a of duo?[p,other()]:[p])if(a.beam&&a.beam.until>runTime){let b=a.beam;draw(traceGPU,model(b.x,b.y,b.z,b.yaw,1,1,b.len,0,-b.pitch))}
+ // The shot pulse is drawn once, from its visible barrel, after scene geometry.
 }
 function range157(){return [165,135,57,147,245,125,105][hunting()?hunt.gun:0]||165}
 function cursor156(p){
@@ -2604,7 +2645,17 @@ function lockUV173(p,m,k=targetKind175(m)){
  if(w<=.1)return null;return lensScreenUV(.5+.5*(vm[0]*x+vm[4]*y+vm[8]*z)/(w*T*aspect),.5-.5*(vm[1]*x+vm[5]*y+vm[9]*z)/(w*T))
 }
 function aimLabel175(){const strength=+($('assist158')?.value||0);return !pad||!strength?'MANUAL':strength>=.6?'STRONG AIM':strength>=.4?'PARTIAL AIM':'LIGHT AIM'}
-function releaseLock173(p,delay=0){p.lock173=null;p.lockKind175='';p.lockStrong173=0;p.lockUntil173=runTime+delay;if(hunting()){hunt.target=null;hunt.lock=false}}
+function releaseLock173(p,delay=0){
+ // Continue manual orbit from the *rendered* camera rather than an old raw-stick heading.
+ if(p.lockCamera175&&p.camera163){p.az157=p.camera163.lookYaw;p.el157=p.camera163.lookPitch}
+ p.lockCamera175=false;p.lock173=null;p.lockKind175='';p.lockStrong173=0;p.lockUntil173=runTime+delay;p.lockWindow175=0;
+ if(hunting()){hunt.target=null;hunt.lock=false}
+}
+function lockCameraGoal175(p,k){
+ const t=p.lock173;if(!targetAlive175(t,k))return null;
+ // This is a game camera direction only. Existing contact and damage remain unchanged.
+ return cameraDir163(t.x-p.x,targetY175(t,k)-p.y-Math.min(muzzle162(p),1.6),t.z-p.z)
+}
 function visibleTarget175(p,t,k){
  const o={x:p.x,y:p.y+muzzle162(p),z:p.z},dy=targetY175(t,k)-o.y,d=[t.x-o.x,dy,t.z-o.z],r=Math.hypot(...d);
  if(!(r>.1&&r<=range157()))return false;
@@ -2615,15 +2666,20 @@ function combatLock173(p,dt){
  const down=!!input.fire,edge=down&&!p.fireEdge174;p.fireEdge174=down;
  // Practice stays a manual, genuinely measurable range, not a score exploit.
  if(!pad||strength<.4||phase!=='run'||(hunting()&&countdown>0)||p.wet||p.radial||p.tri||activeRange174(p)||onlineGroup174()?.eliminated||onlineGroup174()?.winner){if(p.lock173)releaseLock173(p);return}
- const cone=strength>=.6?.18:.118,hold=strength>=.6?.85:.52;
+ const cone=strength>=.6?.215:.155,hold=strength>=.6?.85:.60;
+ if(edge)p.lockWindow175=runTime+(strength>=.6?.38:.30);
+ if(!down)p.lockWindow175=0;
  const [u,v]=cursor156(p),aspect=(duo?viewW:canvas.width)/Math.max(1,duo?viewH:canvas.height);
  if(p.lock173){
   const old=p.lock173,k=p.lockKind175,uv=lockUV173(p,old,k),r=space150(p,old);
-  if(!down||stick>.60||runTime>=(p.snapUntil174||0)||!uv||r>range157()||Math.hypot((uv[0]-u)*aspect,uv[1]-v)>cone*1.7){releaseLock173(p);return}
+  if(!down||stick>.30||input.back||keys.KeyV||runTime>=(p.snapUntil174||0)||!uv||r>range157()||Math.hypot((uv[0]-u)*aspect,uv[1]-v)>cone*1.7){releaseLock173(p);return}
   if(runTime>=(p.lockSightAt175||0)){p.lockSightAt175=runTime+.065;if(!visibleTarget175(p,old,k)){releaseLock173(p);return}}
   if(hunting()){hunt.target=k==='moon'?old:null;hunt.lock=true}return
  }
- if(!edge||stick>.60||runTime<(p.lockUntil173||0))return;
+ // A press authorizes one short acquisition opportunity, even if the player finishes
+ // lining up a few frames after pressing fire. No indefinite search or reacquisition.
+ if(!down||stick>.30||input.back||keys.KeyV||runTime>=(p.lockWindow175||0)||runTime<(p.lockUntil173||0))return;
+ if(runTime<(p.lockSearchAt175||0)&&!edge)return;p.lockSearchAt175=runTime+.045;
  const choices=[];
  for(const [m,k] of targets175()){
   const r=space150(p,m);if(r>range157()||r<1)continue;
@@ -2635,7 +2691,7 @@ function combatLock173(p,dt){
  choices.sort((a,b)=>a.score-b.score);
  // Expensive exact visibility only for the four best screen-space candidates.
  for(const {m,k} of choices.slice(0,4))if(visibleTarget175(p,m,k)){
-  p.lock173=m;p.lockKind175=k;p.snapUntil174=runTime+hold;p.lockSightAt175=runTime+.065;
+  p.lock173=m;p.lockKind175=k;p.snapUntil174=runTime+hold;p.lockSightAt175=runTime+.065;p.lockWindow175=0;
   if(hunting()){hunt.target=k==='moon'?m:null;hunt.lock=true}break
  }
 }
@@ -2650,13 +2706,25 @@ function aimStep157(p,dt){
   const look=cameraDir163(chase.at[0]-chase.eye[0],chase.at[1]-chase.eye[1],chase.at[2]-chase.eye[2]);
   s=p.camera163={yaw:d[0],pitch:d[1],arm:Math.hypot(...v),lookYaw:look[0],lookPitch:look[1],fov:chase.fov,weight:0}
  }
+ // Drop an assisted camera before integrating a meaningful manual override. This
+ // avoids a one-frame tug of war and preserves the current rendered orientation.
+ const manualMagnitude175=Math.hypot(input.x||0,input.y||0);
+ if(p.lock173&&(!input.fire||manualMagnitude175>.30||back||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,p.lockKind175)||activeRange174(p)||p.wet))releaseLock173(p);
+ const goal175=pad&&!back&&p.lock173?lockCameraGoal175(p,p.lockKind175):null;
  if(manual&&!back){
   p.look159=runTime;
   p.combatHold8=!!(pad&&hunting());
   if(!p.free157){p.az157=s.lookYaw;p.el157=s.lookPitch;p.aimUntil=0;}
   p.free157=true;
  }else if(p.free157&&runTime-(p.look159||0)>(p.combatHold8?4:.42)){if(p.combatHold8&&!back)s.returnAge9=0;p.free157=false;p.preview157=0;}
- if(p.free157&&!back){
+ if(goal175){
+  p.lockCamera175=true;p.free157=true;p.look159=runTime;p.combatHold8=!!(pad&&hunting());
+  // A fast exponential orbit follows the assisted subject; hard right-stick
+  // movement already released above. Bound the orbit to preserve chase geometry.
+  const a=1-Math.exp(-22*dt),lim=5.8*dt;
+  p.az157=angle(p.az157+clamp(angle(goal175[0]-p.az157)*a,-lim,lim));
+  p.el157=clamp(p.el157+clamp((goal175[1]-p.el157)*a,-lim,lim),-80*Math.PI/180,85*Math.PI/180);
+ }else if(p.free157&&!back){
   const gain174=assist158(p,dt);
   p.az157=angle(p.az157+input.x*gain174*dt*Math.PI*210/180);
   p.el157=clamp(p.el157-input.y*gain174*dt*Math.PI*150/180,-80*Math.PI/180,85*Math.PI/180);
@@ -2707,9 +2775,10 @@ function aimStep157(p,dt){
  }
  // Look at the actual chase point even after boom collision. Manual sight remains centre-screen.
  let [ly,lp]=cameraDir163(chase.at[0]-eye[0],chase.at[1]-eye[1],chase.at[2]-eye[2]);
- if(active){ly=p.az157;lp=p.el157}
+ if(goal175&&active){const t=p.lock173;[ly,lp]=cameraDir163(t.x-eye[0],targetY175(t,p.lockKind175)-eye[1],t.z-eye[2])}
+ else if(active){ly=p.az157;lp=p.el157}
  // Keep the horizon outside the singular vertical view; smooth recenter from the current ray.
- const lookRate=active?32:easing?10*fade9:18;
+ const lookRate=goal175?24:active?32:easing?10*fade9:18;
  s.lookYaw=angle(s.lookYaw+clamp(angle(ly-s.lookYaw)*(1-Math.exp(-lookRate*dt)),-(active?5:back?6:4.8)*dt,(active?5:back?6:4.8)*dt));
  s.lookPitch=clamp(smooth(s.lookPitch,lp,lookRate,dt),-1.48,1.48);
  const shake=active?0:opts.shake/100*clamp(screenShake,0,.9)*.016;
@@ -2829,8 +2898,8 @@ function shoot156(dt){
  if(h&&target&&h.moons.includes(target)){h.direct157=(h.direct157||0)+1;impact=Math.max(impact,.18)}
  p.next156=t+[.24,.095,.72,.065,1.15,.17-.115*(h?.heat||0),.42][g]*(active147(p,20)?.62:1);
  const shotIndex=h?.shots||0,tip=barrelTip173(p,g,bodyPose173(p),shotIndex),end={x:o.x+d[0]*L,y:o.y+d[1]*L,z:o.z+d[2]*L};
- p.gun12=g;p.beam={x:o.x+d[0]*L/2,y:o.y+d[1]*L/2,z:o.z+d[2]*L/2,yaw:p.fireYaw,pitch:p.firePitch,len:L,until:t+.085,visual173:true,index173:shotIndex,origin173:tip,to173:end};
- if(h){h.tap=false;if(!practiceShot174)h.shots++;h.aim=p.fireYaw;h.pitch=p.firePitch;h.kick=t+.09;h.fireAt=p.next156;fx150(g);if((end.x-tip.x)*d[0]+(end.y-tip.y)*d[1]+(end.z-tip.z)*d[2]>.05)line150(tip,end)}
+ p.gun12=g;p.traceSeq176=(p.traceSeq176||0)+1;p.beam={x:o.x+d[0]*L/2,y:o.y+d[1]*L/2,z:o.z+d[2]*L/2,yaw:p.fireYaw,pitch:p.firePitch,len:L,until:t+.085,visual173:true,index173:shotIndex,origin173:tip,to173:end,gun176:g,serial176:p.traceSeq176};
+ if(h){h.tap=false;if(!practiceShot174)h.shots++;h.aim=p.fireYaw;h.pitch=p.firePitch;h.kick=t+.09;h.fireAt=p.next156;fx150(g)}
  impact=Math.max(impact,.13);wound156(target,[18,9,Math.round(86-1.25*L),5,95,6,24][g]);
  if(g===2&&!practiceShot174)for(let j of [-2,-1,1,2]){let a=p.fireYaw+j*.082,b=p.firePitch+(j%2)*.05;wound156(contact156(o,[Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)],35)[0],30)}
 
@@ -3306,7 +3375,7 @@ function overhead(){
  for(let s of [-1,1]){rect(s*.66,1.94,.45,.18,"#fffee4");rect(s*.71,-1.95,.32,.18,rearState173(p).brake?"#ff2638":"#a92e37");if(rearState173(p).reverse)rect(s*.43,-1.95,.20,.16,"#fff7e4");rect(s,1,.26,.25,"#111c21")}
  });
  if(p.wet){dot(shark.x,shark.z,3,"#fe8055");for(let f of fish)dot(f.x,f.z,.52,"#ffdf84")}if(duo)dot(other().x,other().z,2.1,paintColor159(other())[0]);
- for(const guest of onlinePeers174()){if(peerNight175()>.10)dot(guest.x,guest.z,4,'#67ddff36');pose(guest,()=>{if(guest.carId===0&&guest.wing168>.008){for(const side of [-1,1])rect(side*(1.1+guest.wing168*.6),-.15,1.89*guest.wing168,1.25,"#657780")}rect(0,0,2.45,5.3,paintColor159(guest)[0]);rect(0,1,2,.9,"#1c343e")})}if(hunting()){
+ for(const guest of onlinePeers174()){if(peerNight175()>.10)dot(guest.x,guest.z,4,'#67ddff36');pose(guest,()=>{if(guest.carId===0&&guest.wing168>.008){for(const side of [-1,1])rect(side*(1.1+guest.wing168*.6),-.15,1.89*guest.wing168,1.25,"#657780")}rect(0,0,2.45,5.3,paintColor159(guest)[0]);rect(0,1,2,.9,"#1c343e")})}renderBeams2D176(g,p,zoom);if(hunting()){
  for(let m of hunt.live)if(m.hp&&dist(m,p)<range){dot(m.x,m.z,3.4,tint150[m.k]);dot(m.x,m.z,2.83,"#f3dfbf");for(let s of [-1,1])dot(m.x+s,m.z+.7,.68,"#34102a");dot(m.x,m.z-1,.72,"#431419")}
  overlay150(null,zoom)
  }else if(rider.active&&dist(rider,p)<range){let x=rider.x,z=rider.z;dot(x,z,5,"#ff583347");dot(x,z,3.3,"#e6d7b4");for(let s of [-1,1]){dot(x+s*1.2,z+.75,.71,"#201617");dot(x+s*1.2,z+.75,.24,"#ff2929")}dot(x,z-1,.92,"#36191b")}
@@ -3361,6 +3430,7 @@ for(const n of npcs)if(dist(n,p)<Math.min(110,visibleRange)){if(n.fallen>0){draw
 
 if(phase==="burn"||phase==="over"&&fireTick>0){const M=model(p.x,p.y,p.z,p.yaw);for(let i=0;i<10;i++)draw(flameGPU,mult(M,model(Math.sin(i*4)*.85,.7+(i%3)*.3,Math.cos(i*2.3)*1.7,i,1.4,1.2+Math.sin(performance.now()*.02+i)*.4,1.3)))}
 for(let part of particles)if(part.y>0){let scale=part.type==="dust"?.62:part.type==="smoke"?1.1+(1-part.life)*1.0:1;draw(part.type==="dust"?dirtGPU:part.type==="smoke"?smokeGPU:sparkGPU,model(part.x,part.y,part.z,part.vx,scale,.9*scale,scale))}
+ renderBeams176(p);
 }
 function district(){if(player.wet)return player.depthMode?'ARABIAN SEA · SUB':'ARABIAN SEA · SKIM';let p=player,s=nearestRoad(p.x,p.z);return dist(p,spawn)<220?"DO DARYA · PHASE 8":s.e.name||"DHA · KARACHI"}
 function updateHUD(){rangeHud174(player);groupHUD174();rack147("rack",player);let p=player,t=duo?target():fareState==="pickup"?pickup:destination,d=dist(p,t),a=angle(Math.atan2(t.x-p.x,t.z-p.z)-p.yaw);
@@ -3533,7 +3603,7 @@ syncPanel();
 $("padReset").onclick=()=>{cfg=JSON.parse(JSON.stringify(defaults));classic153(cfg);clearCross();savePad();syncPanel()};
 $("connectPad").onclick=$("pausePad").onclick=()=>{panel.showModal();paintAt=0};
 $("padDone").onclick=()=>panel.close();
-function resetView(hard=false){if(player){if(hard||phase!=="run"){player.sight157=null;player.camera163=null}player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;player.lock173=null;player.lockKind175='';player.damageLabelUntil175=0;player.hitCueUntil174=0;player.frictionTarget175=null;player.lockUntil173=runTime+.18;player.fireEdge174=false;player.assistGain174=1;}orbit=tilt=freeUntil=0;camReady=false}
+function resetView(hard=false){if(player){if(hard||phase!=="run"){player.sight157=null;player.camera163=null}player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;player.lock173=null;player.lockKind175='';player.lockCamera175=false;player.lockWindow175=0;player.lockSearchAt175=0;player.damageLabelUntil175=0;player.hitCueUntil174=0;player.frictionTarget175=null;player.lockUntil173=runTime+.18;player.fireEdge174=false;player.assistGain174=1;}orbit=tilt=freeUntil=0;camReady=false}
 // DS4 grip signals: strong, weak, spatial period (metres). Indexed by surface147.
 const roads12=[[.015,.05,6],[.045,.10,1.9],[.065,.04,9],[.10,.16,3.6],[.16,.23,2.6],[.14,.085,5.2]];
 const shots12=[[.16,.64,49],[.10,.48,38],[.66,.79,100],[.06,.39,31],[.78,.52,130],[.12,.43,33],[.26,.66,68]];
@@ -4368,7 +4438,7 @@ function groupHuntStep174(dt){
 }
 function groupSnapshot174(n){
  const p=player,r=x=>Math.round((Number.isFinite(x)?x:0)*1000)/1000;
- return {seq:++n.sendSeq,plate:p.plate,name:cleanNick175($('nickname175').value),nos:Math.round(clamp(nos,0,100)),car:[r(p.x),r(p.y),r(p.z),r(p.yaw),$('paint158').selectedIndex],vel:[r(p.vx),r(p.vy),r(p.vz)],air:[+!!p.flight,...(p.flight?.q||poseQ(p)).map(r),r(p.wing168),r(p.pitch),r(p.roll)],visual:[r(p.speed),r(p.steer),r(p.spin),r(p.rearSpin),r(p.fireYaw??p.yaw),r(p.firePitch),hunt?.gun||0,+!!p.boosting,+!!p.brakeLamp173,r(p.thrust),+!!(p.beam?.until>runTime),r(p.damage)],hp,life:n.life,ackDamage:n.ackDamage||0,dead:n.eliminated?1:0,hits:n.host?[]:n.hits.slice(0,64)}
+ return {seq:++n.sendSeq,plate:p.plate,name:cleanNick175($('nickname175').value),nos:Math.round(clamp(nos,0,100)),car:[r(p.x),r(p.y),r(p.z),r(p.yaw),$('paint158').selectedIndex],vel:[r(p.vx),r(p.vy),r(p.vz)],air:[+!!p.flight,...(p.flight?.q||poseQ(p)).map(r),r(p.wing168),r(p.pitch),r(p.roll)],visual:[r(p.speed),r(p.steer),r(p.spin),r(p.rearSpin),r(p.fireYaw??p.yaw),r(p.firePitch),hunt?.gun||0,+!!p.boosting,+!!p.brakeLamp173,r(p.thrust),+!!(p.beam?.until>runTime),r(p.damage)],trace176:traceWire176(p),hp,life:n.life,ackDamage:n.ackDamage||0,dead:n.eliminated?1:0,hits:n.host?[]:n.hits.slice(0,64)}
 }
 const validGroup174=(q,n,limit=100000)=>Array.isArray(q)&&q.length===n&&q.every(x=>Number.isFinite(x)&&Math.abs(x)<limit);
 function usableState174(s){return s&&Number.isSafeInteger(s.seq)&&s.seq>0&&validGroup174(s.car,5)&&s.car[0]>-7400&&s.car[0]<2000&&s.car[2]>-800&&s.car[2]<9500&&s.car[1]>-100&&s.car[1]<3000&&validGroup174(s.vel,3)&&validGroup174(s.air,8)&&validGroup174(s.visual,12)}
@@ -4378,8 +4448,8 @@ function updateGroupPeer174(n,m,s){
  let p={id:m.id,online174:true,alive:m.alive,carId:0,plate:m.plate,x,y,z,yaw,color:clamp(color|0,0,3),speed:v[0],steer:clamp(v[1],-1,1),spin:v[2],rearSpin:v[3],fireYaw:v[4],firePitch:clamp(v[5],-1.5,1.5),gun12:clamp(v[6]|0,0,6),boosting:!!v[7],brakeLamp173:!!v[8],thrust:clamp(v[9],0,1),beam:v[10]?{until:runTime+.25,visual173:true,index173:0}:null,damage:clamp(v[11],0,1),hp:m.hp,name175:cleanNick175(s.name),nos175:Number.isFinite(s.nos)?clamp(s.nos,0,100):null,pitch,roll,wing168:clamp(wing,0,1),wingPrev168:clamp(wing,0,1),vx170:s.vel[0],vy170:s.vel[1],vz170:s.vel[2],vx:s.vel[0],vy:s.vel[1],vz:s.vel[2],effects:[]};
  if(air===1&&len>.5&&len<1.5)p.flight={q:[qx/len,qy/len,qz/len,qw/len]};
  let slot=n.slots.get(m.id);if(!slot)n.slots.set(m.id,slot={mp174:true,recvSeq170:-1});
- if(slot.life!==m.life){slot.life=m.life;slot.peer=null;slot.recvSeq170=-1}
- peerMotion170(slot,p,s.seq);if(slot.peer){slot.peer.alive=m.alive;slot.peer.hp=m.hp;slot.peer.name175=p.name175;slot.peer.nos175=p.nos175}
+ if(slot.life!==m.life){slot.life=m.life;slot.peer=null;slot.recvSeq170=-1;slot.traceSeq176=0}
+ p.beam=peerTrace176(slot,s,p);peerMotion170(slot,p,s.seq);if(slot.peer){slot.peer.alive=m.alive;slot.peer.hp=m.hp;slot.peer.name175=p.name175;slot.peer.nos175=p.nos175}
 }
 function groupApplyState174(n,m,s){
  if(!usableState174(s)||s.seq<=(m.state?.seq||0)||s.life!==m.life)return;
