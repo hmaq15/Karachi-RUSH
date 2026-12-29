@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karachi RUSH · Build 1.7.5 R2 · Multiplayer Combat & Tracking</title>
+<title>Karachi RUSH · Build 1.7.6 · Steering, Combat & Performance</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b36;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f7ef}button,select{font:inherit;color:inherit}button{cursor:pointer}canvas#game{width:100%;height:100%;display:block;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.show{display:block}.panel{background:rgba(14,29,36,.86);border:1px solid #ffffff25;box-shadow:0 8px 30px #09141c29;border-radius:10px}.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:#b5d0d7;text-transform:uppercase}.heading{font-weight:950;letter-spacing:-.6px;line-height:1;font-size:26px}.yellow{color:#ffd34d}.muted{color:#b8cbd0}.small{font-size:11px}.top{position:absolute;top:18px;left:20px}.top .heading{font-style:italic;font-size:24px}.mission{position:absolute;top:82px;left:20px;padding:14px;width:248px}.mission strong{display:block;font-size:18px;line-height:1.25;margin:4px 0}.mission .fare{display:flex;justify-content:space-between;margin-top:13px;border-top:1px solid #ffffff19;padding-top:11px;font-size:12px}.missionline{margin-top:5px;font-size:12px;line-height:1.45;color:#cae0e0}.right{position:absolute;top:18px;right:20px;text-align:right}.right .panel{margin-top:10px;padding:12px;width:222px;text-align:left}.status{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar{height:6px;background:#dae8e125;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;border-radius:99px;background:#ffd34d;transition:width .08s}.right #threatFill{background:linear-gradient(90deg,#ffd34d,#ff4d29)}.danger{color:#ffa36b}.mapwrap{position:absolute;bottom:20px;left:20px;padding:10px}.mapwrap .overline{display:flex;justify-content:space-between;margin:0 2px 7px}.mapwrap canvas{display:block;width:184px;height:184px;border-radius:5px;background:#233139}.maplegend{font-size:10px;color:#c7d7d7;display:flex;gap:9px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dash{position:absolute;bottom:20px;right:20px;width:250px;padding:12px 16px 14px}.speed{display:flex;align-items:baseline;gap:5px}.speed b{font-size:70px;font-variant-numeric:tabular-nums;line-height:1;font-weight:850;letter-spacing:-5px;font-style:italic}.speed .unit{font-weight:700;color:#bacdd0;font-size:12px}.boostrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.boostrow span:first-child{font-weight:800;color:#74d8ff;font-size:12px}.dash #nosFill{background:linear-gradient(90deg,#1b97ff,#83f4ff)}.dash #hpFill{background:#f1ba47}.dash .low #hpFill{background:#ff663e}.dash small{font-size:10px;color:#aec2c9}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#101d27a8;padding:8px 12px;border-radius:6px;font-size:11px;color:#e0e6e5;white-space:nowrap}.key{color:#fff;font-weight:800}.notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);text-align:center;font-size:22px;font-weight:900;background:#101f29d9;padding:11px 19px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.notice.on{opacity:1}.target{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;background:#122731d0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:9px}.targetArrow{font-size:21px;color:#ffdc62;line-height:1}.flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 10px #ff472e;opacity:0}.boostfx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #2ba4ff;opacity:0}.menu{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#101f2bea 0%,#101f2bc9 32%,#101f2b25 100%);padding:24px}.menu.hide{display:none}.card{max-width:480px;width:100%;justify-self:start;margin-left:clamp(0px,7vw,130px);padding:34px;background:rgba(12,27,35,.89);border:1px solid #a6cfda38;border-radius:15px;box-shadow:0 22px 70px #0811175e}.eyebrow{font-weight:800;color:#ffce47;letter-spacing:3px;font-size:12px}.card h1{font-size:clamp(42px,7vw,82px);line-height:.87;letter-spacing:-5px;text-transform:uppercase;font-weight:950;font-style:italic;margin:18px 0}.card p{font-size:14px;max-width:375px;color:#c8d6d7;line-height:1.6;margin:12px 0 23px}.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border-radius:8px;border:1px solid #ffffff33;margin:8px 0;width:100%;background:#24434c;color:#f4f4eb;transition:filter .15s}.mode:hover{filter:brightness(1.15)}.mode.primary{background:#ffd34d;color:#15262c;border-color:#ffd34d}.mode .title{font-size:16px;font-weight:900;display:block}.mode .desc{font-size:11px;opacity:.79;display:block;margin-top:4px}.mode .arrow{font-size:24px;font-weight:400}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #ffffff22;margin-top:16px}.formrow select{border:1px solid #ffffff35;background:#263b42;border-radius:6px;padding:8px 10px}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#d5e1df}.controlgrid b{color:#ffd34d}.card .foot{color:#a9c4c9;font-size:10px;margin-top:18px;line-height:1.5}.error{position:absolute;inset:0;display:none;background:#15212b;place-items:center;padding:30px;z-index:20}.error div{max-width:500px}.error h2{color:#ffd34d}.pausebtn{pointer-events:auto;border:1px solid #ffffff38;background:#122630db;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700}.center{position:absolute;inset:0;display:none;place-items:center;background:#0e1c25b0}.center.show{display:grid}.center .card{justify-self:center;margin:0;text-align:center}.center .card h2{font-size:40px;margin:12px 0;line-height:1;letter-spacing:-1px}.center .card p{margin:12px auto 22px}.center .mode{justify-content:center}.perf{font-size:10px;color:#d2e6e7;display:inline-block;margin-right:7px}.mobile{display:none}@media(max-width:720px){.top,.mission,.right,.mapwrap,.dash{scale:.82}.top,.mission{transform-origin:top left;left:12px}.right{right:10px;transform-origin:top right}.mapwrap{bottom:12px;left:12px;transform-origin:bottom left}.dash{bottom:12px;right:12px;transform-origin:bottom right}.hint{display:none}.target{top:3px}.card{margin:0;padding:23px}.card h1{letter-spacing:-3px}.card p{margin:10px 0 14px}}
 .mapwrap.dangerMap{border-color:#ff6656;box-shadow:0 0 18px #fe352e77}.mapwrap .overline span{letter-spacing:.4px;font-size:9px}.maplegend{flex-wrap:wrap;gap:4px 8px}.dash{padding:11px!important}.dash .boostrow{margin-top:7px!important}.hint{max-width:80vw;white-space:normal;text-align:center}#speedfx{display:none!important;pointer-events:none;opacity:0} .stunt{font-weight:900;color:#ffbc62}#fullMap{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap;color:#fff;padding:10px 12px}
@@ -152,7 +152,7 @@
 <style>.aim156{display:none;position:fixed;pointer-events:none;z-index:4;transform:translate(-50%,-50%);font:700 19px Arial;text-shadow:0 1px 3px #00242d}.aim156 span{position:absolute;top:27px;left:50%;transform:translateX(-50%);font:bold 11px system-ui;white-space:nowrap;letter-spacing:1px;background:#071c24c9;color:#b6fff0;border-radius:5px;padding:5px 9px}.aim156 span:empty{display:none}body:has(.menu:not(.hide)) .aim156{visibility:hidden}</style><div class="aim156" id="aim1560">＋<span id="tag1560"></span></div><div class="aim156" id="aim1561">＋<span id="tag1561"></span></div><div id="menu" class="menu home159">
   <div class="home-art" aria-hidden="true"></div>
   <header class="home-top">
-    <div class="home-location"><span class="home-mark" aria-hidden="true"></span>KARACHI, PAKISTAN · BUILD 1.7.5 R2</div>
+    <div class="home-location"><span class="home-mark" aria-hidden="true"></span>KARACHI, PAKISTAN · BUILD 1.7.6</div>
     <nav aria-label="Menu utilities" class="home-utilities">
       <button type="button" id="connectPad" data-home-nav>Controller <span id="padStatus" aria-live="polite">Press any button</span></button>
       <button type="button" id="setup" data-home-nav>Settings</button>
@@ -1072,11 +1072,11 @@ const rangeAnchor174=along(85,-25);
 const rangeBoards174=[{...along(60,-35),id:0,name:'STATIC',height:2.5,r:1.75},{...along(105,-35),id:1,name:'PRECISION',height:2.5,r:1.25},{...along(150,-35),id:2,name:'MOVING',height:3.0,r:1.75,move:true},{...along(180,-35),id:3,name:'ELEVATED',height:9.5,r:1.75}].map(q=>({...q,yaw:q.yaw+Math.PI/2}));
 let rangeEnabled174=false,rangeStats174={shots:0,hits:0,bulls:0,points:0,last:'',by:{},lastId:-1,lastAt:0,radialSum:0,byTarget:{},events:[],switches:0,switchSeconds:0,lastHitAt:null,lastHitId:null};
 function resetRange174(){rangeEnabled174=false;rangeStats174={shots:0,hits:0,bulls:0,points:0,last:'',by:{},lastId:-1,lastAt:0,radialSum:0,byTarget:{},events:[],switches:0,switchSeconds:0,lastHitAt:null,lastHitId:null}}
-function availableRange174(){return (hunting()&&!net158)||onlineGroup174()?.kind==='pvp'}
-function activeRange174(p){const n=onlineGroup174();return rangeEnabled174&&availableRange174()&&!n?.eliminated&&!n?.winner&&dist(p,rangeAnchor174)<185}
+function availableRange174(){const n=onlineGroup174();return n?n.kind==='pvp':hunting()&&!net158?.mp174}
+function nearbyRange180(p){const n=onlineGroup174();return availableRange174()&&!n?.eliminated&&!n?.winner&&dist(p,rangeAnchor174)<245}function activeRange174(p){return rangeEnabled174&&nearbyRange180(p)&&dist(p,rangeAnchor174)<185}
 function boardPose174(q){const n=q.move?Math.sin(runTime*.85)*3.5:0;return {x:q.x+Math.cos(q.yaw)*n,z:q.z-Math.sin(q.yaw)*n,y:q.y+q.height,yaw:q.yaw}}
 function boardContact174(p,o,d,max){
- if(!activeRange174(p))return null;let hit=null,best=max;
+ if(!nearbyRange180(p))return null;let hit=null,best=max;
  for(const q of rangeBoards174){const b=boardPose174(q),nx=Math.sin(b.yaw),nz=Math.cos(b.yaw),den=nx*d[0]+nz*d[2];if(Math.abs(den)<.001)continue;
   const t=((b.x-o.x)*nx+(b.z-o.z)*nz)/den;if(t<=0||t>=best)continue;
   const x=o.x+d[0]*t-b.x,z=o.z+d[2]*t-b.z,y=o.y+d[1]*t-b.y,rad=Math.hypot(x*Math.cos(b.yaw)-z*Math.sin(b.yaw),y)/q.r;
@@ -1097,8 +1097,10 @@ for(let ring=0;ring<5;ring++){
 }
 rangeStand174.box(0,.5,0,.12,1,.12,'#839999');
 const rangeDiscGPU174=rangeDisc174.upload(),rangeStandGPU174=rangeStand174.upload();
-function drawRange174(p){if(!rangeEnabled174||!availableRange174()||dist(p,rangeAnchor174)>250)return;
- for(const q of rangeBoards174){const b=boardPose174(q);draw(rangeStandGPU174,model(b.x,q.y,b.z,b.yaw,1,q.height,1));const fx=objectTint179(q);if(fx)applyTint179(fx);draw(rangeDiscGPU174,model(b.x,b.y,b.z,b.yaw,q.r,q.r,1));if(fx)resetTint179()}
+const rangeSign180=new Mesh();rangeSign180.box(-1.8,2.2,0,.18,4.4,.18,'#4ec8d8');rangeSign180.box(1.8,2.2,0,.18,4.4,.18,'#4ec8d8');rangeSign180.box(0,4.25,0,4.4,1.16,.17,'#173c46');rangeSign180.box(0,4.86,.02,4.5,.12,.23,'#70f9ff');rangeSign180.box(0,3.64,.02,4.5,.12,.23,'#70f9ff');const rangeSignGPU180=rangeSign180.upload();
+function drawRange174(p){if(!availableRange174()||dist(p,rangeAnchor174)>280)return;
+ const r=rangeAnchor174;glow173(.7);draw(rangeSignGPU180,model(r.x,r.y,r.z,r.yaw+Math.PI/2));draw(rangeDiscGPU174,model(r.x,r.y+4.25,r.z,r.yaw+Math.PI/2,.46,.46,1));glow173(0);
+ for(const q of rangeBoards174){const b=boardPose174(q);draw(rangeStandGPU174,model(b.x,q.y,b.z,b.yaw,1,q.height,1));const fx=objectTint179(q);if(fx)applyTint179(fx);glow173(.42);draw(rangeDiscGPU174,model(b.x,b.y,b.z,b.yaw,q.r,q.r,1));glow173(0);if(fx)resetTint179()}
 }
 function rangeTrack174(p){
  const t=rangeStats174.track;if(!t?.active)return;
@@ -1113,9 +1115,9 @@ function rangeTrack174(p){
 function rangeHud174(p){
  const box=$('range174Box'),button=$('range174Toggle'),label=$('range174Stats');if(!box)return;
  const available=availableRange174();if(box.style.display!==(available?'block':'none'))box.style.display=available?'block':'none';if(!available)return;
- button.disabled=!!(onlineGroup174()?.eliminated||onlineGroup174()?.winner);label172(button,rangeEnabled174?'◎ End practice range':'◎ Phase 8 practice range');
+ button.disabled=!!(onlineGroup174()?.eliminated||onlineGroup174()?.winner);label172(button,rangeEnabled174?'◎ End practice range':'◎ Locate shooting range / practise');
  const a=rangeStats174,near=activeRange174(p);
- label172(label,!rangeEnabled174?(a.shots?a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes':'Marked on map · select RANGE to practise'):!near?'Travel to waypoint · '+Math.round(dist(p,rangeAnchor174))+' m':a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes · '+a.points+' practice pts'+(a.last?' · '+a.last:''));
+ label172(label,!rangeEnabled174?(a.shots?a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes':'Permanent targets · select RANGE for scored manual practice'):!near?'Travel to waypoint · '+Math.round(dist(p,rangeAnchor174))+' m':a.hits+'/'+a.shots+' hits · '+a.bulls+' bullseyes · '+a.points+' practice pts'+(a.last?' · '+a.last:''));
  label172($('range174Track'),a.track?.active?'Tracking · '+Math.max(0,Math.ceil(a.track.end-runTime))+'s':'Track moving board · 15s');$('range174Track').disabled=!near||!!a.track?.active;
  for(const id of ['range174Track','range174Reset','range174Export','range174Detail'])$(id).style.display=rangeEnabled174||a.shots?'':'none';
  label172($('range174Detail'),a.shots?Math.round(100*a.hits/a.shots)+'% hit · '+(a.hits?(a.radialSum/a.hits*100).toFixed(0)+'% mean radius':'—')+' · '+Object.entries(a.by).map(([k,v])=>k+' '+v.hits+'/'+v.shots).join(' · ')+(a.track?.samples?' · track '+Math.round(100*a.track.on/a.track.samples)+'%':''):'Static · precision · moving · elevated'+(a.track?.samples?' · track '+Math.round(100*a.track.on/a.track.samples)+'%':''));
@@ -1575,6 +1577,7 @@ function overlay150(vp,zoom){
  g.fillStyle='#fff';g.fillText((m.shot>0?'! ':m.stun>runTime?'EMP ':'')+breeds[m.k]+' '+Math.ceil(m.hp),x,y-5);
  }
  remoteLabels175(g,project,W,H);
+ if(availableRange174()&&dist(p,rangeAnchor174)<240){const q=project(rangeAnchor174,5.45);if(q&&q[0]>5&&q[0]<W-5&&q[1]>5&&q[1]<H-5){g.save();g.font='bold 16px system-ui';g.lineWidth=4;g.strokeStyle='#071923';g.fillStyle='#85f8ff';g.strokeText('PHASE 8 SHOOTING RANGE',q[0],q[1]);g.fillText('PHASE 8 SHOOTING RANGE',q[0],q[1]);g.restore()}}
  let a=null;
  if(a)circ(a,h.flash>runTime?10:4,h.flash>runTime?'#ffd255':'#fff',2);
  
@@ -1875,10 +1878,46 @@ function drive147(p,dt,up,down,hand){
     normalDesired=lerp(normalDesired,Math.sign(normalDesired)*turnLimit*limited,ease);
    }
  }
+ // Ordinary dry Legacy ground steering only. Preserve legacy padPoll/input.turn
+ // (including its raw high-sensitivity clamp) for R1, NOS, tyres and other cars.
+ // Derive full-travel yaw from an independent post-deadzone grip-only steer state.
+ const groundGrip180=normalRoad168&&!braking&&u>5&&speed>60/3.6&&pad&&!keys.ArrowLeft&&!keys.ArrowRight;
+ let strongGrip180=0,gripWeight180=0;
+ if(groundGrip180){
+   const raw=clamp(input.side||0,-1,1),gain=Math.max(.1,cfg.steer/100);
+   const speedScale=1-.29*clamp(speed/MAXSPD,0,1);
+   const initial=clamp(p.steer/Math.max(.01,gain*speedScale),-1,1);
+   const last=p.gripSteer180??initial;
+   p.gripSteer180=smooth(last,raw,Math.sign(raw)!==Math.sign(last)?22:16,dt);
+   const mag=Math.abs(p.gripSteer180),b=clamp((speed*3.6-60)/65,0,1);
+   gripWeight180=b*b*(3-2*b)*roadWeight168;
+   strongGrip180=gripWeight180*clamp((Math.max(Math.abs(raw),mag)-.50)/.50,0,1);
+   const E=1+.34*highSteer,baseFactor=f.turn*Math.min(2.9,speed*.40,2.35/(1+speed*.017))*combined*loadBalance;
+   const C=Math.pow(gain*speedScale,E)*baseFactor;
+   const fullBase=Math.min(turnLimit,Math.pow(Math.min(1,gain)*speedScale,E)*baseFactor);
+   const fullTarget=Math.min(C,fullBase*(1+.10*clamp((gain-.75)/.25,0,1)),turnLimit*1.10);
+   if(C>0&&fullTarget>0){
+     const knee=clamp(Math.pow(.45*fullBase/C,1/E),.01,.95);
+     if(mag>knee){
+       const y0=C*Math.pow(knee,E),span=1-knee,delta=fullTarget-y0;
+       if(delta>0){
+         const x=clamp((mag-knee)/span,0,1);
+         let m0=E*y0/knee*span/delta,m1=.50*fullTarget*span/delta;
+         // Monotone cubic Hermite, continuous lower slope and positive outer travel.
+         const scale=Math.min(1,3/Math.max(1e-8,Math.hypot(m0,m1)));m0*=scale;m1*=scale;
+         // Small lower-middle restoration preserves prior confident cornering but
+         // fades to zero through the upper stick and leaves endpoint slopes intact.
+         const middle=.055*fullBase*x*x*Math.pow(1-x,4)/(16/729);
+         const target=y0+delta*(x*x*(3-2*x)+m0*x*(1-x)*(1-x)-m1*x*x*(1-x))+middle;
+         normalDesired=lerp(normalDesired,Math.sign(p.gripSteer180)*target,gripWeight180);
+       }
+     }
+   }
+ }else p.gripSteer180=undefined;
  const baseYawRate=(Math.sign(yaw)!==Math.sign(normalDesired)?22:(t?.gripRate??17));
  const recovering=legacy&&!hand&&!!p.driftRecover164, recovery167=recovering&&!!p.driftRecover164.intentional167;
  const recoverySlip=recovery167?clamp(Math.abs(priorV)/18,0,1):0;
- const gripRate=smooth(yaw,normalDesired,baseYawRate*(1-.22*highSteer)*(recovery167?lerp(1,.64,Math.max(slide,recoverySlip)):recovering?lerp(1,.62,slide):1)*traction,dt);
+ const gripRate=smooth(yaw,normalDesired,baseYawRate*(1-.22*highSteer)*(1+.20*strongGrip180)*(recovery167?lerp(1,.64,Math.max(slide,recoverySlip)):recovering?lerp(1,.62,slide):1)*traction,dt);
  const loose=clamp((1-grip)*.8,0,.55);
  const driftMix=slide*(t?.driftMix??1)+(1-slide)*loose;
  p.yawRate=lerp(gripRate,legacyRate,driftMix);
@@ -1886,7 +1925,7 @@ function drive147(p,dt,up,down,hand){
  // no added controller latency, no small-stick filtering, no effect during R1/NOS.
  if(normalRoad168&&speed>125/3.6){
    const v=clamp((speed*3.6-125)/80,0,1),weight=v*v*(3-2*v);
-   const yawLimit=lerp(100,lerp(16,5.8,weight),roadWeight168);
+   const yawLimit=lerp(100,lerp(16,5.8,weight),roadWeight168)*(1+.24*strongGrip180);
    p.yawRate=yaw+clamp(p.yawRate-yaw,-dt*yawLimit,dt*yawLimit);
  }
  // Bound changes in yaw during a high-slip catch without restricting normal steering or the R1 entry.
@@ -2415,25 +2454,27 @@ function fly(p,dt,pressed,jump,turn,hand,up,down,support){
   }else if(legacy&&hand){
    const m=basis(p),roll=Math.atan2(m[1],m[5]),pitchNow=-Math.asin(clamp(m[9],-1,1));
    const speed=Math.hypot(p.vx,p.vz),bankTarget=-side*.735;
+   const steerWeight180=clamp((Math.abs(side)-.32)/.68,0,1)*clamp((speed-12)/20,0,1);
+   const turnGrip180=rollChord?0:(boost?.85:1)*steerWeight180*steerWeight180*(3-2*steerWeight180);
    // Glide pitch remains analog, with independent nose-up and dive travel.
    const pitchTarget=pitch*(pitch>0?.60:.46);
    const reversal171=Math.abs(side)>.72&&Math.abs(roll)>.12&&bankTarget*roll<0;
-   const cap171=reversal171?3.7:3.2,rollTarget=clamp(angle(bankTarget-roll)*6.8,-cap171,cap171);
+   const cap171=(reversal171?3.7:3.2)*(1+.16*turnGrip180),rollTarget=clamp(angle(bankTarget-roll)*6.8*(1+.24*turnGrip180),-cap171,cap171);
    const pitchRateTarget=clamp(angle(pitchTarget-pitchNow)*5.8,-3.1,3.1);
    // Arcade turn authority follows actual bank and speed. Extra lateral
    // acceleration is applied perpendicular to horizontal velocity below.
    // Keep the 42-degree bank visual rather than allowing over-roll.
    const bankIntent=clamp(-Math.sin(roll)/Math.sin(.735),-1,1)*clamp(m[5]/.45,0,1);
    const strong171=clamp((Math.abs(side)-.70)/.30,0,1),fast171=clamp((speed-58)/25,0,1);
-   const rate=(lerp(.63,.43,clamp((speed-24)/59,0,1))+.09*strong171*fast171)*clamp(speed/15,0,1);
-   f.turnRate170=smooth(f.turnRate170||0,bankIntent*rate,9,dt);
+   const rate=(lerp(.63,.43,clamp((speed-24)/59,0,1))+.09*strong171*fast171)*clamp(speed/15,0,1)*(1+.20*turnGrip180);
+   f.turnRate170=smooth(f.turnRate170||0,bankIntent*rate,9*(1+.15*turnGrip180),dt);
    const heading=Math.atan2(m[8],m[10]),track=Math.atan2(p.vx,p.vz);
    const align=speed>8?clamp(angle(track-heading)*2.8,-1.15,1.15):0;
    const aerodynamicTurn=clamp((f.turnRate170+align)/Math.max(.55,m[5]),-1.6,1.6);
    f.bank169=bankTarget;
    f.pitchRate=smooth(f.pitchRate,pitchRateTarget,13,dt);
-   f.rollRate=smooth(f.rollRate,rollTarget,reversal171?19:14,dt);
-   f.yawRate=smooth(f.yawRate,aerodynamicTurn,13,dt);
+   f.rollRate=smooth(f.rollRate,rollTarget,(reversal171?19:14)*(1+.12*turnGrip180),dt);
+   f.yawRate=smooth(f.yawRate,aerodynamicTurn,13*(1+.14*turnGrip180),dt);
   }else if(p.carId===0&&boost&&!hand&&!p.manual&&p.y-support>8){
    // Fine stick travel is more precise, while full travel retains aerial authority.
    f.turnRate170=0;f.bank169=0;
@@ -2500,7 +2541,8 @@ function fly(p,dt,pressed,jump,turn,hand,up,down,support){
     if(active&&!freestyle&&!f.spin&&horizontal>10&&Math.abs(f.turnRate170||0)>.003&&m[5]>.30){
      const after=Math.atan2(p.vx,p.vz);
      const actual=angle(after-preTrack),wanted=f.turnRate170*dt*f.glideMix168;
-     const cap171=.48+.08*clamp((Math.abs(side)-.70)/.30,0,1)*clamp((horizontal-58)/25,0,1),correction=clamp(wanted-actual,-cap171*dt,cap171*dt),c=Math.cos(correction),s=Math.sin(correction),x=p.vx,z=p.vz;
+     const steerWeight180=clamp((Math.abs(side)-.32)/.68,0,1)*clamp((horizontal-12)/20,0,1),turnGrip180=f.rollTap170?.directional171?0:(boost?.85:1)*steerWeight180*steerWeight180*(3-2*steerWeight180);
+     const cap171=(.48+.08*clamp((Math.abs(side)-.70)/.30,0,1)*clamp((horizontal-58)/25,0,1))*(1+.30*turnGrip180),correction=clamp(wanted-actual,-cap171*dt,cap171*dt),c=Math.cos(correction),s=Math.sin(correction),x=p.vx,z=p.vz;
      p.vx=x*c+z*s;p.vz=z*c-x*s;
     }
    }
@@ -2908,66 +2950,83 @@ function visibleTarget175(p,t,k){
  return contact156(o,d.map(v=>v/r),r+targetRadius175(t,k))[0]===t
 }
 function balancedAim179(){return +($('assist158')?.value||0)===.33}
-function balancedLock179(p,dt,stick,down){
- if(!pad||phase!=='run'||(hunting()&&countdown>0)||p.radial||p.tri||activeRange174(p)||onlineGroup174()?.eliminated||onlineGroup174()?.winner||!p.free157||input.back||keys.KeyV){
+// Contact-based acquisition is independent of the fire button. Run the cheap
+// sphere overlap every aim tick; do the exact world query only on a candidate.
+function contactAim180(){return +($('assist158')?.value||0)>=.33}
+function contactOverride180(p,stick){
+ const threshold=balancedAim179()?.27:.30;
+ if(stick<=threshold)return false;
+ const init=p.contactStick180;
+ if(init&&p.contactAt180!==undefined&&runTime-p.contactAt180<.075&&init.mag>threshold){
+  const dot=init.x*(input.x||0)+init.y*(input.y||0);
+  if(dot>init.mag*stick*.82&&stick<=init.mag+.18)return false;
+ }
+ return true
+}
+function overlapAim180(p,o,d,limit){
+ let best=limit,candidate=null;
+ for(const [t,k] of targets175()){
+  if(!aimMedium176(p,t,k))continue;
+  const x=t.x-o.x,z=t.z-o.z;if(x*x+z*z>(limit+3)**2)continue;
+  const y=targetY175(t,k)-o.y,r=(k==='player'||k==='rival')?1.52:targetRadius175(t,k),l=x*d[0]+y*d[1]+z*d[2],sq=x*x+y*y+z*z;
+  if(sq<=r*r){candidate=t;best=0;break}
+  if(l<=0||l>limit+r)continue;
+  const k2=r*r-sq+l*l;if(k2<0)continue;
+  const entry=Math.max(0,l-Math.sqrt(k2));if(entry<best){candidate=t;best=entry}
+ }
+ return candidate
+}
+function combatLock173(p,dt){
+ const strength=+($('assist158')?.value||0),stick=Math.hypot(input.x||0,input.y||0);
+ p.fireEdge174=!!input.fire; // bookkeeping only, never acquisition permission
+ if(!pad||strength<.33||phase!=='run'||(hunting()&&countdown>0)||p.radial||p.tri||activeRange174(p)||onlineGroup174()?.eliminated||onlineGroup174()?.winner||!p.free157||input.back||keys.KeyV){
   if(p.lock173)releaseLock173(p);p.balanceTouch179=null;return
  }
  if(p.lock173){
   const k=p.lockKind175;
-  if(stick>.27||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,k)||!aimMedium176(p,p.lock173,k)||space150(p,p.lock173)>range157()){
+  if(contactOverride180(p,stick)||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,k)||!aimMedium176(p,p.lock173,k)||space150(p,p.lock173)>range157()){
    releaseLock173(p);return
   }
-  if(runTime>=(p.lockSightAt175||0)){p.lockSightAt175=runTime+.09;if(!visibleTarget175(p,p.lock173,k))releaseLock173(p)}
+  if(runTime>=(p.lockSightAt175||0)){p.lockSightAt175=runTime+.075;if(!visibleTarget175(p,p.lock173,k))releaseLock173(p)}
   if(p.lock173&&hunting()){hunt.target=k==='moon'?p.lock173:null;hunt.lock=true}return
  }
- // The player must steer the reticle into a target. No autonomous acquisition while cruising.
- // Sample on small, deliberate stick motion or a recent aim gesture, even before firing.
- if(stick>.68||(!down&&stick<.001&&runTime-(p.look159||0)>.22)||runTime<(p.balanceScan179||0)||!p.sight157)return;
- p.balanceScan179=runTime+.045;
- const cam=p.sight157;
- // Orthographic fallback uses the corresponding actual grid reticle direction.
- const o=lite?{x:p.x,y:p.y+muzzle162(p),z:p.z}:{x:cam.eye[0],y:cam.eye[1],z:cam.eye[2]},d=lite?vector157(p.az157,p.el157):cam.at.map((x,i)=>x-cam.eye[i]);
- const [t]=contact156(o,d,range157()+(lite?0:p.arm157));
- const k=targetKind175(t);if(!targetAlive175(t,k)||!aimMedium176(p,t,k)||space150(p,t)>range157()){p.balanceTouch179=null;return}
- // Wait until leaving and touching again after a release; no repeated sticky reacquisition.
+ if(!p.sight157)return;
+ const cam=p.sight157,o=lite?{x:p.x,y:p.y+muzzle162(p),z:p.z}:{x:cam.eye[0],y:cam.eye[1],z:cam.eye[2]};
+ let d=lite?vector157(p.az157,p.el157):cam.at.map((x,i)=>x-cam.eye[i]),len=Math.hypot(...d);if(len<.001)return;d=d.map(v=>v/len);
+ const limit=range157()+(lite?0:p.arm157||0),maybe=overlapAim180(p,o,d,limit);
+ if(!maybe){p.balanceTouch179=null;return}
+ // We know the rendered ray touches a target sphere; validate the actual
+ // target/world ordering and muzzle LOS before acquiring.
+ const [t,L]=contact156(o,d,limit),k=targetKind175(t);
+ if(!targetAlive175(t,k)||!aimMedium176(p,t,k)||space150(p,t)>range157()||boardContact174(p,o,d,L)){p.balanceTouch179=null;return}
  const key=k==='player'?t.id:t;if(p.balanceTouch179===key)return;
- if(stick>.27||!visibleTarget175(p,t,k))return;
- p.balanceTouch179=key;p.lock173=t;p.lockKind175=k;p.snapUntil174=runTime+.40;p.lockSightAt175=runTime+.09;p.lockWindow175=0;
+ if(!visibleTarget175(p,t,k))return;
+ p.balanceTouch179=key;p.lock173=t;p.lockKind175=k;p.contactAt180=runTime;p.contactStick180={x:input.x||0,y:input.y||0,mag:stick};
+ p.snapUntil174=runTime+(strength>=.6?.85:strength>=.4?.60:.40);p.lockSightAt175=runTime+.075;p.lockWindow175=0;
  if(hunting()){hunt.target=k==='moon'?t:null;hunt.lock=true}
 }
-function combatLock173(p,dt){
- const strength=+($('assist158')?.value||0),stick=Math.hypot(input.x||0,input.y||0);
- const down=!!input.fire,edge=down&&!p.fireEdge174;p.fireEdge174=down;if(strength===.33){balancedLock179(p,dt,stick,down);return}p.balanceTouch179=null;
- // Practice stays a manual, genuinely measurable range, not a score exploit.
- if(!pad||strength<.33||phase!=='run'||(hunting()&&countdown>0)||p.radial||p.tri||activeRange174(p)||onlineGroup174()?.eliminated||onlineGroup174()?.winner){if(p.lock173)releaseLock173(p);return}
- const cone=strength>=.6?.215:strength>=.4?.155:.095,hold=strength>=.6?.85:strength>=.4?.60:.34;
- if(edge)p.lockWindow175=runTime+(strength>=.6?.38:strength>=.4?.30:.19);
- if(!down)p.lockWindow175=0;
- const [u,v]=cursor156(p),aspect=(duo?viewW:canvas.width)/Math.max(1,duo?viewH:canvas.height);
- if(p.lock173){
-  const old=p.lock173,k=p.lockKind175,uv=lockUV173(p,old,k),r=space150(p,old);
-  if(!down||stick>.30||input.back||keys.KeyV||runTime>=(p.snapUntil174||0)||!uv||r>range157()||Math.hypot((uv[0]-u)*aspect,uv[1]-v)>cone*1.7){releaseLock173(p);return}
-  if(runTime>=(p.lockSightAt175||0)){p.lockSightAt175=runTime+.065;if(!visibleTarget175(p,old,k)){releaseLock173(p);return}}
-  if(hunting()){hunt.target=k==='moon'?old:null;hunt.lock=true}return
- }
- // A press authorizes one short acquisition opportunity, even if the player finishes
- // lining up a few frames after pressing fire. No indefinite search or reacquisition.
- if(!down||stick>.30||input.back||keys.KeyV||runTime>=(p.lockWindow175||0)||runTime<(p.lockUntil173||0))return;
- if(runTime<(p.lockSearchAt175||0)&&!edge)return;p.lockSearchAt175=runTime+.045;
- const choices=[];
- for(const [m,k] of targets175()){
-  const r=space150(p,m);if(r>range157()||r<1||!aimMedium176(p,m,k))continue;
-  const uv=lockUV173(p,m,k);if(!uv||uv[0]<.015||uv[0]>.985||uv[1]<.015||uv[1]>.985)continue;
-  const e=Math.hypot((uv[0]-u)*aspect,uv[1]-v);if(e>cone)continue;
-  // A rival wins a close tie, but a deliberately centered city target still wins.
-  choices.push({m,k,score:e+(k==='player'||k==='rival'?0:.018)+r*.000035})
- }
- choices.sort((a,b)=>a.score-b.score);
- // Expensive exact visibility only for the four best screen-space candidates.
- for(const {m,k} of choices.slice(0,4))if(visibleTarget175(p,m,k)){
-  p.lock173=m;p.lockKind175=k;p.snapUntil174=runTime+hold;p.lockSightAt175=runTime+.065;p.lockWindow175=0;
-  if(hunting()){hunt.target=k==='moon'?m:null;hunt.lock=true}break
- }
+
+// Combat camera input only: preserve stick shaping, full-turn ceilings and
+// unfiltered gesture/trigger decisions. Asymmetric rate smoothing avoids the
+// camera's instant acceleration without introducing long release drift.
+function aimRate181(p,x,y,dt,hard=false){
+ const speed=Math.hypot(x,y),a=p.aimRate181||(p.aimRate181={x:0,y:0,idle:0});
+ if(hard){a.x=x;a.y=y;a.idle=0;return a}
+ if(speed<.001){a.idle+=dt;if(a.idle>=.024){a.x=a.y=0;return a}}else a.idle=0;
+ const old=Math.hypot(a.x,a.y),reversal=a.x*x+a.y*y<0;
+ const tau=reversal?.008:speed<old?.009:.023,k=1-Math.exp(-dt/tau);
+ a.x+=(x-a.x)*k;a.y+=(y-a.y)*k;
+ return a
+}
+// Closed-form critically damped look correction. The actual gun and reticle
+// continue to use the current rendered ray; this is not a separate aim ray.
+function aimSpring181(current,target,velocity,dt,omega,limit,angular=false){
+ const err=angular?angle(current-target):current-target,e=Math.exp(-omega*dt),j=velocity+omega*err;
+ let err2=(err+j*dt)*e,v2=(velocity-omega*j*dt)*e;
+ if(err*err2<0){err2=0;v2=0}
+ let delta=clamp(err2-err,-limit*dt,limit*dt);
+ if(Math.abs(delta-err2+err)>1e-8)v2=delta/Math.max(dt,1e-5);
+ return [angular?angle(current+delta):current+delta,v2]
 }
 function aimStep157(p,dt){
  p.assistGain174=1;
@@ -2983,9 +3042,10 @@ function aimStep157(p,dt){
  // Drop an assisted camera before integrating a meaningful manual override. This
  // avoids a one-frame tug of war and preserves the current rendered orientation.
  const manualMagnitude175=Math.hypot(input.x||0,input.y||0);
- const balanced179=balancedAim179();
- if(p.lock173&&((!balanced179&&!input.fire)||manualMagnitude175>(balanced179?.27:.30)||back||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,p.lockKind175)||activeRange174(p)||!aimMedium176(p,p.lock173,p.lockKind175)))releaseLock173(p);
+ const balanced179=balancedAim179(),hadCameraLock181=!!p.lock173;
+ if(p.lock173&&(!contactAim180()||contactOverride180(p,manualMagnitude175)||back||runTime>=(p.snapUntil174||0)||!targetAlive175(p.lock173,p.lockKind175)||activeRange174(p)||!aimMedium176(p,p.lock173,p.lockKind175)))releaseLock173(p);
  const goal175=pad&&!back&&p.lock173?lockCameraGoal175(p,p.lockKind175):null;
+ if(!pad||back||!contactAim180())p.aimRate181=null;
  if(manual&&!back){
   p.look159=runTime;
   p.combatHold8=!!(pad&&hunting());
@@ -2993,7 +3053,7 @@ function aimStep157(p,dt){
   p.free157=true;
  }else if(p.free157&&runTime-(p.look159||0)>(p.combatHold8?4:.42)){if(p.combatHold8&&!back)s.returnAge9=0;p.free157=false;p.preview157=0;}
  if(goal175){
-  p.lockCamera175=true;p.free157=true;p.look159=runTime;p.combatHold8=!!(pad&&hunting());
+  p.lockCamera175=true;p.free157=true;p.look159=runTime;p.combatHold8=!!(pad&&hunting());p.aimRate181=null;
   // A fast exponential orbit follows the assisted subject; hard right-stick
   // movement already released above. Bound the orbit to preserve chase geometry.
   const a=1-Math.exp(-(balanced179?12:22)*dt),lim=(balanced179?2.7:5.8)*dt;
@@ -3001,8 +3061,9 @@ function aimStep157(p,dt){
   p.el157=clamp(p.el157+clamp((goal175[1]-p.el157)*a,-lim,lim),-80*Math.PI/180,85*Math.PI/180);
  }else if(p.free157&&!back){
   const gain174=assist158(p,dt);
-  p.az157=angle(p.az157+input.x*gain174*dt*Math.PI*210/180);
-  p.el157=clamp(p.el157-input.y*gain174*dt*Math.PI*150/180,-80*Math.PI/180,85*Math.PI/180);
+  const rate181=pad&&contactAim180()?aimRate181(p,(input.x||0)*gain174,(input.y||0)*gain174,dt,hadCameraLock181&&!p.lock173):{x:input.x*gain174,y:input.y*gain174};
+  p.az157=angle(p.az157+rate181.x*dt*Math.PI*210/180);
+  p.el157=clamp(p.el157-rate181.y*dt*Math.PI*150/180,-80*Math.PI/180,85*Math.PI/180);
  }
  let active=p.free157&&!back;
  if(active||back)s.returnAge9=null;
@@ -3054,8 +3115,16 @@ function aimStep157(p,dt){
  else if(active){ly=p.az157;lp=p.el157}
  // Keep the horizon outside the singular vertical view; smooth recenter from the current ray.
  const lookRate=goal175?(balanced179?14:24):active?32:easing?10*fade9:18;
- s.lookYaw=angle(s.lookYaw+clamp(angle(ly-s.lookYaw)*(1-Math.exp(-lookRate*dt)),-(active?5:back?6:4.8)*dt,(active?5:back?6:4.8)*dt));
- s.lookPitch=clamp(smooth(s.lookPitch,lp,lookRate,dt),-1.48,1.48);
+ const lastLookYaw181=s.lookYaw,lastLookPitch181=s.lookPitch;
+ if(goal175&&active){
+  const omega181=balanced179?32:38;
+  let result181=aimSpring181(s.lookYaw,ly,clamp(s.lookVelYaw181||0,-5,5),dt,omega181,5,true);s.lookYaw=result181[0];
+  result181=aimSpring181(s.lookPitch,lp,clamp(s.lookVelPitch181||0,-5,5),dt,omega181,5,false);s.lookPitch=clamp(result181[0],-1.48,1.48)
+ }else{
+  s.lookYaw=angle(s.lookYaw+clamp(angle(ly-s.lookYaw)*(1-Math.exp(-lookRate*dt)),-(active?5:back?6:4.8)*dt,(active?5:back?6:4.8)*dt));
+  s.lookPitch=clamp(smooth(s.lookPitch,lp,lookRate,dt),-1.48,1.48)
+ }
+ s.lookVelYaw181=angle(s.lookYaw-lastLookYaw181)/Math.max(dt,1e-5);s.lookVelPitch181=(s.lookPitch-lastLookPitch181)/Math.max(dt,1e-5);
  const shake=active?0:opts.shake/100*clamp(screenShake,0,.9)*.016;
  const ray=vector157(s.lookYaw+Math.sin(runTime*40)*shake,s.lookPitch+Math.cos(runTime*47)*shake);
  s.fov=smooth(s.fov,active?(1.02+lensFovGain())*opts.fov/100:chase.fov,easing?5*fade9:8,dt);
@@ -3171,9 +3240,9 @@ function shoot156(dt){
  if(!down||t<(h?h.fireAt:p.next156||0)||h&&countdown>0)return;
  let d=aim156(p),o={x:p.x,y:p.y+muzzle162(p),z:p.z},[target,L]=contact156(o,d,[165,135,57,147,245,125,105][g]);
  if(p.obscured157){target=null;L=0}
- const practice174=activeRange174(p),board174=practice174?boardContact174(p,o,d,L):null;
+ const practice174=activeRange174(p),board174=boardContact174(p,o,d,L);
  if(board174){target=null;L=board174.t}
- const practiceShot174=practice174&&(!!board174||!target);
+ const practiceShot174=!!board174||practice174&&!target;
  if(practiceShot174)recordRange174(p,board174);
  p.block157=!board174&&!target&&L<range157()-.01?t+.24:0;
  if(h&&target&&h.moons.includes(target)){h.direct157=(h.direct157||0)+1;impact=Math.max(impact,.18)}
@@ -3206,7 +3275,7 @@ function hud156(p){
  node.style.top=(Y+H*(.61-Math.cos(a)*.19))*100+'%';
  msg=(p.el157<0?'DOWN ':'UP ')+Math.round(Math.abs(p.el157)*57.2958)+'°'+(p.wet?'  /  '+Math.round(-p.y)+' m':'')
  }
- if(activeRange174(p)&&runTime-rangeStats174.lastAt<.75&&rangeStats174.shots)msg=rangeStats174.last;
+ if(nearbyRange180(p)&&runTime-rangeStats174.lastAt<.75&&rangeStats174.shots)msg=rangeStats174.last;
  else if(p.block157>runTime)msg='BLOCKED';
  else if(p.damageLabelUntil175>runTime)msg=p.damageLabel175;
  else if(p.hitUntil>runTime)msg='HIT';
@@ -3611,7 +3680,7 @@ function overhead(){
  }
  g.drawImage(terrain,cacheX-cacheRadius,cacheZ-cacheRadius,2*cacheRadius,2*cacheRadius);
  if(armoryAvailable176()&&dist(p,armory176)<range)for(const q of armoryPads176){dot(q.x,q.z,1.4,armoryColors176[q.id])}
- if(rangeEnabled174&&availableRange174())for(const q of rangeBoards174){const b=boardPose174(q);for(let i=5;i>0;i--)dot(b.x,b.z,q.r*i/5,["#f3c84b","#a83945","#eadfbd","#262e35","#eadfbd"][i-1])}
+ if(availableRange174()&&dist(p,rangeAnchor174)<range+150)for(const q of rangeBoards174){const b=boardPose174(q);for(let i=5;i>0;i--)dot(b.x,b.z,q.r*i/5,["#f3c84b","#a83945","#eadfbd","#262e35","#eadfbd"][i-1])}
  const {day,warm,moon}=sky159(),night=1-day;
  g.save();
  if(warm>0){g.fillStyle='rgba(244,115,42,'+(.21*warm)+')';g.fillRect(p.x-range,p.z-range,2*range,2*range)}
@@ -3886,7 +3955,7 @@ syncPanel();
 $("padReset").onclick=()=>{cfg=JSON.parse(JSON.stringify(defaults));classic153(cfg);clearCross();savePad();syncPanel()};
 $("connectPad").onclick=$("pausePad").onclick=()=>{panel.showModal();paintAt=0};
 $("padDone").onclick=()=>panel.close();
-function resetView(hard=false){if(player){if(hard||phase!=="run"){player.sight157=null;player.camera163=null}player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;player.lock173=null;player.lockKind175='';player.lockCamera175=false;player.lockWindow175=0;player.lockSearchAt175=0;player.damageLabelUntil175=0;player.hitCueUntil174=0;player.frictionTarget175=null;player.lockUntil173=runTime+.18;player.fireEdge174=false;player.assistGain174=1;}orbit=tilt=freeUntil=0;camReady=false}
+function resetView(hard=false){if(player){if(hard||phase!=="run"){player.sight157=null;player.camera163=null}player.free157=false;player.fireYaw=player.yaw;player.firePitch=0;player.preview157=0;player.aimUntil=0;player.use157=false;player.lock173=null;player.lockKind175='';player.lockCamera175=false;player.lockWindow175=0;player.aimRate181=null;player.lockSearchAt175=0;player.damageLabelUntil175=0;player.hitCueUntil174=0;player.frictionTarget175=null;player.lockUntil173=runTime+.18;player.fireEdge174=false;player.assistGain174=1;}orbit=tilt=freeUntil=0;camReady=false}
 // DS4 grip signals: strong, weak, spatial period (metres). Indexed by surface147.
 const roads12=[[.015,.05,6],[.045,.10,1.9],[.065,.04,9],[.10,.16,3.6],[.16,.23,2.6],[.14,.085,5.2]];
 const shots12=[[.16,.64,49],[.10,.48,38],[.66,.79,100],[.06,.39,31],[.78,.52,130],[.12,.43,33],[.26,.66,68]];
@@ -4442,22 +4511,28 @@ function swap158(){if(hunting()&&phase==='run')equip158(v158.owned[(v158.owned.i
 $('yes158').onclick=()=>reply158(true);$('no158').onclick=()=>reply158(false);$('buy158').onclick=buy158;$('swap158').onclick=swap158;
 $('range174Track').onclick=()=>{if(!activeRange174(player)||rangeStats174.track?.active)return;rangeStats174.track={active:true,start:runTime,end:runTime+15,next:runTime,samples:0,on:0};notify('TRACK THE MOVING BOARD FOR 15s',2)};
 $('range174Reset').onclick=()=>{const enabled=rangeEnabled174;resetRange174();rangeEnabled174=enabled;rangeHud174(player)};
-$('range174Export').onclick=()=>{const blob=new Blob([JSON.stringify({version:'1.7.5',car:player.carId,aim:+$('assist158').value,stats:rangeStats174},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Karachi-RUSH-range-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('range174Export').onclick=()=>{const blob=new Blob([JSON.stringify({version:'1.7.6',car:player.carId,aim:+$('assist158').value,stats:rangeStats174},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Karachi-RUSH-range-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('range174Toggle').onclick=()=>{if(!availableRange174()||onlineGroup174()?.eliminated||onlineGroup174()?.winner||phase!=='run')return;if(!rangeEnabled174)clearFollow175(false);rangeEnabled174=!rangeEnabled174;if(!rangeEnabled174&&rangeStats174.track)rangeStats174.track.active=false;if(rangeEnabled174){v158.mark={x:rangeAnchor174.x,z:rangeAnchor174.z};v158.route=roadRoute(player,v158.mark);v158.repath=runTime+.65;notify('PHASE 8 PRACTICE RANGE',2)}else if(v158.mark&&dist(v158.mark,rangeAnchor174)<.1){v158.mark=null;v158.route=[]}rangeHud174(player)};
 addEventListener('keydown',e=>{if(e.repeat||phase!=='run'||showing)return;({KeyY:()=>reply158(true),KeyN:()=>reply158(false),KeyJ:buy158,KeyT:swap158})[e.code]?.()});
 function hud158(){sync158();updateFollow175();if(!duo&&v158.mark&&phase==="run"&&runTime>(v158.repath||0)){v158.repath=runTime+.65;v158.route=roadRoute(player,v158.mark)}
  let v=v158,active=phase==='run'&&hunting()&&!duo&&!showing;if(showing&&onlineGroup174()&&performance.now()>(v.mapNext175||0)){v.mapNext175=performance.now()+300;overview()}
- ui158.style.display=active?'block':'none';if(!active)return;
- if(v.offer&&performance.now()>=v.offer)reply158(false);
- let i=station158()+1,h=hour158(),s=Math.floor(h)+':'+String(Math.floor(h%1*60)).padStart(2,'0');
- $('actions158').hidden=!v.offer||!!(net158?.mp174&&!net158.host);$('buy158').hidden=!i||v.owned.includes(i);
- label172($('buy158'),'Buy '+guns150[i]+' · Rs '+prices158[i]+' · J');
- if(onlineGroup174()?.kind==='pvp'){
-  const q=onlinePeers174().find(p=>p.id===v.follow175);$('buy158').hidden=true;$('actions158').hidden=true;$('swap158').hidden=true;
-  ui158.style.bottom='95px';ui158.style.display=v.mark?'block':'none';label172($('status158'),v.mark?(q?'LIVE · '+peerName175(q):'WAYPOINT')+' · '+Math.round(dist(player,v.mark))+' m':'');
+ const ffa=onlineGroup174()?.kind==='pvp';
+ const display=active&&(!ffa||v.mark)?'block':'none';
+ if(ui158.style.display!==display)ui158.style.display=display;
+ if(!active)return;
+ if(ffa){
+  if(ui158.style.bottom!=='95px')ui158.style.bottom='95px';
+  for(const id of ['buy158','actions158','swap158']){const el=$(id);if(!el.hidden)el.hidden=true}
+  const q=v.follow175?onlinePeers174().find(p=>p.id===v.follow175):null;
+  label172($('status158'),v.mark?(q?'LIVE · '+peerName175(q):'WAYPOINT')+' · '+Math.round(dist(player,v.mark))+' m':'');
   return
  }
- ui158.style.bottom='5%';$('swap158').hidden=false;label172($('status158'),(net158?"Room "+net158.code+(net158.mp174?(net158.host?' · HOST · ':' · PARTNER · '):' · '):"")+s+'  •  Rs '+money+(endless158?'  •  Wave '+v.wave:'')+(v.offer?'  |  '+pickup.name+' → '+destination.name+' · '+(meters148/1000).toFixed(1)+' km · Rs '+quote148+' · '+Math.ceil((v.offer-performance.now())/1000)+'s':'')+(v.mark?'  •  ◆ '+Math.round(dist(player,v.mark))+' m':''));
+ if(v.offer&&performance.now()>=v.offer)reply158(false);
+ let i=station158()+1,h=hour158(),s=Math.floor(h)+':'+String(Math.floor(h%1*60)).padStart(2,'0');
+ const actions=$('actions158'),buy=$('buy158'),hideActions=!v.offer||!!(net158?.mp174&&!net158.host),hideBuy=!i||v.owned.includes(i);
+ if(actions.hidden!==hideActions)actions.hidden=hideActions;if(buy.hidden!==hideBuy)buy.hidden=hideBuy;
+ label172(buy,'Buy '+guns150[i]+' · Rs '+prices158[i]+' · J');
+ if(ui158.style.bottom!=='5%')ui158.style.bottom='5%';if($('swap158').hidden)$('swap158').hidden=false;label172($('status158'),(net158?"Room "+net158.code+(net158.mp174?(net158.host?' · HOST · ':' · PARTNER · '):' · '):"")+s+'  •  Rs '+money+(endless158?'  •  Wave '+v.wave:'')+(v.offer?'  |  '+pickup.name+' → '+destination.name+' · '+(meters148/1000).toFixed(1)+' km · Rs '+quote148+' · '+Math.ceil((v.offer-performance.now())/1000)+'s':'')+(v.mark?'  •  ◆ '+Math.round(dist(player,v.mark))+' m':''));
 }
 // Friction alone: no change of heading on a neutral stick, no rotation
 // toward a Moon, no change to the registered hit volume or weapon damage.
@@ -4870,17 +4945,21 @@ function mapPad159(now){
 
 // Optional, bounded diagnostics. The default path never queries the GPU.
 const profile172=new URLSearchParams(location.search).has("profile172");
-const gpu172=profile172&&gl&&gl.getExtension("EXT_disjoint_timer_query");
-let query172=null,busy172=false,gpuMs172=null,frameId172=0;
+const gpu172=gl&&gl.getExtension("EXT_disjoint_timer_query");
+let query172=null,busy172=false,gpuMs172=null,frameId172=0,gpuFrame175=0;
 function gpuBegin172(){
  if(!gpu172)return;
+ const active=profile172||krRecord163.active175();
+ if(!active){if(query172){gpu172.deleteQueryEXT(query172);query172=null}gpuMs172=null;return}
+ ++gpuFrame175;
  if(query172){
+  if(gpuFrame175%6!==0)return;
   const disjoint=gl.getParameter(gpu172.GPU_DISJOINT_EXT);
   if(!disjoint&&!gpu172.getQueryObjectEXT(query172,gpu172.QUERY_RESULT_AVAILABLE_EXT))return;
   gpuMs172=disjoint?null:gpu172.getQueryObjectEXT(query172,gpu172.QUERY_RESULT_EXT)/1e6;
   gpu172.deleteQueryEXT(query172);query172=null
  }
- if(frameId172%12===0){query172=gpu172.createQueryEXT();if(query172){gpu172.beginQueryEXT(gpu172.TIME_ELAPSED_EXT,query172);busy172=true}}
+ if(gpuFrame175%(profile172?12:30)===0){query172=gpu172.createQueryEXT();if(query172){gpu172.beginQueryEXT(gpu172.TIME_ELAPSED_EXT,query172);busy172=true}}
 }
 function gpuEnd172(){if(busy172){gpu172.endQueryEXT(gpu172.TIME_ELAPSED_EXT);busy172=false}}
 const ring172=profile172?Array.from({length:900},()=>({})):null;
@@ -5068,9 +5147,39 @@ homeInit();
 // Local game capture: draw only Karachi RUSH, never capture the user's desktop.
 // Recording starts synchronously from one button; no screen-picker or microphone.
 const krRecord163=(()=>{
- const MAX_MS=45*60*1000,VERSION='1.7.5 R2 Multiplayer Combat & Tracking';
+ const MAX_MS=45*60*1000,VERSION='1.7.6 Steering, Combat & Performance';
  let session=null,media=null,stream=null,chunks=[],videoBlob=null,mediaEnding=false,saving=false,notice='',lastUi=0,lastCapture=-Infinity,track=null,vid=null,ctx=null;
  const round=n=>Number.isFinite(n)?Math.round(n*100000)/100000:null,finite=round;
+
+ function tickStore175(width){
+  const ROWS=512,slabs=[],strings=[],ids=new Map();
+  let total=0,block=null,cursor=0;
+  function push(values){
+   if(values.length!==width)throw Error('Tick column mismatch');
+   if(!block||cursor===ROWS*width){block={values:new Float64Array(ROWS*width),tags:new Uint8Array(ROWS*width)};slabs.push(block);cursor=0}
+   for(let i=0;i<width;i++,cursor++){
+    const v=values[i];
+    if(typeof v==='string'){let id=ids.get(v);if(id===undefined){id=strings.length;strings.push(v);ids.set(v,id)}block.values[cursor]=id;block.tags[cursor]=1}
+    else block.values[cursor]=Number.isFinite(v)?Math.round(v*100000)/100000:NaN
+   }total++;
+  }
+  async function jsonParts(){
+   const parts=[];let remaining=total;const batch=[];
+   for(const slab of slabs){
+    const count=Math.min(ROWS,remaining);
+    for(let j=0;j<count;j++){
+     const base=j*width,row=new Array(width);
+     for(let i=0;i<width;i++){const k=base+i,v=slab.values[k];row[i]=slab.tags[k]?strings[v]:Number.isNaN(v)?null:v}
+     batch.push(JSON.stringify(row))
+    }
+    parts.push((parts.length?',':'')+batch.join(','));batch.length=0;remaining-=count;
+    // Yield when saving a long recording; never reconstruct all tick rows together.
+    if(slabs.length>8&&parts.length%8===0)await new Promise(r=>setTimeout(r,0))
+   }return parts
+  }
+  return {push,jsonParts,get length(){return total},get allocatedBytes(){return slabs.length*ROWS*width*9}}
+ }
+ let tickRows175=null;
  const ms=()=>session?Math.round(performance.now()-session.startedAt):0;
  const buttons=['gas','reverse','brake','turn','side','pitch','x','y','hand','jump','nos','fire','back','asc','desc','strafe','rawR','rawL'];
  const physics=['ms','gameSeconds','phase','mode','carId','x','y','z','vx','vy','vz','speedForwardMps','yaw','pitch','roll','yawRate','slide','lateralSlipMps','acc','lat','suspension','flight','wet','surface','boost','nos','hp','damage','drift','trips','money','points','moons','shots','hits','directHits','gear','rpm','fareState','fareSeconds','fareLimit','goalX','goalY','goalZ','cameraEyeX','cameraEyeY','cameraEyeZ','cameraAtX','cameraAtY','cameraAtZ','fps','quality','burnout','blurAmount','lensAmount','lensStatus','lensPath','lensDrawCount','lensAccelerationMps2','cameraFovRad','blurExposureMs','blurCapPx','lensHistoryValid','driftFeedbackMps','driftRecoveryRemainingS','nosFeedback166','nosKick166','nosRoadForce166','longitudinalLoadAccel166','driftRecoveryActive167','nosExitRampAge167','driftSlipAngle167','glideMix168','wingDeployment168','jumpLandingRecovery168','airDirectionalFlip168','glideLift169','glideVerticalLift169','glideDrag169','glideFlare169','glideAngleOfAttack169','bankTarget169','airRoll170','poweredFlip170','glideTurnRate170','moonLock173','rearBrake173','rearReverse173','jetGain173','aimGain174','hitCue174','rangeShots174','rangeHits174','rangeBulls174'];
@@ -5092,7 +5201,7 @@ const krRecord163=(()=>{
  }
  function fresh(){
   session={schema:'karachi-rush-playtest-v1',version:VERSION,startedAt:performance.now(),startedISO:new Date().toISOString(),active:true,video:false,initial:{gameMode:mode,carId:player.carId,carName:spec(player).name,renderer:lite?'2D fallback':'WebGL',quality,viewport:[innerWidth,innerHeight],canvas:[canvas.width,canvas.height],controllerBinding:Array.from(cfg.bind),triggerSettings:{dead:cfg.dead,steer:cfg.steer,tap:cfg.tap,instant:cfg.instant},aimAssist:$('assist158').value,lensSetting:opts.blur,reducedMotion:reduce162.matches},inputFrameColumns:['ms','gameSeconds','phase','mode','controllers','mapped'],controllerButtonColumns:['value','pressed','touched'],hapticColumns:['ms','gameSeconds','gamepadIndex','durationMs','strongMagnitude','weakMagnitude'],mappedColumns:buttons,tickColumns:physics,inputFrames:[],ticks:[],haptics:[],transitions:[]};
-  videoBlob=null;chunks=[];notice='';lastUi=0;lastCapture=-Infinity;lastPhaseSeen='';
+  tickRows175=tickStore175(physics.length);padLogCache170.clear();videoBlob=null;chunks=[];notice='';lastUi=0;lastCapture=-Infinity;lastPhaseSeen='';
  }
  function box(x,y,w,h){ctx.fillStyle='rgba(8,18,28,.84)';ctx.fillRect(x,y,w,h)}
  function line(text,x,y,size=14,color='#fff'){ctx.font='600 '+size+'px system-ui,sans-serif';ctx.fillStyle=color;ctx.fillText(String(text??''),x,y)}
@@ -5163,7 +5272,7 @@ const krRecord163=(()=>{
  }
  async function saveAll(){
   if(!session||session.active||mediaEnding||saving)return;saving=true;sync(true);
-  try{const copy={...session};delete copy.startedAt;delete copy.active;const files=[{name:'input-log.json',blob:new Blob([JSON.stringify(copy)],{type:'application/json'})}];if(videoBlob?.size)files.push({name:'gameplay.'+(videoBlob.type.includes('mp4')?'mp4':'webm'),blob:videoBlob});
+  try{const copy={...session};delete copy.startedAt;delete copy.active;const metadata=JSON.stringify(copy),anchor=',"ticks":[],',split=metadata.indexOf(anchor);if(split<0)throw Error('Missing tick export marker');const tickParts=await tickRows175.jsonParts(),logBlob=new Blob([metadata.slice(0,split)+',"ticks":[',...tickParts,'],'+metadata.slice(split+anchor.length)],{type:'application/json'});const files=[{name:'input-log.json',blob:logBlob}];if(videoBlob?.size)files.push({name:'gameplay.'+(videoBlob.type.includes('mp4')?'mp4':'webm'),blob:videoBlob});
    const blob=await zip(files),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='Karachi-RUSH-playtest-'+session.startedISO.replace(/[:.]/g,'-')+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);session.saved=true;notice=videoBlob?.size?'ZIP saved · video + input log.':'ZIP saved · input log only ('+(session.videoError||'no video')+').'
   }catch(e){notice='Save failed: '+String(e.message||e)+'. Try Save again.'}finally{saving=false;sync(true)}
  }
@@ -5192,9 +5301,9 @@ const krRecord163=(()=>{
  }
  function tick(){
   if(!session?.active)return;
-  const p=player,h=hunting()?hunt:null,q=fareState==='deliver'?destination:pickup,eye=p.sight157?.eye||[],at=p.sight157?.at||[];
-  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,...[0,1,2].map(i=>eye[i]),...[0,1,2].map(i=>at[i]),fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov,blurAmount*1000,lensCapPx,+lensHistory,driftFeedback164(p),p.driftRecover164?Math.max(0,p.driftRecover164.duration-p.driftRecover164.time):0,p.nosMix166||0,p.nosKick166||0,p.nosForce166||0,p.loadAccel165||0,+!!p.driftRecover164?.intentional167,p.driftRecover164?.boostAge??null,Math.atan2(Math.abs(p.lateralSlip||0),Math.max(2,Math.abs(p.speed||0))),p.flight?.glideMix168||0,p.wing168||0,p.jumpLanding168||0,+!!p.flight?.spin,p.flight?.glide16||0,p.flight?.liftY169||0,p.flight?.drag169||0,p.flight?.flare169||0,p.flight?.aoa169||0,p.flight?.bank169||0,+!!p.flight?.rollHeld170,+!!p.flight?.spin?.powered170,p.flight?.turnRate170||0,p.lock173?.id??-1,+rearState173(p).brake,+rearState173(p).reverse,rearState173(p).gain,p.assistGain174??1,p.hitCueUntil174>runTime?p.hitCue174:0,rangeStats174.shots,rangeStats174.hits,rangeStats174.bulls];
-  session.ticks.push(values.map(v=>typeof v==='string'?v:finite(v)));phaseEvent();
+  const p=player,h=hunting()?hunt:null,q=fareState==='deliver'?destination:pickup,eye=p.sight157?.eye,at=p.sight157?.at,rear=rearState173(p);
+  const values=[ms(),runTime,phase,mode,p.carId,p.x,p.y,p.z,p.vx,p.vy,p.vz,p.speed,p.yaw,p.pitch,p.roll,p.yawRate,p.slide,p.lateralSlip,p.acc,p.lat,p.susp,+!!p.flight,+!!p.wet,+!!p.surface,+!!boost,nos,hp,p.damage,drift,trips,money,p.points,h?.kills,h?.shots,h?.hits,h?.direct157,p.gear,p.rpm,fareState,fareTime,limit148,q?.x,q?.y,q?.z,eye?.[0],eye?.[1],eye?.[2],at?.[0],at?.[1],at?.[2],fps,quality,+!!p.burnout,blurAmount,lensAmount,blurStatus,lensPath,lensDrawCount,lensAccel,p.sight157?.fov,blurAmount*1000,lensCapPx,+lensHistory,driftFeedback164(p),p.driftRecover164?Math.max(0,p.driftRecover164.duration-p.driftRecover164.time):0,p.nosMix166||0,p.nosKick166||0,p.nosForce166||0,p.loadAccel165||0,+!!p.driftRecover164?.intentional167,p.driftRecover164?.boostAge??null,Math.atan2(Math.abs(p.lateralSlip||0),Math.max(2,Math.abs(p.speed||0))),p.flight?.glideMix168||0,p.wing168||0,p.jumpLanding168||0,+!!p.flight?.spin,p.flight?.glide16||0,p.flight?.liftY169||0,p.flight?.drag169||0,p.flight?.flare169||0,p.flight?.aoa169||0,p.flight?.bank169||0,+!!p.flight?.rollHeld170,+!!p.flight?.spin?.powered170,p.flight?.turnRate170||0,p.lock173?.id??-1,+rear.brake,+rear.reverse,rear.gain,p.assistGain174??1,p.hitCueUntil174>runTime?p.hitCue174:0,rangeStats174.shots,rangeStats174.hits,rangeStats174.bulls];
+  tickRows175.push(values);phaseEvent();
   if(phase==='over'&&!session.video)stop('session ended')
  }
  function rumble(now,index,duration,strong,weak){if(session?.active)session.haptics.push([ms(),round(runTime),index,duration,round(strong),round(weak)])}
@@ -5225,7 +5334,7 @@ const krRecord163=(()=>{
   prevKind172=kind;prevRaf172=raf;prevStart172=start
  }
 
- return {rawFrame,tick,rumble,capture,framePerf170,clock172,mapFrame172}
+ return {rawFrame,tick,rumble,capture,framePerf170,clock172,mapFrame172,active175:()=>!!session?.active}
 })();
 
 
