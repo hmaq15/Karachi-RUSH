@@ -1,4 +1,4 @@
-const scope=self.registration.scope,build='karachi-rush-1.7.7-scale-steering-camera-performance:'+scope+':1';
+const scope=self.registration.scope,build='karachi-rush-1.8.0-city:'+scope+':1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(build);
  await cache.addAll(['./index.html','./rush.webmanifest','./classic-1.4.7.html'].map(path=>new Request(path,{cache:'reload'})));
