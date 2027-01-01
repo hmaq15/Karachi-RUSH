@@ -1,4 +1,4 @@
-# Karachi RUSH 1.8.4 Urban Fidelity playtest
-Independent GitHub Pages candidate, not the production release. Candidate loader verifies the exact decompressed SHA-256 and revision. Playtest preferences and scores use candidate-only local storage keys; service-worker scope is this directory only.
+# Karachi RUSH 1.8.4 Urban Fidelity — refined playtest
+Same isolated preview, main production unchanged. Revision 1.8.4:f478cf8a1e218fbf.
 
-Cumulative fixes: physical modeled residential compounds, source-constrained height/architecture, KPT render-ground consistency, dry scrub and vegetation protection, previously completed premium lighting/mobile controls. Source evidence: OpenStreetMap contributors (ODbL), Google Research Open Buildings Temporal (CC BY 4.0), Microsoft Global ML footprints (CDLA Permissive 2.0), Che et al. 3D-GloBFP (CC BY 4.0), Meta/WRI canopy and Copernicus/ESA data as credited in game. Data and building estimates are not a cadastral or engineering survey. No real-property ownership information or actual access details are included. Physical Dell/DS4 validation remains outstanding.
+Includes aerial visibility, anti-shimmer filtering, curb/bridge geometry, gates and wall climbing, class-informed city palettes and public landmark/shop/frontage improvements, Road Tour and recording controls. Building footprints and height estimates retain attribution; source-constrained approximations are not surveyed property or elevation data. Full physical road traversal and Dell/DS4 test remain to be confirmed.
