@@ -13,6 +13,21 @@
    const html=new TextDecoder().decode(plain);if(!html.includes(m.revision))throw Error('Candidate revision mismatch');
    // Storage for this preview is isolated from the main game, including scores and controller settings.
    const raw=window.localStorage,prefix='karachi-preview-184-urban:';
+   // Copy ONLY the locked camera/controller preferences from main, once; never write main storage.
+   // Other preview progress and graphics preferences remain independent.
+   try{
+    const migrated=prefix+'lockedCamera183Imported';
+    if(raw.getItem(migrated)!=='1'){
+     const main=JSON.parse(raw.getItem('krOpts')||'{}'),preview=JSON.parse(raw.getItem(prefix+'krOpts')||'{}');
+     for(const k of ['fov','follow','stiff','horizon','invert','blur','shake'])if(Number.isFinite(main[k]))preview[k]=main[k];
+     raw.setItem(prefix+'krOpts',JSON.stringify(preview));
+     if(raw.getItem('krLensDefault164')==='1')raw.setItem(prefix+'krLensDefault164','1');
+     const valid=v=>v&&Array.isArray(v.bind)&&v.bind.length===17&&[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17].every(i=>v.bind.includes(i))&&['steer','look','dead','power'].every(k=>Number.isFinite(v[k]));
+     for(const k of ['rush.ds4','rush.second']){const v=JSON.parse(raw.getItem(k)||'null');if(valid(v))raw.setItem(prefix+k,JSON.stringify(v));}
+     const assist=raw.getItem('krHome:assist158');if(['0','.25','.33','.4','.6','0.25','0.33','0.4','0.6'].includes(assist))raw.setItem(prefix+'krHome:assist158',assist);
+     raw.setItem(migrated,'1');
+    }
+   }catch{}
    const keys=()=>Array.from({length:raw.length},(_,i)=>raw.key(i)).filter(k=>k&&k.startsWith(prefix)).map(k=>k.slice(prefix.length));
    const restricted=new Proxy(Object.create(null),{get(_,k){if(k==='getItem')return v=>raw.getItem(prefix+v);if(k==='setItem')return(v,x)=>raw.setItem(prefix+v,String(x));if(k==='removeItem')return v=>raw.removeItem(prefix+v);if(k==='clear')return()=>keys().forEach(v=>raw.removeItem(prefix+v));if(k==='key')return i=>keys()[i]??null;if(k==='length')return keys().length;return typeof k==='string'?(raw.getItem(prefix+k)??undefined):undefined},set(_,k,v){raw.setItem(prefix+k,String(v));return true},deleteProperty(_,k){raw.removeItem(prefix+k);return true}});
    document.open();Object.defineProperty(window,'localStorage',{value:restricted,configurable:true});document.write(html);document.close();
