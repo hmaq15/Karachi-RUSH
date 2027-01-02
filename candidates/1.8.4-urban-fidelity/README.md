@@ -1,5 +1,5 @@
 # Karachi RUSH 1.8.4 Urban Fidelity preview
-Revision `1.8.4:d2318268ec0b6d39`. Candidate only; production entry point unchanged.
+Revision `1.8.4:f1e2373aa6e29c7e`. Candidate only; production entry point unchanged.
 
 ## Recent fixes
 - Garage: continuous in-game approach, ramp down to B1/B2 and back up. Relocated to the corner requested by the player. Internal layout/dimensions are fictional and the precise real visitor ramp location was not independently verified. Solo 3D modes only. No interaction portal.
@@ -28,3 +28,11 @@ Exact merged follow-up revision 376863fa57735521 passed JavaScript parse, 724,98
 - Locked Moon Hunters reference: actual 1.8.3 root revision 9743dfb65466649c. Core driving/flight/water/chase-camera source remains intact. Matched virtual-DS4 tests across nine configurations plus both split seats; online relay stub only. Exact same analog mapping and tested running response with matched dynamic conditions. Isolated retry confirmed traffic and proximity, not tuning, caused incidental differences in initial drift/jump samples. Legacy Coupe now retains Moon Hunters Share modifier damping behavior and back/right-stick camera chord across every ordinary mode. Dedicated indoor restrictions and optional ground-only race intentionally remain.
 - Nueplex, Imtiaz and The Place signs now preserve atlas aspect, with a more photo-informed distinct glazed bay and stone recess. Footprint and existing height unchanged. Day/night/corner views passed without additional draws or road blocker changes. Exact surveyed facade size/positions and physical Dell/DS4 feel still unverified.
 - Exact final chord regression: 11 states matched in nine configurations, including both local split seats, zero errors. Source-based geometry and other previously tested candidate details retained.
+
+
+## Renderer and architecture follow-up
+- Renderer: camera-relative projection for the principal scene shader, with stable layer-specific depth priority for road markings and overlapping façade bands. Moving-layer comparisons at 480m improved from 5.31% to 100% correct ownership; 24 façade test frames at 90m/220m all correct. Remaining ties in some road samples, notably farther away, are not claimed eliminated. No extra render pass, mesh triangles, camera/physics changes or detail reductions were required by this renderer patch. Actual Bukhari, Sea View and aerial software-WebGL captures were error-free. Physical Dell verification remains pending.
+- Nueplex/The Place: photo-informed curved glazed hall, stone plinth, recessed retail and inset media display. Estimated G+5, 19.5m, based on documented six commercial levels (not a surveyed height). Current Nueplex and Imtiaz identity retained. 2,640 local road samples passed; roof contact verified.
+- Zamzama Boulevard: seven encroaching source-estimated building polygons trimmed, 9 storefront signs retained, 25 physical sidewalk triangles restored, conflicting lane markings cleaned up. All 73 previously blocked local probes cleared. Five ordinary driving tests and a corner turn passed. Road widths unchanged.
+- Old Clifton Road: Salsabil Service Station restored with current Total PARCO brand, mapped 88.8m² open-sided canopy, separate pumps and adjacent car wash. Drive-under clearance and road/sidewalk regression passed; present-day facade measurements unverified.
+- Exact cumulative revision: 724,980 map contact probes compared with previous live candidate; 26 previously blocked probes cleared and zero new blockers. All 11 tested controller states match across nine mode configurations, both split seats included (virtual DS4, online relay stub). Nine actual combined moving-view ground/aerial renders and all runtime probes had zero GL/page errors.
