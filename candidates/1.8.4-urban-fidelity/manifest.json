@@ -1,20 +1,20 @@
 {
   "parts": [
-    "game-376863fa57735521.part00.gzbin",
-    "game-376863fa57735521.part01.gzbin",
-    "game-376863fa57735521.part02.gzbin",
-    "game-376863fa57735521.part03.gzbin",
-    "game-376863fa57735521.part04.gzbin",
-    "game-376863fa57735521.part05.gzbin",
-    "game-376863fa57735521.part06.gzbin",
-    "game-376863fa57735521.part07.gzbin",
-    "game-376863fa57735521.part08.gzbin",
-    "game-376863fa57735521.part09.gzbin",
-    "game-376863fa57735521.part10.gzbin",
-    "game-376863fa57735521.part11.gzbin",
-    "game-376863fa57735521.part12.gzbin"
+    "game-d2318268ec0b6d39.part00.gzbin",
+    "game-d2318268ec0b6d39.part01.gzbin",
+    "game-d2318268ec0b6d39.part02.gzbin",
+    "game-d2318268ec0b6d39.part03.gzbin",
+    "game-d2318268ec0b6d39.part04.gzbin",
+    "game-d2318268ec0b6d39.part05.gzbin",
+    "game-d2318268ec0b6d39.part06.gzbin",
+    "game-d2318268ec0b6d39.part07.gzbin",
+    "game-d2318268ec0b6d39.part08.gzbin",
+    "game-d2318268ec0b6d39.part09.gzbin",
+    "game-d2318268ec0b6d39.part10.gzbin",
+    "game-d2318268ec0b6d39.part11.gzbin",
+    "game-d2318268ec0b6d39.part12.gzbin"
   ],
-  "htmlSHA256": "41404a452b7b149962af555ab1df9d11f3b9125f23b732afddafb327e895bd46",
-  "revision": "1.8.4:376863fa57735521",
-  "gzipBytes": 12968211
+  "htmlSHA256": "b676344fc6b20de84f595c5246e74bfd68924dd27a41641982093cf31ca841e6",
+  "revision": "1.8.4:d2318268ec0b6d39",
+  "gzipBytes": 12968671
 }

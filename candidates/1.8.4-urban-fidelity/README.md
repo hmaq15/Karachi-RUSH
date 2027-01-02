@@ -1,5 +1,5 @@
 # Karachi RUSH 1.8.4 Urban Fidelity preview
-Revision `1.8.4:376863fa57735521`. Candidate only; production entry point unchanged.
+Revision `1.8.4:d2318268ec0b6d39`. Candidate only; production entry point unchanged.
 
 ## Recent fixes
 - Garage: continuous in-game approach, ramp down to B1/B2 and back up. Relocated to the corner requested by the player. Internal layout/dimensions are fictional and the precise real visitor ramp location was not independently verified. Solo 3D modes only. No interaction portal.
@@ -23,3 +23,8 @@ Sources: [OpenStreetMap attribution](https://www.openstreetmap.org/copyright), [
 - Independent component QA: 724,980 road-and-sidewalk blocker outcomes unchanged, 1,000 wall contact/top checks unchanged, all 123 added physical segment height/contact/climb checks pass. Four software night dense near/far gate views retained draw counts, one far Creek scene fluctuated by one streamed draw; physical Dell still unmeasured. Boundary forward/reverse, flight and swim tests passed; no map expansion.
 
 Exact merged follow-up revision 376863fa57735521 passed JavaScript parse, 724,980 collision comparisons bit-identical with prior live revision, all 123 new physical segment probes and all 1,000 sampled existing decorative gate contact checks. Exact merged normal driving, reversing, airborne boost and swimming boundary tests passed. No WebGL/JavaScript errors captured in these tests.
+
+## Legacy Coupe parity and Nueplex fascia follow-up
+- Locked Moon Hunters reference: actual 1.8.3 root revision 9743dfb65466649c. Core driving/flight/water/chase-camera source remains intact. Matched virtual-DS4 tests across nine configurations plus both split seats; online relay stub only. Exact same analog mapping and tested running response with matched dynamic conditions. Isolated retry confirmed traffic and proximity, not tuning, caused incidental differences in initial drift/jump samples. Legacy Coupe now retains Moon Hunters Share modifier damping behavior and back/right-stick camera chord across every ordinary mode. Dedicated indoor restrictions and optional ground-only race intentionally remain.
+- Nueplex, Imtiaz and The Place signs now preserve atlas aspect, with a more photo-informed distinct glazed bay and stone recess. Footprint and existing height unchanged. Day/night/corner views passed without additional draws or road blocker changes. Exact surveyed facade size/positions and physical Dell/DS4 feel still unverified.
+- Exact final chord regression: 11 states matched in nine configurations, including both local split seats, zero errors. Source-based geometry and other previously tested candidate details retained.
