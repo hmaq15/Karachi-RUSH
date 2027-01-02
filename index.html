@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Karachi RUSH · Build 1.8.3</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Karachi RUSH · Build 1.8.4</title>
 <style>body{margin:0;background:#10171d;color:#fff;display:grid;place-items:center;min-height:100vh;font:16px system-ui,sans-serif}main{text-align:center;padding:2em}h1{font-style:italic}strong{color:#ffd34b}button{background:#ffd34b;color:#111;padding:.7em 1.2em;border:0;border-radius:.4em;font:inherit;cursor:pointer}</style></head>
-<body><main><h1>KARACHI <strong>RUSH</strong></h1><p id="load">Loading build 1.8.3…</p><button id="retry" hidden onclick="location.reload()">Retry</button></main>
+<body><main><h1>KARACHI <strong>RUSH</strong></h1><p id="load">Loading build 1.8.4…</p><button id="retry" hidden onclick="location.reload()">Retry</button></main>
 <script>
 (async()=>{
  try {
-   const res=await fetch('./game-1.8.3.html.gz');
-   if(!res.ok)throw Error('Game file HTTP '+res.status);
-   const html=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).text();
-   if(!html.includes('1.8.3:9743dfb65466649c'))throw Error('Game revision mismatch');
+   const m={"revision":"1.8.4:474406d21e9b9904","htmlSHA256":"0cb26b61bb86a916e38afe5f95e7d81aa20beb43218b5d023edf7fcb339e81bc","gzipBytes":13083332,"gzipSHA256":"53df02b36cf182ac6374d00262dfb58d9a5e6f863ae71e030cb5e7bbd665908f","parts":["game-184-474406d21e9b9904.part00.gzbin","game-184-474406d21e9b9904.part01.gzbin","game-184-474406d21e9b9904.part02.gzbin","game-184-474406d21e9b9904.part03.gzbin","game-184-474406d21e9b9904.part04.gzbin","game-184-474406d21e9b9904.part05.gzbin","game-184-474406d21e9b9904.part06.gzbin","game-184-474406d21e9b9904.part07.gzbin","game-184-474406d21e9b9904.part08.gzbin","game-184-474406d21e9b9904.part09.gzbin","game-184-474406d21e9b9904.part10.gzbin","game-184-474406d21e9b9904.part11.gzbin","game-184-474406d21e9b9904.part12.gzbin","game-184-474406d21e9b9904.part13.gzbin","game-184-474406d21e9b9904.part14.gzbin","game-184-474406d21e9b9904.part15.gzbin","game-184-474406d21e9b9904.part16.gzbin","game-184-474406d21e9b9904.part17.gzbin","game-184-474406d21e9b9904.part18.gzbin"]}; let complete=0;
+   const blobs=await Promise.all(m.parts.map(async name=>{const r=await fetch('./'+name,{cache:'no-cache'});if(!r.ok)throw Error(name+' HTTP '+r.status);const b=await r.arrayBuffer();document.getElementById('load').textContent='Loading 1.8.4: '+(++complete)+' / '+m.parts.length;return b}));
+   const gz=new Blob(blobs);if(gz.size!==m.gzipBytes)throw Error('Compressed size mismatch');
+   const plain=await new Response(gz.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+   const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',plain)),v=>v.toString(16).padStart(2,'0')).join('');
+   if(sha!==m.htmlSHA256)throw Error('Game checksum mismatch');
+   const html=new TextDecoder().decode(plain);if(!html.includes(m.revision))throw Error('Game revision mismatch');
+   // Keep existing production localStorage/settings and URL.
    document.open();document.write(html);document.close();
- } catch(e) {document.getElementById('load').textContent='Unable to load build 1.8.3. Try updating Chrome or refreshing. '+e.message;document.getElementById('retry').hidden=false;}
+ }catch(e){const el=document.getElementById('load');if(el){el.textContent='Unable to load build 1.8.4. Try refreshing Chrome. '+e.message;document.getElementById('retry').hidden=false}else console.error(e);}
 })();
 </script></body></html>
